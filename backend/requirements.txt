@@ -1,0 +1,11 @@
+# 밥마중 플랫폼 백엔드 의존성 (이유를 옆에 적는다)
+fastapi==0.116.1          # 웹 서버 틀 (기존 음성 서버와 같은 버전)
+uvicorn[standard]==0.35.0 # ASGI 서버 + WebSocket
+python-multipart          # 폼 전송
+httpx                     # 테스트 클라이언트, 외부 PG 테스트 API 호출
+pytest                    # 테스트
+openai                    # 음성 비서 STT·LLM·TTS 호출 (기존 음성 서버와 같음, T003 요청)
+loguru                    # 음성 비서 로그 (기존 코드가 사용)
+numpy                     # 음성 처리 (기존 코드가 사용)
+pillow                    # MobileWorld 축소 모듈이 import
+jsonschema                # 음성 도구 계약 검사 (없으면 기존 테스트 1개 실패)

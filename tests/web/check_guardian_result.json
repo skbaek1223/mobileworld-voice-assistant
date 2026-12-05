@@ -1,0 +1,384 @@
+{
+ "pages": {
+  "home": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "family_new": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "setup_child": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "invite": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "family": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "limits": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "screen": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "senior_link": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "senior_food": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "senior_memory": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "member_menus_senior": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "member_menus_child": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "child_food": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "home_approval": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "approvals": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "proxy_shop": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "proxy_checkout": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "orders_member": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "spending": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "notifications": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "my": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "shop": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "review_prompt": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  }
+ },
+ "steps": [
+  {
+   "step": "데모 로그인 guardian",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "데모 로그인 senior",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "데모 로그인 childlower_elementary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "홈: 가족별 카드",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "step": "가족 추가 1단계: 유형 고르기(어르신/어린이)",
+   "ok": true,
+   "detail": "고르기 카드 2"
+  },
+  {
+   "step": "유형 고르기 → 어린이 입력(연령대·동의 칸 보임)",
+   "ok": true,
+   "detail": "#/family/new?type=child"
+  },
+  {
+   "step": "가족 추가: 연령대·보호자 동의 빠지면 입력 오류",
+   "ok": true,
+   "detail": "오류 줄 2"
+  },
+  {
+   "step": "가족 추가 → 가족 상세(연결 탭)",
+   "ok": true,
+   "detail": "#/member/6?tab=link&setup=1"
+  },
+  {
+   "step": "아이 유형별 설정 순서(허용 메뉴·알레르기·주문 시간)",
+   "ok": true,
+   "detail": "아이 설정 순서 가족 번호로 기기 연결 아이 기기에서 번호를 넣으면 바로 연결돼요 고를 수 있는 음식 고른 음식만 아이 화면에 보여요 알레르기 "
+  },
+  {
+   "step": "가족 번호 발급(8자리 표시)",
+   "ok": true,
+   "detail": "칸 8"
+  },
+  {
+   "step": "가족 번호 지우기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "가족에서 빼기(연결 해제)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "가족 카드: 구성원 수만큼 + 구성원별 설정 버튼",
+   "ok": true,
+   "detail": "카드 4/4(어르신 2, 아이 2)"
+  },
+  {
+   "step": "가족 카드: 연결된 구성원마다 '주문마다 내 허락 받기' 스위치",
+   "ok": true,
+   "detail": "스위치 4/4"
+  },
+  {
+   "step": "가족 카드에서 하늘 '주문마다 내 허락 받기' 바꾸기(limits.require_approval_each_order)",
+   "ok": true,
+   "detail": "False → True"
+  },
+  {
+   "step": "한도: 한 번 > 하루 입력 오류",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "한도 저장(PUT limits)",
+   "ok": true,
+   "detail": "daily 40000 per_order 20000"
+  },
+  {
+   "step": "한도: '같은 메뉴 …(개)' 입력 칸(D34)",
+   "ok": true,
+   "detail": "서버 필드 있음 3"
+  },
+  {
+   "step": "어르신 글자 크기 대신 바꾸기",
+   "ok": true,
+   "detail": "1.25"
+  },
+  {
+   "step": "어르신 '부드러운 음식만 추천' 스위치(프로필 required_tag)",
+   "ok": true,
+   "detail": "전 False → 후 True (HTTP 200)"
+  },
+  {
+   "step": "어르신 허용 메뉴 탭: 범위 고르기 + 빼는 메뉴 목록",
+   "ok": true,
+   "detail": "빼는 메뉴 칸 12"
+  },
+  {
+   "step": "어르신 빼는 메뉴 저장(PUT allowed-menus excluded_menu_ids)",
+   "ok": true,
+   "detail": "mode all, 빼는 메뉴 [1, 9]"
+  },
+  {
+   "step": "아이 허용 음식 저장(허용 메뉴 탭)",
+   "ok": true,
+   "detail": "고를 수 있는 메뉴 10, 저장된 6"
+  },
+  {
+   "step": "아이 알레르기 저장(확인 시트 거침)",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "step": "아이 간편 주문(허락 켬) → awaiting_approval",
+   "ok": true,
+   "detail": "HTTP 201 awaiting_approval"
+  },
+  {
+   "step": "홈: 승인 기다리는 요청 카드",
+   "ok": true,
+   "detail": "1건"
+  },
+  {
+   "step": "승인 재확인 시트(테스트 결제 표시)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "승인 → 결제 또는 주문 화면",
+   "ok": true,
+   "detail": "#/order/ord_pNNvxhg2eWT6cBMY"
+  },
+  {
+   "step": "어르신 도움 요청 → 보호자 홈에 보임",
+   "ok": true,
+   "detail": "HTTP 201, 카드 1"
+  },
+  {
+   "step": "도움 요청 '확인했어요'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "대신 주문 시작 → 대신 주문 띠",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "대신 담기(for_user_id 장바구니)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "어르신 대신 주문 넣기",
+   "ok": true,
+   "detail": "#/pay/ord_PMeoG9aMpAQlAZXA "
+  },
+  {
+   "step": "지출 탭: 숫자 타일",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "step": "별점 요청 시트: 별 0~5(6개)·한마디 칸·나중에 하기",
+   "ok": true,
+   "detail": "별 6, 제목 방금 드신 된장찌개 정식 어떠셨어요?"
+  },
+  {
+   "step": "별을 안 고르면 안내(0개도 고를 수 있어요)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "별 0개 저장(POST review rating 0)",
+   "ok": true,
+   "detail": "[{'rating': 0}]"
+  },
+  {
+   "step": "나중에 하기 → 같은 세션에서 다시 묻지 않음",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "js_errors": [],
+ "api_status": {
+  "401 GET /api/me": 6
+ }
+}

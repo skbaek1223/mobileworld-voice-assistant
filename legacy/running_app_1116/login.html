@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밥마중 - 로그인</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app_icon_192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="adapters/pa.js"></script>
+  <script src="adapters/pb.js"></script>
+  <script src="adapters/pc.js"></script>
+  <script src="mock_api.js"></script>
+  <script src="server_sync.js"></script>
+  <!-- 로그인 화면은 이동하지 않는다(이미 로그인돼 있어도 역할 선택을 보인다). ?variant= 만 처리 -->
+  <script>NeulbapAPI.runGuard("login");</script>
+</head>
+<body class="login-body">
+  <!-- 시작 화면: 탭에서 처음 열 때 한 번, 0.7초 이하. 누르면 바로 넘어간다 -->
+  <div class="splash" id="splash" data-testid="splash" hidden>
+    <img class="splash-icon" src="assets/app_icon.svg" width="120" height="120" alt="밥마중 앱 그림">
+    <p class="splash-name">밥마중</p>
+    <p class="splash-tag">부모님 식사, 가족이 함께 챙겨요</p>
+  </div>
+
+  <div id="login-root" data-testid="login-screen">
+    <header class="topbar" id="login-topbar" hidden>
+      <button type="button" class="btn btn-secondary btn-nav-back" id="btn-nav-back" data-testid="btn-nav-back">뒤로</button>
+    </header>
+    <main>
+      <!-- LG-0 역할 선택. "처음으로" 없음(R1 예외: 로그인 화면) -->
+      <section class="screen" id="lg-0">
+        <div class="login-brand"><img class="brand-icon" src="assets/app_icon.svg" width="72" height="72" alt="밥마중 앱 그림"><p class="brand-name">밥마중</p></div>
+        <h1 data-testid="lg0-title">밥마중에 오신 걸 환영해요</h1>
+        <div class="actions">
+          <button type="button" class="btn btn-role btn-secondary choice" id="login-role-guardian" data-testid="login-role-guardian"><img class="role-pic" src="assets/tab_my.svg" width="56" height="56" alt="사람 그림"><span class="role-text"><span class="role-main">보호자로 시작</span><span class="role-sub">자녀분이 눌러 주세요</span></span></button>
+          <button type="button" class="btn btn-role btn-primary choice" id="login-role-parent" data-testid="login-role-parent"><img class="role-pic" src="assets/family_code.svg" width="56" height="56" alt="열쇠 그림"><span class="role-text"><span class="role-main">어르신으로 시작</span><span class="role-sub">자녀분께 받은 번호로 들어가요</span></span></button>
+          <a class="btn btn-secondary choice" href="signup.html" data-testid="link-signup">처음이세요? 보호자 회원가입</a>
+        </div>
+        <p class="notice-box" data-testid="practice-notice">연습용 화면이에요. 진짜 이름이나 평소 쓰는 비밀번호는 넣지 마세요</p>
+        <div class="demo-box" data-testid="demo-guide">
+          <p class="demo-title">연습용 계정으로 둘러보실 수 있어요</p>
+          <p>보호자는 아이디 <b class="demo-value" id="demo-id"></b>, 비밀번호 <b class="demo-value" id="demo-pw"></b>를 넣으세요.</p>
+          <p>어르신은 번호 <b class="demo-value" id="demo-code"></b>을 누르세요.</p>
+        </div>
+      </section>
+
+      <!-- LG-G 보호자 로그인 -->
+      <section class="screen" id="lg-g" hidden>
+        <h1 data-testid="lgg-title">보호자 로그인</h1>
+        <form id="form-guardian" novalidate>
+          <label class="field-label" for="input-login-id">아이디</label>
+          <input type="text" id="input-login-id" data-testid="input-login-id" autocomplete="username" autocapitalize="off" spellcheck="false">
+          <label class="field-label" for="input-login-password">비밀번호</label>
+          <input type="password" id="input-login-password" data-testid="input-login-password" autocomplete="current-password">
+          <p class="login-error" id="guardian-error" data-testid="login-error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit" class="btn btn-big btn-primary" id="btn-login-guardian" data-testid="btn-login">로그인</button>
+            <a class="btn btn-secondary" href="signup.html" data-testid="link-signup">아직 계정이 없으세요? 회원가입</a>
+          </div>
+        </form>
+        <div class="demo-box" data-testid="demo-guide">
+          <p>연습용 계정은 아이디 <b class="demo-value" id="demo-id-2"></b>, 비밀번호 <b class="demo-value" id="demo-pw-2"></b>예요.</p>
+        </div>
+      </section>
+
+      <!-- LG-P 어르신 가족 번호: 번호 칸은 글자 상자(span), 숫자 키패드, 자동으로 들어가지 않음 -->
+      <section class="screen" id="lg-p" hidden>
+        <h1 data-testid="lgp-title">자녀분께 받은 번호 6자리를 눌러 주세요</h1>
+        <div class="code-slots" id="code-display" data-testid="code-display" aria-live="polite">
+          <span class="code-slot"></span><span class="code-slot"></span><span class="code-slot"></span>
+          <span class="code-slot"></span><span class="code-slot"></span><span class="code-slot"></span>
+        </div>
+        <div class="keypad" id="keypad" role="group" aria-label="숫자 누르는 판">
+          <button type="button" class="key" data-testid="keypad-1" data-key="1" aria-label="숫자 1">1</button>
+          <button type="button" class="key" data-testid="keypad-2" data-key="2" aria-label="숫자 2">2</button>
+          <button type="button" class="key" data-testid="keypad-3" data-key="3" aria-label="숫자 3">3</button>
+          <button type="button" class="key" data-testid="keypad-4" data-key="4" aria-label="숫자 4">4</button>
+          <button type="button" class="key" data-testid="keypad-5" data-key="5" aria-label="숫자 5">5</button>
+          <button type="button" class="key" data-testid="keypad-6" data-key="6" aria-label="숫자 6">6</button>
+          <button type="button" class="key" data-testid="keypad-7" data-key="7" aria-label="숫자 7">7</button>
+          <button type="button" class="key" data-testid="keypad-8" data-key="8" aria-label="숫자 8">8</button>
+          <button type="button" class="key" data-testid="keypad-9" data-key="9" aria-label="숫자 9">9</button>
+          <button type="button" class="key key-del" data-testid="keypad-del" data-key="del">지우기</button>
+          <button type="button" class="key key-zero" data-testid="keypad-0" data-key="0" aria-label="숫자 0">0</button>
+        </div>
+        <p class="login-error" id="parent-error" data-testid="login-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="btn btn-big btn-primary" id="btn-login-parent" data-testid="btn-login">들어가기</button>
+        </div>
+        <p class="note">연습용 화면이에요. 연습용 번호는 <b class="demo-value" id="demo-code-2"></b>이에요</p>
+      </section>
+    </main>
+  </div>
+  <script src="common.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

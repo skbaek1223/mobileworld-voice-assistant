@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밥마중 - 어르신·보호자 나란히 보기</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app_icon_192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <script src="adapters/pa.js"></script>
+  <script src="adapters/pb.js"></script>
+  <script src="adapters/pc.js"></script>
+  <script src="mock_api.js"></script>
+  <script src="server_sync.js"></script>
+  <!-- 시연 도구: 로그인 세션이 비어 있으면 연습용 계정 두 역할로 연다 (iframe 이 열리기 전에) -->
+  <!-- 시연 순서: 오른쪽 보호자 가입 → 6자리 가족 번호 → 왼쪽 어르신이 번호 입력 → 시작 (연습용 계정 자동 로그인 없음) -->
+  <style>
+    /* 시연용 나란히 보기: 왼쪽 어르신 화면, 오른쪽 보호자 화면. 두 화면은 같은 localStorage를 써서 실시간으로 함께 바뀐다. */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--nb-bg); color: var(--nb-text);
+      font-family: var(--nb-font); font-size: var(--nb-fs-body); word-break: var(--nb-word-break);
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+      max-width: 880px; margin: 0 auto; padding: 24px 16px 8px;
+    }
+    h1 { font-size: 30px; margin: 0; }
+    .tools { display: flex; flex-wrap: wrap; gap: 24px; }
+    .tools a, .tools button {
+      min-height: 60px; padding: 0 20px; border-radius: 14px; border: 3px solid var(--nb-line);
+      background: var(--nb-white); color: var(--nb-text); font: 700 var(--nb-fs-sub)/1 var(--nb-font);
+      display: inline-flex; align-items: center; text-decoration: none; cursor: pointer;
+    }
+    .note { max-width: 1400px; margin: 0 auto; padding: 0 24px; font-size: var(--nb-fs-sub); color: var(--nb-text-sub); }
+    header { max-width: 1400px; padding: 16px 24px 4px; }
+    h1 { font-size: 26px; }
+    .tools a, .tools button { min-height: 48px; }
+    /* 왼쪽 어르신, 오른쪽 보호자. 화면은 실제 휴대폰 크기(390×844)로 그리고, 창 높이에 맞게 확대·축소만 한다 */
+    :root { --s: 1; }
+    main {
+      display: flex; justify-content: center; align-items: flex-start; gap: 96px;
+      max-width: 1400px; margin: 0 auto; padding: 8px 24px 24px;
+    }
+    figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+    figcaption { font-size: var(--nb-fs-key); font-weight: 700; margin: 0 0 10px; text-align: center; }
+    figcaption small { display: block; font-size: var(--nb-fs-sub); font-weight: 400; color: var(--nb-text-sub); }
+    figure.parent figcaption { color: #B6461A; }
+    figure.child figcaption { color: #2F6B3F; }
+    .phone {
+      width: calc(398px * var(--s)); height: calc(852px * var(--s)); flex: none;
+      border-radius: calc(36px * var(--s)); box-shadow: 0 10px 30px rgba(60, 30, 10, .15);
+    }
+    .phone iframe {
+      display: block; width: 390px; height: 844px; transform: scale(var(--s)); transform-origin: 0 0;
+      border: 4px solid var(--nb-line); border-radius: 32px; background: var(--nb-white); box-sizing: content-box;
+    }
+    figure.parent iframe { border-color: #C84B1A; }
+    figure.child iframe { border-color: #4E8A5C; }
+    @media (max-width: 960px) { main { flex-direction: column; align-items: center; gap: 32px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>밥마중 · 어르신과 보호자 화면</h1>
+    <div class="tools">
+      <button type="button" id="btn-reset" data-testid="split-reset">처음 상태로 되돌리기</button>
+      <a href="index.html" data-testid="home-button">처음으로</a>
+    </div>
+  </header>
+  <p class="note"><b>① 오른쪽</b>에서 보호자가 가입하면 6자리 가족 번호가 나와요. <b>② 왼쪽</b> 어르신 화면에 그 번호를 누르면 시작돼요. 그다음부터는 한쪽에서 주문하면 다른 쪽 화면이 바로 바뀌어요.</p>
+  <main>
+    <figure class="parent">
+      <figcaption>어르신 화면<small>부모님이 보시는 화면</small></figcaption>
+      <div class="phone"><iframe id="frame-parent" src="about:blank" title="어르신 화면"></iframe></div>
+    </figure>
+    <figure class="child">
+      <figcaption>보호자 화면<small>자녀분이 보시는 화면</small></figcaption>
+      <div class="phone"><iframe id="frame-child" src="about:blank" title="보호자 화면"></iframe></div>
+    </figure>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      // 창 높이에 맞춰 두 휴대폰 화면 배율을 정한다 (0.6 ~ 1.1배)
+      function fit() {
+        var top = document.querySelector("main").getBoundingClientRect().top + window.scrollY;
+        var room = window.innerHeight - top - 90;
+        var s = Math.max(0.6, Math.min(1.1, room / 852));
+        if (window.innerWidth < 960) s = Math.min(1, (window.innerWidth - 32) / 398);
+        document.documentElement.style.setProperty("--s", s.toFixed(3));
+      }
+      fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit); setTimeout(fit, 300);
+      var A = window.NeulbapAPI;
+      var fp = document.getElementById("frame-parent"), fc = document.getElementById("frame-child");
+      var KEEP = ["nb_code", "neulbab_variant"];
+
+      function session() { try { return A.getSession() || {}; } catch (e) { return {}; } }
+      // 가입 전에는 오른쪽 = 가입 화면, 왼쪽 = 번호 키패드. 가입·연결된 뒤에는 각자 앱 첫 화면
+      function homeOf(f) {
+        var s = session();
+        if (f === fc) return s.guardian ? "child.html" : "signup.html";
+        return s.parent ? "parent.html" : "login.html?start=parent";
+      }
+      function openAll() { fp.src = homeOf(fp); fc.src = homeOf(fc); }
+
+      // 화면 안 "처음으로"·로그아웃 등으로 시작 화면(index/login)에 가면, 그 쪽의 알맞은 화면으로 돌려놓는다
+      [fp, fc].forEach(function (f) {
+        f.addEventListener("load", function () {
+          try {
+            var path = f.contentWindow.location.pathname, q = f.contentWindow.location.search;
+            var atStart = /\/index\.html$|\/$/.test(path) || (/\/login\.html$/.test(path) && q.indexOf("start=parent") < 0);
+            if (atStart) f.src = homeOf(f);
+          } catch (e) { /* 다른 출처면 그대로 둔다 */ }
+        });
+      });
+
+      function code() { try { return localStorage.getItem("nb_code") || ""; } catch (e) { return ""; } }
+      // 음성 비서 서버가 들고 있는 가족 설정·주문도 비운다 (안 비우면 예전 주문이 다시 내려온다)
+      function resetServer() {
+        return fetch("/api/reset?code=" + encodeURIComponent(code()) + "&demo=" + encodeURIComponent((function () { try { return localStorage.getItem("nb_demo") || ""; } catch (e) { return ""; } })()), { method: "POST" }).catch(function () { /* 서버 없으면 그대로 */ });
+      }
+      function clearLocal() {
+        try {
+          var ks = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("neulbab_") === 0 && KEEP.indexOf(k) < 0) ks.push(k);
+          }
+          ks.forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) { /* 저장소를 못 쓰면 그대로 */ }
+      }
+      function resetAll() {
+        clearLocal();
+        resetServer().then(openAll, openAll);
+      }
+
+      document.getElementById("btn-reset").addEventListener("click", resetAll);
+
+      // 처음 연 상태(아무도 가입·연결 안 됨)면 서버 쪽 예전 상태도 비우고 시작한다
+      var s0 = session();
+      if (!s0.guardian && !s0.parent) resetAll(); else openAll();
+    })();
+  </script>
+</body>
+</html>

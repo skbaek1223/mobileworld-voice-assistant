@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="쉬는 시간">
+  <ellipse cx="120" cy="96" rx="104" ry="72" fill="#E2F0EF"/>
+  <ellipse cx="112" cy="152" rx="66" ry="8" fill="#C5DEDC"/>
+  <!-- 달과 별 -->
+  <path d="M196 62a26 26 0 0 1-32-32 26 26 0 1 0 32 32z" fill="#FFE08A" stroke="#3B2A20" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M52 44v14M45 51h14M208 96v10M203 101h10" fill="none" stroke="#0F4F54" stroke-width="4" stroke-linecap="round"/>
+  <!-- 덮개 덮은 그릇 -->
+  <path d="M52 112c0-34 26-56 60-56s60 22 60 56z" fill="#FFFFFF" stroke="#3B2A20" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="112" cy="50" r="8" fill="#C2410C" stroke="#3B2A20" stroke-width="3"/>
+  <path d="M70 100c4-16 14-26 28-31" fill="none" stroke="#EDD6BF" stroke-width="5" stroke-linecap="round"/>
+  <rect x="40" y="112" width="144" height="14" rx="7" fill="#FFF6EA" stroke="#3B2A20" stroke-width="3"/>
+  <path d="M62 126h100l-8 22H70z" fill="#F3D9BE" stroke="#3B2A20" stroke-width="3" stroke-linejoin="round"/>
+</svg>

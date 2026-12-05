@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko" data-mode="general" data-slot="app" data-font-scale="md" data-button-scale="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밥마중</title>
+<meta name="description" content="밥마중 — 안암동 지역 배달 시연 서비스(테스트 결제)">
+<meta name="theme-color" content="#C2410C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/shared/brand/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/app/pwa/icon-192.png">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/components.css">
+<link rel="stylesheet" href="/app/app.css">
+<script src="/shared/api.js"></script>
+<script src="/shared/session-guard.js" defer></script>
+<script type="module" src="/app/main.js"></script>
+</head>
+<body>
+<div id="app"><p class="bm-teststrip">테스트 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</p>
+<div class="bm-loading" role="status"><span class="bm-spinner" aria-hidden="true"></span>불러오는 중이에요</div></div>
+<noscript><p class="bm-notice bm-notice--warning">이 화면은 자바스크립트가 켜져 있어야 동작해요.</p></noscript>
+</body>
+</html>

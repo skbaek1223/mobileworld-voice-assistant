@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko" data-mode="general" data-font-scale="md" data-button-scale="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밥마중 — 보호자·어르신 나란히 보기</title>
+<meta name="theme-color" content="#C2410C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/shared/brand/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/components.css">
+<link rel="stylesheet" href="/app/app.css">
+<script src="/shared/api.js"></script>
+<style>
+/* D37 시연용 나란히 보기: 세로 2분할(왼쪽 보호자, 오른쪽 어르신 또는 어린이). 화면은 휴대폰 크기(390×844)로 그리고 창 높이에 맞춰 키우거나 줄인다.
+   역할마다 다른 로그인 칸(X-BM-Slot)을 써서 한 브라우저에서 같이 로그인된다. 폭 < 820 이면 위아래로 쌓는다. */
+html, body { overflow-x: hidden; }
+.sp-head { padding: var(--bm-space-2) var(--bm-page-pad) 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bm-space-2) var(--bm-space-4); }
+.sp-head__title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sp-head__title .bm-h1 { margin: 0; }
+.sp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bm-space-2); }
+.sp-pick { display: flex; align-items: center; gap: var(--bm-space-2); }
+.sp-pick .bm-segment { min-width: 200px; }
+.sp-msg { padding: 0 var(--bm-page-pad); }
+.sp-msg:empty { display: none; }
+.sp-main { display: grid; grid-template-columns: 1fr 1fr; align-items: start; padding: var(--bm-space-2) var(--bm-page-pad) var(--bm-space-3); }
+.sp-pane { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--bm-space-1); min-width: 0; }
+.sp-pane + .sp-pane { border-left: 2px dashed var(--bm-c-line); }
+.sp-pane figcaption { font-size: var(--bm-fs-key); font-weight: 800; text-align: center; line-height: var(--bm-lh-tight); }
+.sp-pane figcaption small { font-size: var(--bm-fs-sub); font-weight: 400; color: var(--bm-c-text-sub); margin-left: .4em; }
+.sp-phone { width: calc(398px * var(--s, 1)); height: calc(852px * var(--s, 1)); flex: none; overflow: hidden; border-radius: calc(var(--bm-radius-lg) * 2); box-shadow: var(--bm-shadow-2); }
+.sp-phone iframe { display: block; width: 390px; height: 844px; transform: scale(var(--s, 1)); transform-origin: 0 0; border: 4px solid var(--bm-c-line-strong); border-radius: calc(var(--bm-radius-lg) * 2); background: var(--bm-c-surface); box-sizing: content-box; }
+.sp-pane--guardian iframe { border-color: var(--bm-c-role-guardian-edge); }
+.sp-pane--senior iframe { border-color: var(--bm-c-role-senior-edge); }
+.sp-pane--child iframe { border-color: var(--bm-c-role-child-edge); }
+@media (max-width: 819.98px) {
+  .sp-main { grid-template-columns: 1fr; gap: var(--bm-space-5); }
+  .sp-pane + .sp-pane { border-left: 0; border-top: 2px dashed var(--bm-c-line); padding-top: var(--bm-space-4); }
+}
+</style>
+</head>
+<body>
+<p class="bm-teststrip" id="teststrip">테스트 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</p>
+<header class="sp-head" id="head">
+  <div class="sp-head__title"><h1 class="bm-h1">보호자·어르신 나란히 보기</h1>
+    <p class="bm-caption" id="note">한 브라우저에서 역할마다 따로 로그인돼요. 한쪽에서 주문·승인을 하면 다른 화면이 몇 초 안에(3초마다 확인) 바뀌어요.</p></div>
+  <div class="sp-tools">
+    <button type="button" class="bm-btn bm-btn--primary bm-btn--sm" id="demo-all">데모 계정으로 두 화면 열기</button>
+    <button type="button" class="bm-btn bm-btn--sm" id="reload">새로 고침</button>
+    <a class="bm-btn bm-btn--ghost bm-btn--sm" href="/?stay=1">처음으로</a>
+    <div class="sp-pick"><span class="bm-label" id="pick-label">오른쪽 화면</span>
+      <div class="bm-segment" role="group" aria-labelledby="pick-label" id="pick"><button type="button" data-who="senior" aria-pressed="true">어르신</button><button type="button" data-who="child" aria-pressed="false">어린이</button></div></div></div>
+</header>
+<div class="sp-msg" id="msg" role="status"></div>
+<main class="sp-main" id="main">
+  <figure class="sp-pane sp-pane--guardian" id="pane-left"><figcaption>보호자 화면<small>자녀분이 보는 화면</small></figcaption><div class="sp-phone"><iframe id="f-guardian" title="보호자 화면" src="about:blank"></iframe></div></figure>
+  <figure class="sp-pane sp-pane--senior" id="pane-right"><figcaption id="right-cap">어르신 화면<small>부모님이 보는 화면</small></figcaption><div class="sp-phone"><iframe id="f-right" title="어르신 화면" src="about:blank"></iframe></div></figure>
+</main>
+<footer class="bm-footer bm-legal-foot bm-caption" data-legal-foot><span class="bm-legal-foot__note">테스트 결제·시연용 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</span><a class="bm-link" href="/shared/legal/privacy.html">개인정보 처리방침</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/terms.html">이용약관</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/refund.html">환불 정책</a></footer>
+<script type="module">
+import { BM, html, notice, errMsg, setBusy, $, $$ } from "/app/bm-ui.js";
+/* 오른쪽 칸: 어르신(기본) 또는 어린이. 주소 #senior / #child 로도 연다.
+   들어와 있지 않은 칸은 데모 계정으로 자동 로그인(이름으로 먼저 찾고, 없으면 그 역할의 첫 데모 계정). */
+const RIGHT = {
+  senior: { src: "/senior/", cap: "어르신 화면", sub: "부모님이 보는 화면", word: "어르신", name: "김순자" },
+  child: { src: "/child/", cap: "어린이 화면", sub: "아이가 보는 화면", word: "어린이", name: "하늘" },
+};
+const GUARDIAN_NAME = "이정민";
+const whoFromHash = () => (location.hash.replace(/^#\/?/, "") === "child" ? "child" : "senior");
+let who = whoFromHash();
+
+function fit() {
+  const W = window.innerWidth, H = window.innerHeight;
+  let s;
+  if (W < 820) s = Math.min(1, (W - 32) / 398);                              // 위아래로 쌓기: 폭에 맞춤
+  else {
+    const top = $("#main").getBoundingClientRect().top + window.scrollY;     // 머리말·알림 높이
+    const cap = ($("#pane-left figcaption").offsetHeight || 28) + 8;
+    const byH = (H - top - cap - 20) / 852;                                  // 창 높이에 맞춰 최대한 크게
+    const byW = (W / 2 - 40) / 398;                                          // 반쪽 폭을 넘지 않게
+    s = Math.max(0.45, Math.min(byH, byW, 1.4));
+  }
+  document.documentElement.style.setProperty("--s", s.toFixed(4));
+}
+function paintPick() {
+  $$("#pick [data-who]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.who === who)));
+  const r = RIGHT[who];
+  $("#right-cap").innerHTML = String(html`${r.cap}<small>${r.sub}</small>`);
+  $("#pane-right").className = "sp-pane sp-pane--" + who;
+  $("#f-right").title = r.cap;
+  const t = `보호자·${r.word} 나란히 보기`;
+  document.title = "밥마중 — " + t;
+  $(".sp-head__title .bm-h1").textContent = t;
+}
+function load(which = "both") {
+  if (which !== "right") $("#f-guardian").src = "/guardian/";
+  $("#f-right").src = RIGHT[who].src;
+}
+async function demoLogin(roles) {
+  const r = await BM.api("GET", "/api/auth/demo-accounts", undefined, { slot: "app", noRedirect: true });
+  const list = r.accounts || [];
+  const pick = (role, name) => list.find((a) => a.role === role && a.display_name === name) || list.find((a) => a.role === role);
+  const done = [];
+  for (const role of roles) {
+    const a = pick(role, role === "guardian" ? GUARDIAN_NAME : RIGHT[role].name);
+    if (!a) continue;
+    await BM.api("POST", "/api/auth/demo-login", { user_id: a.user_id }, { slot: role, noRedirect: true });
+    done.push(a.display_name);
+  }
+  return done;
+}
+async function loggedIn(slot) {
+  try { const me = await BM.api("GET", "/api/me", undefined, { slot, noRedirect: true }); return !!(me && me.user && me.user.role === slot); } catch (e) { return false; }
+}
+function showDemoErr(err) {
+  $("#msg").innerHTML = String(notice(err.status === 404 ? "" : "danger", err.status === 404 ? "이 서버는 데모 로그인이 꺼져 있어요" : "데모 계정으로 들어가지 못했어요", err.status === 404 ? "각 화면 안에서 직접 로그인해 주세요." : errMsg(err)));
+  fit();
+}
+async function autoLogin(roles) {
+  const need = [];
+  for (const role of roles) if (!(await loggedIn(role))) need.push(role);
+  if (need.length) { try { await demoLogin(need); } catch (err) { showDemoErr(err); } }
+}
+async function choose(next) {
+  if (next === who) return;
+  who = next;
+  if (location.hash !== "#" + who) history.replaceState(null, "", "#" + who);
+  paintPick();
+  await autoLogin([who]);
+  load("right");
+}
+
+$("#pick").addEventListener("click", (e) => { const b = e.target.closest("[data-who]"); if (b) choose(b.dataset.who); });
+window.addEventListener("hashchange", () => choose(whoFromHash()));
+$("#reload").addEventListener("click", () => load());
+$("#demo-all").addEventListener("click", async (e) => {
+  const btn = e.currentTarget; setBusy(btn, true, "들어가는 중");
+  try {
+    const done = await demoLogin(["guardian", who]);
+    $("#msg").innerHTML = String(notice("demo", "데모 계정으로 들어갔어요", done.join(", ") + " — 데모 계정이에요. 실제 정보를 넣지 마세요."));
+    fit(); load();
+  } catch (err) { showDemoErr(err); } finally { setBusy(btn, false); }
+});
+BM.api("GET", "/api/meta", undefined, { slot: "app", noRedirect: true }).then((m) => { if (m.test_notice) $("#teststrip").textContent = m.test_notice; }).catch(() => {});
+window.addEventListener("resize", fit);
+paintPick(); fit();
+autoLogin(["guardian", who]).then(() => load());
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+{
+ "pages": {
+  "home": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "list_candidate": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "store_candidate": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "store_demo": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "menu": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "cart": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "checkout": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "pay": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "order": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "orders": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "search": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "favorites": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "my": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "addresses": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "address_new": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "coupons": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "inquiries": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "inquiry_new": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "notifications": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "settings": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "sessions": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "privacy": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "credits": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false,
+   "state": "ok"
+  },
+  "home_320_xl": {
+   "scroll": [
+    320,
+    320
+   ],
+   "h_scroll": false
+  },
+  "store_demo_320_xl": {
+   "scroll": [
+    320,
+    320
+   ],
+   "h_scroll": false
+  },
+  "menu_320_xl": {
+   "scroll": [
+    320,
+    320
+   ],
+   "h_scroll": false
+  },
+  "cart_320_xl": {
+   "scroll": [
+    320,
+    320
+   ],
+   "h_scroll": false
+  },
+  "checkout_320_xl": {
+   "scroll": [
+    320,
+    320
+   ],
+   "h_scroll": false
+  },
+  "orders_320_xl": {
+   "scroll": [
+    320,
+    320
+   ],
+   "h_scroll": false
+  },
+  "my_320_xl": {
+   "scroll": [
+    320,
+    320
+   ],
+   "h_scroll": false
+  }
+ },
+ "steps": [
+  {
+   "step": "데모 일반 사용자 로그인(slot app)",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "step": "홈: 가게 카드",
+   "ok": true,
+   "detail": "7개"
+  },
+  {
+   "step": "홈: 입점 준비 중 표시",
+   "ok": true,
+   "detail": "6개"
+  },
+  {
+   "step": "입점 준비 중 가게: 주문 버튼 없음 + 메뉴마다 조사 출처",
+   "ok": true,
+   "detail": "주문 버튼 0, 출처 표시 13"
+  },
+  {
+   "step": "데모 가게 상세: 데모 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "메뉴 담기 → 확인 시트",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "장바구니: 담긴 메뉴",
+   "ok": true,
+   "detail": "수량 버튼 2"
+  },
+  {
+   "step": "장바구니: 수량 더하기(PATCH)",
+   "ok": true,
+   "detail": "수량 2"
+  },
+  {
+   "step": "주문 재확인 시트",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "주문 만들기 → 결제 또는 상태 화면",
+   "ok": true,
+   "detail": "#/pay/ord_j00z7064bQ2KzWeV"
+  },
+  {
+   "step": "테스트 결제창 열림",
+   "ok": true,
+   "detail": "http://127.0.0.1:8664/mockpg/checkout"
+  },
+  {
+   "step": "결제 뒤 돌아옴",
+   "ok": true,
+   "detail": "http://127.0.0.1:8664/app/#/order/ord_j00z7064bQ2KzWeV"
+  },
+  {
+   "step": "주문 상태 화면",
+   "ok": true,
+   "detail": "가게 확인 중"
+  },
+  {
+   "step": "주문 취소(멱등키)",
+   "ok": true,
+   "detail": "취소됨"
+  },
+  {
+   "step": "찾기: 결과 수 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "받는 곳 추가: 서비스 지역 밖 안내",
+   "ok": true,
+   "detail": "저장했어요. 아직 배달하지 않는 곳이에요"
+  }
+ ],
+ "js_errors": [],
+ "api_status": {
+  "401 GET /api/me": 6
+ }
+}

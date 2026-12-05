@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="t d">
+<title id="t">조리중</title>
+<desc id="d">가스 불 위에 올린 스테인리스 냄비, 아래에서 주황 불꽃이 오르고 뚜껑 위로 김이 피어오름</desc>
+<defs><radialGradient id="gSh"><stop offset="0" stop-color="#2A1C12" stop-opacity=".5"/><stop offset=".6" stop-color="#2A1C12" stop-opacity=".2"/><stop offset="1" stop-color="#2A1C12" stop-opacity="0"/></radialGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E8994"/><stop offset=".22" stop-color="#F2F5F8"/><stop offset=".45" stop-color="#B8C2CC"/><stop offset=".8" stop-color="#6B7580"/><stop offset="1" stop-color="#4A525B"/></linearGradient>
+<linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2A8"/><stop offset=".4" stop-color="#FFB02E"/><stop offset=".75" stop-color="#F0611C"/><stop offset="1" stop-color="#2F5FC8"/></linearGradient>
+<radialGradient id="gLid" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C9D1D9"/><stop offset="1" stop-color="#7C8792"/></radialGradient></defs>
+<ellipse cx="62" cy="110" rx="44" ry="6" fill="url(#gSh)"/>
+<rect x="16" y="96" width="88" height="10" rx="3" fill="#2A2C2F"/><rect x="16" y="96" width="88" height="3" rx="1.5" fill="#55595E"/>
+<rect x="6" y="56" width="14" height="7" rx="3.5" fill="#2B2B2B"/><rect x="100" y="56" width="14" height="7" rx="3.5" fill="#2B2B2B"/>
+<path d="M18 52 V84 C18 92 26 94 60 94 C94 94 102 92 102 84 V52Z" fill="url(#gSteel)" stroke="#3B2A20" stroke-width="1.4"/>
+<path d="M26 58 V84" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+<path d="M18 84 C18 92 26 94 60 94 C94 94 102 92 102 84" fill="none" stroke="#2A2E33" stroke-opacity=".5" stroke-width="2.4"/>
+<ellipse cx="60" cy="94" rx="38" ry="5" fill="#FF8A1E" fill-opacity=".35"/>
+<path d="M28 97 c-5 -3 -5 -10 -1 -17 c1 4 3 5 4 7 c1 -3 1 -5 0 -8 c4 5 5 13 -3 18z" fill="url(#gFlame)" stroke="#C2410C" stroke-opacity=".5" stroke-width=".6"/>
+<path d="M39 97 c-5 -3 -5 -10 -1 -17 c1 4 3 5 4 7 c1 -3 1 -5 0 -8 c4 5 5 13 -3 18z" fill="url(#gFlame)" stroke="#C2410C" stroke-opacity=".5" stroke-width=".6"/>
+<path d="M50 97 c-5 -3 -5 -10 -1 -17 c1 4 3 5 4 7 c1 -3 1 -5 0 -8 c4 5 5 13 -3 18z" fill="url(#gFlame)" stroke="#C2410C" stroke-opacity=".5" stroke-width=".6"/>
+<path d="M61 97 c-5 -3 -5 -10 -1 -17 c1 4 3 5 4 7 c1 -3 1 -5 0 -8 c4 5 5 13 -3 18z" fill="url(#gFlame)" stroke="#C2410C" stroke-opacity=".5" stroke-width=".6"/>
+<path d="M72 97 c-5 -3 -5 -10 -1 -17 c1 4 3 5 4 7 c1 -3 1 -5 0 -8 c4 5 5 13 -3 18z" fill="url(#gFlame)" stroke="#C2410C" stroke-opacity=".5" stroke-width=".6"/>
+<path d="M83 97 c-5 -3 -5 -10 -1 -17 c1 4 3 5 4 7 c1 -3 1 -5 0 -8 c4 5 5 13 -3 18z" fill="url(#gFlame)" stroke="#C2410C" stroke-opacity=".5" stroke-width=".6"/>
+<path d="M94 97 c-5 -3 -5 -10 -1 -17 c1 4 3 5 4 7 c1 -3 1 -5 0 -8 c4 5 5 13 -3 18z" fill="url(#gFlame)" stroke="#C2410C" stroke-opacity=".5" stroke-width=".6"/>
+<ellipse cx="60" cy="52" rx="45" ry="9" fill="#5E6873" stroke="#3B2A20" stroke-width="1.2"/>
+<path d="M17 51 C22 38 98 38 103 51 A43 7 0 0 1 17 51Z" fill="url(#gLid)" stroke="#3B2A20" stroke-width="1.2"/>
+<path d="M28 46 C38 40 54 39 64 40" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+<rect x="52" y="34" width="16" height="7" rx="3.5" fill="#2B2B2B"/><rect x="54" y="35" width="7" height="2" rx="1" fill="#6A6A6A"/>
+<path d="M36 32 c-4 -7.5 4 -10.5 0 -15 s4 -6 0 -13.5" fill="none" stroke="#7D8C9C" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M36 32 c-4 -7.5 4 -10.5 0 -15 s4 -6 0 -13.5" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M60 32 c-4 -7.5 4 -10.5 0 -15 s4 -6 0 -13.5" fill="none" stroke="#7D8C9C" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M60 32 c-4 -7.5 4 -10.5 0 -15 s4 -6 0 -13.5" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M84 32 c-4 -7.5 4 -10.5 0 -15 s4 -6 0 -13.5" fill="none" stroke="#7D8C9C" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M84 32 c-4 -7.5 4 -10.5 0 -15 s4 -6 0 -13.5" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

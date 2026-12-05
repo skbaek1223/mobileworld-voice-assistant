@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko" data-mode="general" data-font-scale="md" data-button-scale="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밥마중 — 시작하기</title>
+<meta name="description" content="밥마중 — 어르신·아이·보호자를 위한 안암동 지역 배달 시연 서비스(테스트 결제)">
+<meta name="theme-color" content="#C2410C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/shared/brand/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/app/pwa/icon-192.png">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/components.css">
+<link rel="stylesheet" href="/app/app.css">
+<script src="/shared/api.js"></script>
+</head>
+<body>
+<p class="bm-teststrip" id="teststrip">테스트 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</p>
+<main class="bm-page bm-page--phone" id="view" tabindex="-1">
+  <div class="bm-loading" role="status"><span class="bm-spinner" aria-hidden="true"></span>불러오는 중이에요</div>
+</main>
+<footer class="bm-footer bm-legal-foot bm-caption" data-legal-foot><span class="bm-legal-foot__note">테스트 결제·시연용 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</span><a class="bm-link" href="/shared/legal/privacy.html">개인정보 처리방침</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/terms.html">이용약관</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/refund.html">환불 정책</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/app/#/credits">사진 출처</a></footer>
+<noscript><p class="bm-notice bm-notice--warning">이 화면은 자바스크립트가 켜져 있어야 동작해요.</p></noscript>
+<script type="module">
+/* X-01 시작(역할 고르기) · X-02 로그인·가입 · X-03 가족 번호 넣기 · 데모로 둘러보기 (T030, 계약 5절) */
+import { BM, html, raw, icon, notice, sheet, showFieldErrors, clearFieldErrors, setBusy, errMsg, $, $$ } from "/app/bm-ui.js";
+
+const SLOT_HOME = { app: "/app/", guardian: "/guardian/", senior: "/senior/", child: "/child/", merchant: "/merchant/", admin: "/admin/" };
+const ROLE_SLOT = { general: "app", guardian: "guardian", senior: "senior", child: "child", merchant: "merchant", admin: "admin" };
+const ROLE_NAME = { general: "혼자 주문하는 분", guardian: "보호자", senior: "어르신", child: "어린이", merchant: "가게 사장님", admin: "운영자" };
+const slotOfHome = (p) => (Object.entries(SLOT_HOME).find(([, v]) => v === p) || ["app"])[0];
+const api = (m, p, b, slot) => BM.api(m, p, b, { slot, noRedirect: true });
+const view = $("#view");
+const qs = new URLSearchParams(location.search);
+let META = { invite_code_digits: 8, password_min_len: 8, demo_login_enabled: false };
+let LOGGED = [];   // [{slot, me}]
+
+async function boot() {
+  try { META = await api("GET", "/api/meta", undefined, "app"); if (META.test_notice) $("#teststrip").textContent = META.test_notice; } catch (e) { /* 기본값 */ }
+  const res = await Promise.all(Object.keys(SLOT_HOME).map(async (slot) => { try { return { slot, me: await api("GET", "/api/me", undefined, slot) }; } catch (e) { return null; } }));
+  LOGGED = res.filter(Boolean).filter((x) => ROLE_SLOT[x.me.user.role] === x.slot);
+  // 이미 들어와 있으면 그 역할 홈으로(화면 명세 X-01). 여러 역할이 들어와 있거나 '처음으로'로 왔으면 머문다.
+  if (LOGGED.length === 1 && !qs.get("stay") && !qs.get("role") && !location.hash) { location.replace(LOGGED[0].me.user.home_path); return; }
+  window.addEventListener("hashchange", route);
+  if (qs.get("role") && !location.hash) {
+    const r = qs.get("role");
+    history.replaceState(null, "", location.search + "#/" + (r === "child" ? "code/child" : r === "senior" && !qs.get("login") ? "code/senior" : "login/" + r));
+  }
+  route();
+}
+function route() {
+  const [path] = location.hash.replace(/^#/, "").split("?");
+  const parts = path.split("/").filter(Boolean);
+  let out;
+  if (!parts.length) out = start();
+  else if (parts[0] === "login") out = login(parts[1] || "guardian");
+  else if (parts[0] === "signup") out = signup(parts[1] || "guardian");
+  else if (parts[0] === "senior") out = senior();
+  else if (parts[0] === "code") return code(parts[1] || "senior");
+  else if (parts[0] === "demo") return demo();
+  else out = start();
+  paint(out);
+}
+function paint(out) {
+  view.innerHTML = String(out);
+  window.scrollTo(0, 0);
+  const h = $("h1", view); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+}
+const back = (href = "#/") => html`<a class="bm-btn bm-btn--ghost bm-btn--sm bm-back" href="${href}">${icon("chevron-left")}처음으로</a>`;
+
+/* ───── X-01 시작 ───── */
+function start() {
+  document.title = "밥마중 — 시작하기";
+  return html`<div class="bm-stack bm-stack--loose">
+    <div class="bm-start-hero"><img src="/shared/brand/logo-mark.svg" alt=""><h1 class="bm-h1">밥마중</h1><p class="bm-body">따뜻한 밥 한 끼, 가족이 챙겨 드려요</p></div>
+    <a class="bm-btn bm-btn--primary bm-btn--block" id="split-link" href="/split.html">${icon("swap")}보호자·어르신 나란히 보기</a>
+    ${LOGGED.length ? html`<section class="bm-stack bm-stack--tight" aria-label="이어서 하기"><h2 class="bm-h3">들어와 있는 계정</h2>
+      ${LOGGED.map((x) => html`<a class="bm-list-row bm-card" href="${x.me.user.home_path}"><span class="bm-list-row__main"><span class="bm-list-row__title">${x.me.user.display_name}님으로 이어서 하기</span><span class="bm-list-row__sub">${ROLE_NAME[x.me.user.role] || x.me.user.role} 화면${x.me.session && x.me.session.kind === "demo" ? " · 데모" : ""}</span></span>${icon("chevron-right", "bm-list-row__chev")}</a>`)}</section>` : ""}
+    <section class="bm-actions" aria-label="누가 쓰시나요?"><h2 class="bm-h2">누가 쓰시나요?</h2>
+      <a class="bm-role-btn bm-role-btn--senior" href="#/code/senior"><img class="bm-role-btn__pic" src="/shared/brand/role-senior.svg" alt=""><span class="bm-role-btn__text">어르신으로 시작<span class="bm-role-btn__sub">보호자에게 받은 가족 번호를 눌러요</span></span></a>
+      <a class="bm-role-btn bm-role-btn--guardian" href="#/login/guardian"><img class="bm-role-btn__pic" src="/shared/brand/role-guardian.svg" alt=""><span class="bm-role-btn__text">보호자로 시작<span class="bm-role-btn__sub">가족 식사·한도·승인을 챙겨요</span></span></a>
+      <a class="bm-role-btn bm-role-btn--child" href="#/code/child"><img class="bm-role-btn__pic" src="/shared/brand/role-child.svg" alt=""><span class="bm-role-btn__text">어린이로 시작<span class="bm-role-btn__sub">가족 번호를 눌러요</span></span></a>
+      <a class="bm-role-btn bm-role-btn--merchant" href="/merchant/"><img class="bm-role-btn__pic" src="/shared/brand/role-merchant.svg" alt=""><span class="bm-role-btn__text">가게 사장님으로 시작<span class="bm-role-btn__sub">주문을 받고 관리해요</span></span></a></section>
+    ${META.demo_login_enabled ? html`<a class="bm-btn bm-btn--block" href="#/demo">${icon("eye")}데모로 둘러보기</a>` : ""}
+    <button type="button" class="bm-btn bm-btn--ghost bm-btn--block" id="install" hidden>${icon("plus")}홈 화면에 앱으로 설치하기</button>
+    <nav class="bm-start-links" aria-label="다른 입구"><a class="bm-link" href="/admin/">${icon("chart", "bm-icon--sm")} 운영자</a></nav>
+    ${notice("demo", "시연용 서비스예요", "주문할 수 있는 곳은 데모 가게뿐이고 결제는 테스트예요. 실제 정보를 넣지 마세요.")}
+  </div>`;
+}
+
+/* ───── 어르신: 가족 번호 또는 아이디 ───── */
+function senior() {
+  document.title = "어르신으로 시작 · 밥마중";
+  return html`<div class="bm-stack" data-mode="senior">${back()}<h1 class="bm-h1">어르신으로 시작</h1>
+    <p class="bm-body">보호자에게 받은 가족 번호를 누르면 시작돼요. 비밀번호는 필요 없어요.</p>
+    <div class="bm-actions"><a class="bm-btn bm-btn--primary bm-btn--lg bm-btn--block" href="#/code/senior">${icon("family")}가족 번호 넣기</a>
+      <a class="bm-btn bm-btn--block" href="#/login/senior">아이디로 들어가기</a></div>
+    <p class="bm-sub">가족 번호가 없으면 보호자에게 부탁해 주세요. 어르신 계정은 보호자가 가족 화면에서 만들어요.</p></div>`;
+}
+
+/* ───── X-02 로그인 ───── */
+function login(role) {
+  document.title = `${ROLE_NAME[role] || ""} 로그인 · 밥마중`;
+  const canSignup = role === "guardian";  /* D37·D38-1: 화면에서 가입은 보호자만(일반·어르신 가입 진입점 제거, 서버 API·기존 계정 로그인은 그대로) */
+  return html`<div class="bm-stack">${back(role === "senior" ? "#/senior" : "#/")}<h1 class="bm-h1">${role === "guardian" ? "보호자 로그인" : role === "senior" ? "어르신 로그인" : role === "general" ? "로그인" : ROLE_NAME[role] + " 로그인"}</h1>
+    ${qs.get("expired") ? notice("warning", "로그인 시간이 끝났어요", "다시 들어와 주세요.") : ""}
+    <form class="bm-stack" id="login-form" novalidate>
+      <div class="bm-field"><label class="bm-label" for="lg-id">아이디</label><input class="bm-input" id="lg-id" name="login_id" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="bm-field"><label class="bm-label" for="lg-pw">비밀번호</label><input class="bm-input" id="lg-pw" name="password" type="password" autocomplete="current-password"></div>
+      <p class="bm-error-text" id="lg-err" role="alert" hidden></p>
+      <button type="submit" class="bm-btn bm-btn--primary bm-btn--lg bm-btn--block">들어가기</button></form>
+    ${canSignup ? html`<p class="bm-body">처음이에요? <a class="bm-link" href="#/signup/${role}">가입하기</a></p>` : ""}
+    ${META.demo_login_enabled ? html`<p class="bm-sub">계정 없이 보려면 <a class="bm-link" href="#/demo">데모로 둘러보기</a></p>` : ""}</div>`;
+}
+async function doLogin(form) {
+  const role = location.hash.split("/")[2] || "guardian";
+  const fd = new FormData(form); const err = $("#lg-err");
+  const body = { login_id: (fd.get("login_id") || "").trim(), password: fd.get("password") || "" };
+  err.hidden = true; clearFieldErrors(form);
+  if (!body.login_id || !body.password) { err.textContent = "아이디와 비밀번호를 적어 주세요."; err.hidden = false; return; }
+  const btn = form.querySelector("[type=submit]"); setBusy(btn, true, "들어가는 중");
+  const slot = ROLE_SLOT[role] || "app";
+  try {
+    let me = await api("POST", "/api/auth/login", body, slot);
+    const real = ROLE_SLOT[me.user.role];
+    if (real !== slot) { // 다른 역할 계정 → 그 역할 칸(쿠키)으로 다시 로그인
+      try { await api("POST", "/api/auth/logout", undefined, slot); } catch (e) { /* */ }
+      me = await api("POST", "/api/auth/login", body, real);
+    }
+    const next = qs.get("next");
+    location.href = next && next.startsWith(me.user.home_path) ? next : me.user.home_path;
+  } catch (e) {
+    setBusy(btn, false);
+    err.textContent = e.code === "login_failed" ? "아이디나 비밀번호가 맞지 않아요. 다시 적어 주세요."
+      : e.code === "rate_limited" ? `여러 번 틀려서 잠시 막혔어요. ${Math.ceil((e.retry_after_sec || 600) / 60)}분 뒤에 다시 해 주세요.` : errMsg(e);
+    err.hidden = false;
+    $("#lg-pw").setAttribute("aria-invalid", "true"); $("#lg-pw").setAttribute("aria-describedby", "lg-err");
+  }
+}
+
+/* ───── 가입 ───── */
+function signup(role) {
+  document.title = "보호자로 가입 · 밥마중";
+  /* D38-1: 가입은 보호자만. 어르신·아이 계정은 보호자가 가족 화면에서 만들고 가족 번호로 들어온다. */
+  return html`<div class="bm-stack">${back("#/login/guardian")}<h1 class="bm-h1">보호자로 가입</h1>
+    ${notice("demo", "시연용이에요. 실제 정보를 넣지 마세요", "이름은 별명이어도 돼요. 어르신·아이 계정은 가입한 뒤 가족 화면에서 만들어 가족 번호를 드려요.")}
+    <form class="bm-stack" id="signup-form" novalidate>
+      <input type="hidden" name="role" value="guardian">
+      <div class="bm-field"><label class="bm-label" for="su-name">부를 이름</label><input class="bm-input" id="su-name" name="display_name" maxlength="20" autocomplete="nickname"></div>
+      <div class="bm-field"><label class="bm-label" for="su-id">아이디</label><input class="bm-input" id="su-id" name="login_id" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"><p class="bm-hint">영어 소문자와 숫자 4~20자</p></div>
+      <div class="bm-field"><label class="bm-label" for="su-pw">비밀번호</label><input class="bm-input" id="su-pw" name="password" type="password" autocomplete="new-password"><p class="bm-hint">${META.password_min_len || 8}자 이상, 아이디와 다르게</p></div>
+      <div class="bm-field"><label class="bm-label" for="su-pw2">비밀번호 한 번 더</label><input class="bm-input" id="su-pw2" name="password2" type="password" autocomplete="new-password"></div>
+      <div class="bm-stack bm-stack--tight" data-field="agree">
+        <label class="bm-check"><input type="checkbox" name="agree_terms"><span class="bm-check__box"></span><span>이용약관에 동의해요(필수) <a class="bm-link" href="#" data-legal="terms">보기</a></span></label>
+        <label class="bm-check"><input type="checkbox" name="agree_privacy"><span class="bm-check__box"></span><span>개인정보 수집·이용에 동의해요(필수) <a class="bm-link" href="#" data-legal="privacy">보기</a></span></label>
+        <p class="bm-caption">약관과 처리방침은 법률 검토 전 초안이에요. 광고 수신 동의는 받지 않아요.</p></div>
+      <button type="submit" class="bm-btn bm-btn--primary bm-btn--lg bm-btn--block">보호자로 가입하기</button></form></div>`;
+}
+async function doSignup(form) {
+  const fd = new FormData(form); const errs = {};
+  const role = fd.get("role");
+  if (!role) errs.role = "어떻게 쓰실지 골라 주세요.";
+  if (!(fd.get("display_name") || "").trim()) errs.display_name = "부를 이름을 적어 주세요.";
+  const id = (fd.get("login_id") || "").trim().toLowerCase();
+  if (!/^[a-z0-9]{4,20}$/.test(id)) errs.login_id = "아이디는 영어 소문자와 숫자 4~20자로 적어 주세요.";
+  const pw = fd.get("password") || "";
+  if (pw.length < (META.password_min_len || 8)) errs.password = `비밀번호는 ${META.password_min_len || 8}자 이상으로 적어 주세요.`;
+  else if (pw === id) errs.password = "비밀번호를 아이디와 다르게 적어 주세요.";
+  if (pw !== fd.get("password2")) errs.password2 = "비밀번호가 서로 달라요.";
+  if (!fd.get("agree_terms") || !fd.get("agree_privacy")) errs.agree = "필수 동의 두 가지에 체크해 주세요.";
+  if (Object.keys(errs).length) { showFieldErrors(form, errs); return; }
+  clearFieldErrors(form);
+  const btn = form.querySelector("[type=submit]"); setBusy(btn, true, "가입하는 중");
+  try {
+    const me = await api("POST", "/api/auth/signup", { role, login_id: id, password: pw, display_name: fd.get("display_name").trim(), agree_terms: true, agree_privacy: true }, ROLE_SLOT[role]);
+    location.href = me.user.home_path + (role === "guardian" ? "#/family/new" : "");
+  } catch (e) {
+    setBusy(btn, false);
+    if (e.fields) showFieldErrors(form, e.fields); else await sheet({ title: "가입하지 못했어요", desc: errMsg(e), cancel: "확인" });
+  }
+}
+async function openLegal(kind) {
+  try {
+    const r = await api("GET", "/api/legal/documents", undefined, "app");
+    const d = (r.documents || []).find((x) => x.kind === kind);
+    if (d && d.url) { window.open(d.url, "_blank", "noopener"); return; }
+    throw Object.assign(new Error("문서를 찾지 못했어요"), { status: 404 });
+  } catch (e) { await sheet({ title: kind === "terms" ? "이용약관" : "개인정보 처리방침", desc: "문서를 아직 불러올 수 없어요(준비 중). 법률 검토 전 초안으로 만들어지고 있어요.", cancel: "확인" }); }
+}
+
+/* ───── X-03 가족 번호 넣기 ───── */
+function code(role) {
+  document.title = "가족 번호 넣기 · 밥마중";
+  const N = META.invite_code_digits || 8;
+  let digits = "";
+  let retry = null;  /* 409 invite_wrong_slot: 번호는 소모되지 않았다 → 맞는 칸으로 같은 번호 다시 넣기 {role, code} (T034) */
+  const draw = (msg, kind) => {
+    paintKeep(html`<div class="bm-stack" data-mode="${role === "child" ? "child" : "senior"}">${back("#/")}
+      <h1 class="bm-h1">${role === "child" ? "가족 번호를 눌러요" : "가족 번호 넣기"}</h1>
+      <p class="bm-body">${role === "child" ? "엄마 아빠가 알려 준 번호예요." : `보호자에게 받은 ${N}자리 번호를 눌러 주세요.`}</p>
+      <div class="bm-code bm-code--8" role="img" aria-label="가족 번호 ${N}자리 중 ${digits.length}자리 입력됨">${Array.from({ length: N }, (_, i) => html`<span class="bm-code__slot ${i < digits.length ? "is-filled" : i === digits.length ? "is-active" : ""}">${digits[i] || ""}</span>`)}</div>
+      <p class="${kind === "err" ? "bm-error-text" : "bm-sub"}" role="status" id="code-msg">${msg || ""}</p>
+      ${retry ? html`<button type="button" class="bm-btn bm-btn--primary bm-btn--block" data-k="retry">${retry.role === "child" ? "아이 화면으로 같은 번호 넣기" : `${ROLE_NAME[retry.role] || retry.role} 화면으로 같은 번호 넣기`}</button>` : ""}
+      <div class="bm-keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => html`<button type="button" class="bm-keypad__key" data-k="${n}">${n}</button>`)}
+        <button type="button" class="bm-keypad__key bm-keypad__key--fn" data-k="clear">다 지우기</button><button type="button" class="bm-keypad__key" data-k="0">0</button>
+        <button type="button" class="bm-keypad__key bm-keypad__key--fn" data-k="back">${icon("arrow-left")}<span class="bm-sr-only">하나 지우기</span><span aria-hidden="true">지우기</span></button></div>
+      <button type="button" class="bm-btn bm-btn--primary bm-btn--lg bm-btn--block" data-k="ok" ${digits.length < N ? raw("disabled") : ""}>${role === "child" ? "시작하기" : "들어가기"}</button></div>`);
+  };
+  const paintKeep = (out) => { const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null; view.innerHTML = String(out); if (f) { const b = view.querySelector(`[data-k="${f}"]`); if (b && !b.disabled) b.focus(); } };
+  draw();
+  const h = $("h1", view); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+  view.onclick = async (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    const k = b.dataset.k;
+    if (k === "retry" && retry) {
+      const want = retry; retry = null; view.onclick = null;
+      try {
+        const r = await api("POST", "/api/auth/invite/redeem", { code: want.code }, ROLE_SLOT[want.role]);
+        location.href = r.user.home_path; return;
+      } catch (er) { location.hash = "#/code/" + want.role; return; }
+    }
+    if (/^\d$/.test(k)) { retry = null; if (digits.length < N) digits += k; draw(); }
+    else if (k === "back") { digits = digits.slice(0, -1); draw(); }
+    else if (k === "clear") { digits = ""; draw(); }
+    else if (k === "ok" && digits.length === N) {
+      draw("확인하고 있어요");
+      try {
+        const r = await api("POST", "/api/auth/invite/redeem", { code: digits }, ROLE_SLOT[role]);
+        const real = ROLE_SLOT[r.user.role];
+        if (real !== ROLE_SLOT[role]) {
+          try { await api("POST", "/api/auth/logout", undefined, ROLE_SLOT[role]); } catch (er) { /* */ }
+          digits = ""; draw(`이 번호는 ${ROLE_NAME[r.user.role]} 기기용이었어요. 보호자에게 새 번호를 받아 ‘${ROLE_NAME[r.user.role]}로 시작’에서 눌러 주세요.`, "err"); return;
+        }
+        view.onclick = null;
+        location.href = r.user.home_path;
+      } catch (er) {
+        if (er.code === "invite_wrong_slot" && er.member_role && ROLE_SLOT[er.member_role]) {
+          retry = { role: er.member_role, code: digits }; digits = "";
+          draw(`이 번호는 ${er.member_role === "child" ? "아이" : ROLE_NAME[er.member_role] || er.member_role} 번호예요. 번호는 그대로 쓸 수 있어요. 아래 버튼을 누르면 맞는 화면으로 들어가요.`, "err");
+          return;
+        }
+        digits = "";
+        draw(er.code === "invite_code_invalid" ? (role === "child" ? "번호가 맞지 않아요. 엄마 아빠에게 다시 물어봐요." : "번호가 맞지 않아요. 보호자에게 번호를 물어봐 주세요.")
+          : er.code === "rate_limited" ? `여러 번 틀려서 잠시 막혔어요. ${Math.ceil((er.retry_after_sec || 600) / 60)}분 뒤에 다시 해 주세요.`
+          : er.code === "invite_code_format" ? `${N}자리 숫자를 눌러 주세요.` : errMsg(er), "err");
+      }
+    }
+  };
+}
+
+/* ───── 데모로 둘러보기(FR-010) ───── */
+async function demo() {
+  document.title = "데모로 둘러보기 · 밥마중";
+  paint(html`<div class="bm-stack">${back()}<h1 class="bm-h1">데모로 둘러보기</h1><div class="bm-loading" role="status"><span class="bm-spinner" aria-hidden="true"></span>불러오는 중이에요</div></div>`);
+  let r;
+  try { r = await api("GET", "/api/auth/demo-accounts", undefined, "app"); }
+  catch (e) { paint(html`<div class="bm-stack">${back()}<h1 class="bm-h1">데모로 둘러보기</h1>${notice(e.status === 404 ? "" : "danger", e.status === 404 ? "지금은 데모로 둘러볼 수 없어요" : "불러오지 못했어요", e.status === 404 ? "이 서버에서는 데모 로그인이 꺼져 있어요." : errMsg(e))}</div>`); return; }
+  const band = { preschool: "미취학", lower_elementary: "초등 저학년" };
+  paint(html`<div class="bm-stack">${back()}<h1 class="bm-h1">데모로 둘러보기</h1>
+    ${notice("demo", "데모 계정이에요", r.notice || "실제 정보를 넣지 마세요.")}
+    <p class="bm-sub">고른 역할의 화면으로 바로 들어가요. 데모 계정은 12시간 쓰지 않으면 끝나요.</p>
+    <div class="bm-demo-list">${(r.accounts || []).map((a) => html`<button type="button" class="bm-btn bm-btn--block" data-demo="${a.user_id}" data-home="${a.home_path}"><span class="bm-badge bm-badge--${{ senior: "role-senior", guardian: "role-guardian", child: "role-child" }[a.role] || "demo"}">${ROLE_NAME[a.role] || a.role}</span>${a.display_name}${a.child_age_band ? ` (${band[a.child_age_band] || a.child_age_band})` : ""}</button>`)}</div>
+    <a class="bm-btn bm-btn--ghost bm-btn--block" href="/split.html">${icon("swap")}보호자·어르신 나란히 보기</a></div>`);
+  view.onclick = async (e) => {
+    const b = e.target.closest("[data-demo]"); if (!b) return;
+    setBusy(b, true, "들어가는 중");
+    try { const me = await api("POST", "/api/auth/demo-login", { user_id: Number(b.dataset.demo) }, slotOfHome(b.dataset.home)); location.href = me.user.home_path; }
+    catch (er) { setBusy(b, false); await sheet({ title: "들어가지 못했어요", desc: errMsg(er), cancel: "확인" }); }
+  };
+}
+
+view.addEventListener("submit", (e) => {
+  if (e.target.id === "login-form") { e.preventDefault(); doLogin(e.target); }
+  if (e.target.id === "signup-form") { e.preventDefault(); doSignup(e.target); }
+});
+view.addEventListener("click", (e) => { const l = e.target.closest("[data-legal]"); if (l) { e.preventDefault(); openLegal(l.dataset.legal); } });
+window.addEventListener("hashchange", () => { view.onclick = null; });
+
+/* PWA 설치 */
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; const b = $("#install"); if (b) b.hidden = false; });
+document.addEventListener("click", async (e) => { if (e.target.closest("#install") && installEvt) { installEvt.prompt(); installEvt = null; e.target.closest("#install").hidden = true; } });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+boot();
+</script>
+</body>
+</html>

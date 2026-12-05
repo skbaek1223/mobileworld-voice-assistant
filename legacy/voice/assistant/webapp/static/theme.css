@@ -1,0 +1,170 @@
+/* 밥마중 앱 테마 (시안 B · 홍시색). 원래 늘밥 화면의 style.css 뒤에 붙어 색과 모양만 바꾼다.
+ * 어르신 눈에 맞춘 팔레트: 따뜻하고 진한 색, 파랑·보라 없음, 흰 글씨 대비 4.5:1 이상,
+ * 바탕은 눈부심이 적은 한지 아이보리. 글자 크기·터치 크기는 원래 규칙(22px·60px·24px)을 그대로 둔다. */
+:root {
+  --nb-bg: #FFF7EA;              /* 한지 아이보리 */
+  --nb-surface: #FFFFFF;
+  --nb-surface-strong: #FDEBDC;
+  --nb-primary: #C2410C;         /* 홍시: 흰 글씨 5.2:1 */
+  --nb-primary-text: #A8380A;    /* 아이보리 위 가격 글씨 6.0:1 */
+  --nb-notice-bg: #FFF1DD;
+  --nb-card-sheen: none;
+  --b-pick-bg: #C2410C;
+  --b-pick-bg-pressed: #842B06;
+  --b-last-bg: #FFF1DD;
+  --b-card-pic: 220px;
+  --b-card-pic-small: 180px;
+  --bm-shade: #842B06;
+  --bm-line: #EDD6BF;
+}
+
+/* 연습용·데모 표시는 앱에서 보이지 않게 */
+.demo-notice, .notice-box, .demo-box, [data-testid="demo-guide"], [data-testid="practice-notice"],
+#lg-p .note, [data-testid="link-split"], #demo-session-note,
+[data-testid="link-signup"] { display: none !important; }  /* sign-up is gone: both roles enter with one tap */
+
+/* 앱 머리줄: 위에 붙어 있고, 홈에서는 밥마중 로고, 안쪽 화면에서는 "뒤로" */
+.topbar {
+  position: sticky; top: 0; z-index: 20; max-width: none; min-height: 76px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  background: #FFFFFF; border-bottom: 2px solid var(--bm-line);
+}
+.bm-brand { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 900; color: var(--nb-text); background: #FFFFFF; }
+.bm-brand img { width: 44px; height: 44px; border-radius: 13px; }
+.btn-nav-back:not([hidden]) + .bm-brand { display: none; }
+.topbar .btn { min-height: 60px; border-radius: 16px; box-shadow: none; }
+main { padding-top: 16px; padding-bottom: 160px; }  /* room for the voice caption bar */
+
+/* 버튼: 둥글고, 아래 그림자로 눌리는 버튼처럼 */
+button, .btn { border-radius: 20px; }
+.btn-primary { border-color: var(--nb-primary); box-shadow: 0 6px 0 var(--bm-shade); }
+.btn-primary:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--bm-shade); }
+.btn-secondary, .btn-danger { box-shadow: 0 4px 0 rgba(36, 23, 16, .22); }
+.btn-secondary:active, .btn-danger:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(36, 23, 16, .22); }
+
+/* 메뉴 카드: 흰 카드 + 실제 음식 사진 */
+.menu-card { background: #FFFFFF; border: 3px solid var(--bm-line); border-radius: 24px; box-shadow: 0 4px 14px rgba(36, 23, 16, .08); }
+.menu-pic, .confirm-pic, .order-pic, .proxy-pic { object-fit: cover; border-radius: 18px; }
+.menu-price, .menu-category { background: transparent; }
+[data-variant="b"] .menu-card.b-card {
+  padding: 0; gap: 6px; overflow: hidden; background: #FFFFFF;
+  border: 3px solid var(--bm-line); border-radius: 26px;
+}
+[data-variant="b"] .b-card .menu-pic { width: 100%; height: var(--b-card-pic); border-radius: 0; }
+[data-variant="b"] .b-card .menu-pic[width="150"] { width: 100%; height: var(--b-card-pic-small); }
+[data-variant="b"] .b-card .menu-name { padding: 6px 18px 0; }
+[data-variant="b"] .b-card .menu-price { padding: 0 18px; background: transparent; }
+
+/* 확인 화면: 사진을 화면 폭으로 크게 */
+.confirm-pic { width: 100%; height: 200px; margin: 0 0 12px; border-radius: 24px; }
+
+/* 알림 상자들도 같은 결로 */
+.child-notice { border-color: var(--bm-line); border-radius: 18px; background: var(--nb-notice-bg); }
+.health-note { color: #1E4A2B; }
+
+/* "다른 메뉴" 화면: [뒤로] [다른 거 볼래요] 한 줄. 위쪽 "뒤로"는 숨기고 로고를 보인다 */
+.bm-pam-row { display: flex; gap: 16px; align-items: stretch; margin: 0 0 24px; }
+.bm-pam-row #bm-pam-back { flex: 0 0 112px; width: 112px; margin: 0; }
+.bm-pam-row #pam-actions { flex: 1 1 auto; min-width: 0; margin: 0; }
+.bm-pam-row #pam-actions .btn { height: 100%; white-space: nowrap; }
+body:has(#pa-m:not([hidden])) #btn-nav-back { display: none; }
+body:has(#pa-m:not([hidden])) .bm-brand { display: flex; }
+
+/* 주문 단계: 무지개색 세로 막대 대신 택배 조회처럼 가로 한 줄.
+ * 지난 단계 = 초록 테두리 + 체크, 지금 단계 = 크게 + 홍시색 테두리, 남은 단계 = 흐린 회색. 선으로 이어 진행이 보이게 */
+ol.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 8px 0 28px; }
+ol.steps .step {
+  position: relative; flex-direction: column; justify-content: flex-start; gap: 8px;
+  min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: var(--nb-text-sub); font-size: 22px; text-align: center;
+}
+ol.steps .step .step-pic {
+  position: relative; z-index: 1; width: 68px; height: 68px; margin-top: 6px; padding: 6px;
+  border-radius: 50%; background: #FFFFFF; border: 4px solid #E3D2C0; filter: grayscale(1); opacity: .5;
+}
+ol.steps .step-done .step-pic { border-color: #2E6B30; filter: none; opacity: 1; }
+ol.steps .step-current .step-pic {
+  width: 80px; height: 80px; margin-top: 0; border-color: var(--nb-primary); filter: none; opacity: 1;
+  box-shadow: 0 0 0 6px #FDE3D0;
+}
+ol.steps .step:not(:first-child)::before {
+  content: ""; position: absolute; z-index: 0; top: 37px; right: 50%; width: 100%; height: 6px; background: #E3D2C0;
+}
+ol.steps .step-done:not(:first-child)::before, ol.steps .step-current:not(:first-child)::before { background: #2E6B30; }
+ol.steps .step-done::after {
+  content: "\2713"; position: absolute; z-index: 2; top: 0; left: calc(50% + 16px);
+  width: 28px; height: 28px; border-radius: 50%; background: #2E6B30; color: #FFFFFF;
+  font-size: 18px; font-weight: 900; line-height: 28px; text-align: center;
+}
+ol.steps .step-label { font-weight: 700; }
+ol.steps .step-done .step-label { color: #1E4A2B; }
+ol.steps .step-current .step-label { color: #A8380A; font-size: 24px; font-weight: 900; }
+ol.steps .step-mark {  /* "끝"/"지금" stays for screen readers; the picture shows it */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0;
+}
+ol.steps { margin-top: 20px; }
+/* 지금 상태 글씨도 파랑·보라 대신: 진행 중은 홍시색, 도착은 초록 */
+[data-testid="order-status"][data-status] { color: #A8380A; background: transparent; }
+[data-testid="order-status"][data-status="arrived"] { color: #1E4A2B; }
+[data-testid="order-status"][data-status="cancelled"] { color: var(--nb-danger); }
+/* 도착은 다 끝난 것: 초록으로 */
+ol.steps .step-current[data-step="arrived"] .step-pic { border-color: #2E6B30; box-shadow: 0 0 0 6px #DCEEDC; }
+ol.steps .step-current[data-step="arrived"] .step-label { color: #1E4A2B; }
+
+/* 첫 화면 역할 버튼: 사람 그림을 크게, 동그랗게 */
+.btn-role .role-pic { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 3px #FFFFFF; }
+
+/* 어르신 첫 화면: 메뉴 3개씩 큰 사진 줄로 (스크롤 없이), 아래에 [앞 메뉴] [다른 메뉴 보기] */
+#pa-1 h1 { margin-bottom: 12px; }
+#pa-1 .child-notice { display: none; }
+.card-list.bm-all { gap: 12px; margin: 0 0 16px; }
+.bm-all .menu-card { min-height: 108px; padding: 6px 16px 6px 6px; gap: 14px; border-radius: 22px; }
+.bm-all .menu-name { line-height: 1.2; }
+.bm-all .menu-card .menu-pic { width: 96px; height: 96px; border-radius: 16px; }
+.bm-all .menu-name { font-size: 28px; }
+.bm-all .menu-price { margin-top: 2px; font-size: 24px; }
+.bm-all .menu-card::after {  /* 누르는 줄이라는 표시: 오른쪽 화살표 */
+  content: ""; margin-left: auto; flex: none; width: 14px; height: 14px;
+  border-right: 4px solid #6B5546; border-top: 4px solid #6B5546; transform: rotate(45deg);
+}
+#pa-1 .actions { flex-direction: row; gap: 14px; margin: 0 0 12px; }
+#pa-1 .actions .btn { width: auto; flex: 1 1 0; white-space: nowrap; }
+#pa-1 .actions #bm-pa1-back { flex: 0 0 132px; }
+#pa-1 .b-position { display: none !important; }  /* 버튼이 위로 올라오게: 쪽 번호는 생략 */
+
+/* 도착까지 남은 시간: 상태 문장 바로 아래, 크고 굵게 */
+.bm-remaining {
+  display: inline-block; margin: 4px 0 12px; padding: 8px 18px; border-radius: 18px;
+  font-size: 26px; font-weight: 900; color: #FFFFFF; background: #C2410C;
+}
+
+/* "어르신으로 시작": 버튼은 살구색(진한 글씨), 그림 배경은 홍시색 — 두 색을 서로 바꿈 */
+#login-role-parent { background: #F2A36B; border-color: #F2A36B; color: #241710; box-shadow: 0 6px 0 #B8703F; }
+#login-role-parent:active { box-shadow: 0 2px 0 #B8703F; }
+#login-role-parent .role-main { color: #241710; }
+/* "보호자로 시작": 연한 쑥색 버튼(진한 글씨) + 진한 초록 그림 배경 */
+#login-role-guardian { background: #B5DCAF; border-color: #B5DCAF; color: #241710; box-shadow: 0 6px 0 #6E9E68; }
+#login-role-guardian:active { box-shadow: 0 2px 0 #6E9E68; }
+#login-role-guardian .role-main { color: #241710; }
+
+/* 누가 주문했는지: 어르신이 직접 = 살구색, 보호자가 대신 = 쑥색 (첫 화면 버튼과 같은 색) */
+.ordered-by { border-radius: 16px; font-weight: 800; }
+.ordered-by[data-ordered-by="parent"] { background: #F2A36B; border-color: #B8703F; color: #241710; }
+.ordered-by[data-ordered-by="guardian"] { background: #B5DCAF; border-color: #6E9E68; color: #241710; }
+
+/* 어느 배달앱으로 주문했는지: 노란 상자로 눈에 띄게 */
+.platform-chip { background: #FFE08A !important; border: 3px solid #C99A1E !important; border-radius: 18px !important; }
+.platform-chip .platform-text { font-weight: 900; color: #241710; background: transparent; }
+.platform-chip .platform-no { color: #4A3828; background: transparent; }
+.platform-chip .platform-badge { background: #FFFFFF; border-radius: 10px; padding: 4px; }
+
+/* "대신 주문하기": "내가 대신 주문했어요"와 같은 쑥색 */
+#guardian-order-start { background: #B5DCAF; border-color: #6E9E68; color: #241710; box-shadow: 0 6px 0 #6E9E68; }
+#guardian-order-start:active { box-shadow: 0 2px 0 #6E9E68; }
+
+/* 흰 버튼 대신 색 있는 버튼: 보조 버튼 = 버터색, 취소 = 연분홍 (글씨는 진하게, 대비 4.5:1 이상) */
+.btn-secondary { background: #FFE7A3; border-color: #B8862B; color: #241710; box-shadow: 0 4px 0 #B8862B; }
+.btn-secondary:active { box-shadow: 0 1px 0 #B8862B; }
+.btn-danger { background: #FDE2DE; border-color: #9E1F18; color: #7A1712; box-shadow: 0 4px 0 #9E1F18; }
+.btn-danger:active { box-shadow: 0 1px 0 #9E1F18; }
+.topbar .btn-secondary { box-shadow: none; }

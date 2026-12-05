@@ -1,0 +1,4 @@
+agent-company: HEAD 579d8bb + 미커밋 변경 137개 (v5 실행 결과, 2026-11-06)
+mobileworld-voice-assistant: HEAD d189890
+running_app_1116: bapmajung_web/app (v5 앱 + 11/16 가입 흐름 수정)
+voice/assistant: bapmajung_web/MobileWorld/src/mobile_world/assistant (d189890 + server.py 수정 2건)

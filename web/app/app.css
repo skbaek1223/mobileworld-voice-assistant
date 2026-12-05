@@ -1,0 +1,98 @@
+/* 밥마중 v6 — 일반·보호자 화면 전용 배치 (T030). 색·크기는 토큰(var(--bm-…))만 쓴다. */
+.bm-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.bm-shell > main { flex: 1 0 auto; width: 100%; }
+.bm-grow { flex: 1 1 0; min-width: 0; }
+.bm-self-end { align-self: flex-end; }
+.bm-row--tight { gap: var(--bm-space-2); }
+.bm-row--nowrap { flex-wrap: nowrap; align-items: flex-end; }
+.bm-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bm-fieldset > legend { padding: 0; margin-bottom: var(--bm-space-2); }
+
+/* 머리줄: 넓은 화면에서는 아래 내비게이션 항목을 머리줄 오른쪽에 둔다(화면 명세 1절) */
+.bm-topnav { display: none; }
+.bm-topnav .bm-bottom-nav__item { flex: none; flex-direction: row; gap: var(--bm-space-2); min-height: var(--bm-touch-min); padding: 0 var(--bm-space-3); font-size: var(--bm-fs-sub); }
+.bm-topnav .bm-bottom-nav__item[aria-current="page"]::before { display: none; }
+.bm-topnav .bm-bottom-nav__item[aria-current="page"] { background: var(--bm-c-brand-tint); }
+@media (min-width: 960px) {
+  .bm-topnav { display: flex; gap: var(--bm-space-1); }
+  .bm-shell > .bm-dock--nav { display: none; }
+}
+.bm-icon-btn { position: relative; text-decoration: none; color: inherit; }
+.bm-bottom-nav__item { position: relative; }
+.bm-nav-count, .bm-icon-btn__count { font-variant-numeric: tabular-nums; }
+.bm-nav-count {
+  position: absolute; top: var(--bm-space-1); left: calc(50% + var(--bm-space-2)); min-width: 1.6em; padding: 0 var(--bm-space-1);
+  font-size: var(--bm-fs-caption); font-weight: 800; line-height: 1.5; text-align: center; color: var(--bm-c-on-brand); background: var(--bm-c-brand); border-radius: var(--bm-radius-pill);
+}
+.bm-topnav .bm-nav-count { position: static; }
+
+/* 대신 주문 띠 */
+.bm-proxybar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bm-space-2); padding: var(--bm-space-2) var(--bm-page-pad);
+  font-weight: 700; background: var(--bm-c-role-guardian); color: var(--bm-c-on-role); border-bottom: 1px solid var(--bm-c-role-guardian-edge); }
+
+/* 받는 곳 줄 */
+.bm-addr { display: flex; align-items: center; gap: var(--bm-space-3); min-height: var(--bm-touch-min); padding: var(--bm-space-2) var(--bm-space-3);
+  color: var(--bm-c-text); text-decoration: none; background: var(--bm-c-surface); border: 1px solid var(--bm-c-card-line); border-radius: var(--bm-radius); }
+.bm-addr > span { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+
+/* 링크로 쓰는 안내 상자 */
+.bm-notice--link { text-decoration: none; color: inherit; }
+.bm-back { align-self: flex-start; }
+.bm-hero { width: 100%; height: calc(var(--bm-photo-h) * 1.2); border-radius: var(--bm-radius-lg); }
+.bm-price--lg { font-size: var(--bm-fs-h2); }
+.bm-list-row--top { align-items: flex-start; }
+.bm-list-row--order { flex-wrap: wrap; }
+.bm-list-row--order > .bm-list-row__main { text-decoration: none; color: inherit; }
+.bm-list-row__main > .bm-row { margin-top: var(--bm-space-1); }
+.bm-reply { display: block; padding: var(--bm-space-2) var(--bm-space-3); font-size: var(--bm-fs-sub); background: var(--bm-c-surface-2); border-radius: var(--bm-radius-sm); }
+
+/* 별점 */
+.bm-stars { display: inline-flex; align-items: center; gap: var(--bm-space-1); }
+.bm-stars > span[aria-hidden] { color: var(--bm-c-line-strong); display: inline-flex; }
+.bm-stars > span.is-on { color: var(--bm-c-brand-text); }
+.bm-seg-radio { position: relative; flex: 1 1 0; }
+.bm-seg-radio > input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bm-seg-radio > span { display: flex; align-items: center; justify-content: center; min-height: var(--bm-chip-h); padding: 0 var(--bm-space-2); font-weight: 700; border: 1px solid var(--bm-c-line-strong); border-radius: var(--bm-radius-sm); background: var(--bm-c-surface); }
+.bm-seg-radio > input:checked + span { color: var(--bm-c-on-dark); background: var(--bm-c-text); border-color: var(--bm-c-text); }
+.bm-seg-radio > input:focus-visible + span { outline: var(--bm-focus-w) solid var(--bm-c-focus); outline-offset: 2px; }
+.bm-segment:has(.bm-seg-radio) { display: flex; gap: var(--bm-space-1); }
+
+/* 화면 아래 고정 줄과 본문이 겹치지 않게 */
+.has-dock { padding-bottom: var(--bm-space-4); }
+.bm-dock--cart { margin: var(--bm-space-4) calc(var(--bm-page-pad) * -1) 0; }
+.bm-shell--nav .bm-dock--cart { bottom: calc(var(--bm-touch-min) + var(--bm-space-4) + var(--bm-space-1)); }
+@media (min-width: 960px) { .bm-shell--nav .bm-dock--cart { bottom: 0; } }
+.bm-dock--cart .bm-cartbar { border-top: 1px solid var(--bm-c-line); }
+.bm-dock--nav { margin-top: var(--bm-space-6); }
+
+/* 문의 대화 */
+.bm-chat { list-style: none; margin: 0; padding: 0; }
+.bm-chat__msg { padding: var(--bm-space-3); background: var(--bm-c-surface); border: 1px solid var(--bm-c-line); border-radius: var(--bm-radius); }
+.bm-chat__msg.is-mine { background: var(--bm-c-brand-tint); }
+
+/* 보호자: 가족 카드·가족 번호 */
+.bm-member { display: flex; align-items: center; gap: var(--bm-space-3); }
+.bm-avatar--senior { background: var(--bm-c-role-senior); }
+.bm-avatar--child { background: var(--bm-c-role-child); }
+.bm-avatar--guardian { background: var(--bm-c-role-guardian); }
+.bm-code--8 .bm-code__slot { flex-basis: calc(var(--bm-touch-min) * .9); }
+.bm-invite { padding: var(--bm-pad-card); text-align: center; background: var(--bm-c-surface); border: 2px solid var(--bm-c-brand); border-radius: var(--bm-radius-lg); }
+.bm-preview { padding: var(--bm-pad-card); background: var(--bm-c-bg); border: 2px dashed var(--bm-c-line-strong); border-radius: var(--bm-radius-lg); }
+.bm-checklist { display: grid; gap: var(--bm-space-2); }
+.bm-help-card { border-color: var(--bm-c-warning-fill); background: var(--bm-c-warning-tint); }
+
+/* 시작 화면 */
+.bm-start-hero { display: flex; flex-direction: column; align-items: center; gap: var(--bm-space-3); padding-top: var(--bm-space-6); text-align: center; }
+.bm-start-hero img { width: calc(var(--bm-icon) * 3.5); height: calc(var(--bm-icon) * 3.5); border-radius: 28%; }
+.bm-start-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--bm-space-2) var(--bm-space-5); }
+.bm-demo-list { display: grid; gap: var(--bm-space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.bm-footer { padding: var(--bm-space-6) var(--bm-page-pad) var(--bm-space-8); text-align: center; }
+
+h1[tabindex="-1"]:focus { outline: none; }
+
+/* T038: 가족 카드(구성원별 설정 버튼 2칸씩), 유형 고르기 카드, 짧은 요약 */
+.bm-actions--wrap > * { flex: 1 1 calc(50% - var(--bm-gap-touch)); min-width: 0; }
+.bm-card--link { color: inherit; text-decoration: none; }
+.bm-card--link:hover { background: var(--bm-c-surface-2); }
+.bm-summary--compact { gap: var(--bm-space-1); }
+.bm-summary--compact .bm-summary__row { padding-block: var(--bm-space-1); }

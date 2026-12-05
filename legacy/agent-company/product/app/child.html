@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밥마중 - 보호자 화면</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app_icon_192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="adapters/pa.js"></script>
+  <script src="adapters/pb.js"></script>
+  <script src="adapters/pc.js"></script>
+  <script src="mock_api.js"></script>
+  <script src="server_sync.js"></script>
+  <!-- 로그인 전 보호: 보호자 세션이 없으면 그림이 그려지기 전에 login.html 로 -->
+  <script>NeulbapAPI.runGuard("child");</script>
+</head>
+<body class="app-body">
+  <p class="demo-notice" data-testid="demo-notice" role="note">연습용 화면이에요. 진짜 주문이나 결제는 되지 않아요</p>
+  <header class="topbar">
+    <button type="button" class="btn btn-secondary btn-nav-back" id="btn-nav-back" data-testid="btn-nav-back" hidden>뒤로</button>
+    <a class="btn btn-secondary btn-home" data-testid="home-button" href="index.html">처음으로</a>
+  </header>
+  <main>
+    <!-- CH-1 사전 설정 (성인용 입력 화면: 토글은 class "option"). 저장 없이 CH-2 로 가는 길은 상단 뒤로 하나 (U2).
+         (v4 L) 가입 직후 첫 설정(온보딩)에도 이 화면을 쓰고 맨 위에 setup-intro 를 보인다 -->
+    <section class="screen" id="ch-1" hidden>
+      <p class="setup-intro" id="setup-intro" data-testid="setup-intro" hidden>마지막 단계예요. 부모님 식사에 필요한 것만 정해 주세요</p>
+      <h1 data-testid="ch1-title">부모님 식사 설정</h1>
+
+      <label class="field-label" for="input-parent-name">부모님을 뭐라고 부를까요?</label>
+      <input type="text" id="input-parent-name" data-testid="input-parent-name" value="어머니" autocomplete="off">
+
+      <p class="field-label" id="label-guardian">부모님 화면에 나를 뭐라고 보여 줄까요?</p>
+      <div class="options" data-group="guardianTitle" data-single="true" data-testid="opt-guardian-title" role="group" aria-labelledby="label-guardian">
+        <button type="button" class="option" aria-pressed="false" data-value="자녀분">자녀분<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="따님">따님<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="아드님">아드님<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="보호자">보호자<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+
+      <label class="field-label" for="input-address">음식을 받을 주소</label>
+      <p class="field-help">연습용이라 지어낸 주소를 써도 돼요. 예를 들면 대전시 한빛구 행복로 12</p>
+      <input type="text" id="input-address" data-testid="input-address" autocomplete="off">
+      <p class="error" id="error-address" data-testid="error-address" role="alert" hidden></p>
+
+      <p class="field-label" id="label-payment">결제할 카드</p>
+      <p class="field-help">연습용 카드라 진짜 돈은 나가지 않아요</p>
+      <div class="options" data-group="payment" data-single="true" data-testid="opt-payment" role="group" aria-labelledby="label-payment">
+        <button type="button" class="option" aria-pressed="false" data-value="가상 카드 A">등록한 첫째 카드<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="가상 카드 B">등록한 둘째 카드<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+      <p class="error" id="error-payment" data-testid="error-payment" role="alert" hidden></p>
+
+      <!-- (v4 H) 건강 상태: health_rules.json 순서·label 그대로, 여러 개 고름 -->
+      <p class="field-label field-title" id="label-health"><img class="field-icon" src="assets/health/health-check.svg" width="40" height="40" alt="건강 그림">부모님 건강 상태</p>
+      <p class="field-help">고르시면 이 기준을 꼭 지키는 메뉴만 보여 드려요</p>
+      <div class="options toggle-list" data-group="healthConditions" role="group" aria-labelledby="label-health">
+        <button type="button" class="option" aria-pressed="false" data-testid="opt-health" data-condition-id="hypertension" data-value="hypertension">혈압이 높아요<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-testid="opt-health" data-condition-id="diabetes" data-value="diabetes">혈당이 높아요<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-testid="opt-health" data-condition-id="kidney" data-value="kidney">콩팥이 안 좋아요<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-testid="opt-health" data-condition-id="chewing" data-value="chewing">씹기가 힘드세요<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+      <p class="disclaimer" data-testid="health-disclaimer">의사·영양사 상담을 대신하지 않아요</p>
+
+      <!-- (v4 P) 주문할 배달앱: 연습용 모의 배달앱 3개 중 하나 -->
+      <p class="field-label field-title" id="label-platform">주문할 배달앱</p>
+      <p class="field-help">연습용 배달앱이에요. 진짜 배달앱과 연결되지 않아요</p>
+      <div class="options toggle-list" data-group="platform" data-single="true" role="group" aria-labelledby="label-platform">
+        <button type="button" class="option option-platform" aria-pressed="false" data-testid="opt-platform" data-platform-id="pa" data-value="pa"><img class="platform-badge" src="assets/platforms/pa.svg" width="40" height="40" alt="동그라미 표시">가 배달앱<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option option-platform" aria-pressed="false" data-testid="opt-platform" data-platform-id="pb" data-value="pb"><img class="platform-badge" src="assets/platforms/pb.svg" width="40" height="40" alt="네모 표시">나 배달앱<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option option-platform" aria-pressed="false" data-testid="opt-platform" data-platform-id="pc" data-value="pc"><img class="platform-badge" src="assets/platforms/pc.svg" width="40" height="40" alt="세모 표시">다 배달앱<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+
+      <p class="field-label" id="label-category">좋아하시는 음식 종류</p>
+      <div class="options" data-group="preferredCategories" data-testid="opt-category" role="group" aria-labelledby="label-category">
+        <button type="button" class="option" aria-pressed="false" data-value="국·찌개">국과 찌개<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="생선">생선<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="죽">죽<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="고기반찬">고기반찬<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="밥·면">밥과 국수<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+
+      <p class="field-label" id="label-allergen">드시면 안 되는 재료</p>
+      <div class="options" data-group="allergies" data-testid="opt-allergen" role="group" aria-labelledby="label-allergen">
+        <button type="button" class="option" aria-pressed="false" data-value="새우">새우<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="게">게<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="달걀">달걀<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="우유">우유<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="땅콩">땅콩<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="밀">밀<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="대두">대두<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="고등어">고등어<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+
+      <p class="field-label" id="label-required">꼭 지켜야 하는 식단</p>
+      <p class="field-help">고르시면 이 조건에 맞는 메뉴만 보여 드려요</p>
+      <div class="options" data-group="requiredTags" data-testid="opt-required-tag" role="group" aria-labelledby="label-required">
+        <button type="button" class="option" aria-pressed="false" data-value="저염">저염<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="당뇨식">당뇨식<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="부드러운음식">부드러운 음식<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="고단백">고단백<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+
+      <p class="field-label" id="label-preferred">있으면 좋은 식단</p>
+      <div class="options" data-group="preferredTags" data-testid="opt-preferred-tag" role="group" aria-labelledby="label-preferred">
+        <button type="button" class="option" aria-pressed="false" data-value="저염">저염<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="당뇨식">당뇨식<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="부드러운음식">부드러운 음식<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="고단백">고단백<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+
+      <p class="warning-box" id="health-zero-warning" data-testid="health-zero-warning" role="status" hidden>이 조건을 모두 지키는 메뉴가 지금은 없어요. 조건을 줄이시거나 그대로 저장하실 수 있어요</p>
+      <div class="actions">
+        <button type="button" class="btn btn-big btn-primary" id="btn-save" data-testid="btn-save">저장하기</button>
+      </div>
+    </section>
+
+    <!-- CH-2 주문 상태 = 홈 탭 (1초마다 + storage 이벤트로 갱신, 상태가 바뀌면 배너) -->
+    <section class="screen" id="ch-2" hidden>
+      <div class="status-banner" id="status-banner" data-testid="status-banner" data-status="" role="status" hidden>
+        <img class="banner-pic" id="banner-pic" src="assets/status/received.svg" width="64" height="64" alt="상태 그림">
+        <p class="banner-text" id="banner-text"></p>
+      </div>
+      <h1 id="ch2-title" data-testid="ch2-title">어머니 주문 상태</h1>
+      <p class="empty" id="ch2-empty" data-testid="ch2-empty" hidden>아직 주문이 없어요. 부모님이 메뉴를 고르시면 여기에 보여요</p>
+      <p class="ordered-by" id="ch2-ordered-by" data-testid="ordered-by" data-ordered-by="" hidden></p>
+      <p class="status" id="order-status" data-testid="order-status" data-status="" aria-live="polite" hidden></p>
+      <p class="status-desc" id="status-desc" data-testid="status-desc" hidden></p>
+      <!-- (v4 P) 어느 배달앱으로 주문했는지: 상태 바로 아래, 첫 화면 안 (T50 D-05) -->
+      <div class="platform-block" id="order-platform-block" hidden>
+        <p class="line-label">주문한 곳</p>
+        <div class="platform-chip" id="order-platform" data-testid="order-platform" data-platform="">
+          <img class="platform-badge" id="order-platform-pic" src="assets/platforms/pa.svg" width="40" height="40" alt="배달앱 표시">
+          <p class="lines"><span class="line platform-text" id="order-platform-text"></span><span class="line platform-no" id="order-platform-no"></span></p>
+        </div>
+      </div>
+      <ol class="steps" id="status-steps" data-testid="status-steps" aria-label="주문 진행 단계" hidden>
+        <li class="step" data-testid="status-step" data-step="received"><img class="step-pic" src="assets/status/received.svg" width="64" height="64" alt="접수 그림"><span class="step-label">접수</span><span class="step-mark" hidden></span></li>
+        <li class="step" data-testid="status-step" data-step="cooking"><img class="step-pic" src="assets/status/cooking.svg" width="64" height="64" alt="조리중 그림"><span class="step-label">조리중</span><span class="step-mark" hidden></span></li>
+        <li class="step" data-testid="status-step" data-step="delivering"><img class="step-pic" src="assets/status/delivering.svg" width="64" height="64" alt="배달중 그림"><span class="step-label">배달중</span><span class="step-mark" hidden></span></li>
+        <li class="step" data-testid="status-step" data-step="arrived"><img class="step-pic" src="assets/status/arrived.svg" width="64" height="64" alt="도착 그림"><span class="step-label">도착</span><span class="step-mark" hidden></span></li>
+      </ol>
+      <div class="order-line" id="ch2-order-line" hidden>
+        <img class="order-pic" id="ch2-pic" src="assets/menus/m01.svg" width="72" height="72" alt="주문한 메뉴 그림">
+        <p class="lines" id="ch2-order" data-testid="ch2-order"></p>
+      </div>
+      <!-- 버튼은 받는 곳 위에 둔다: 주문이 없을 때도 버튼이 아래 탭 막대 자리(화면 바닥)에 닿지 않게 (T50 D-01) -->
+      <div class="actions" id="ch2-actions">
+        <button type="button" class="btn btn-big btn-primary" id="guardian-order-start" data-testid="guardian-order-start">대신 주문하기</button>
+        <p class="message" id="guardian-order-blocked" data-testid="guardian-order-blocked" hidden>지금 음식이 오고 있어요. 도착하면 다시 대신 주문할 수 있어요</p>
+        <button type="button" class="btn btn-secondary" id="btn-nutrition" data-testid="btn-nutrition">메뉴 영양 정보 보기</button>
+        <button type="button" class="btn btn-secondary" id="btn-edit-settings" data-testid="btn-edit-settings">설정 바꾸기</button>
+      </div>
+      <p class="lines detail" id="ch2-address" data-testid="ch2-address"></p>
+    </section>
+
+    <!-- CH-3 대리 주문: 메뉴 고르기 (부모 설정 그대로 추천, 건강 기준도 같다) -->
+    <section class="screen" id="ch-3" hidden>
+      <h1 id="ch3-title" data-testid="ch3-title">어머님께 보낼 메뉴를 골라 주세요</h1>
+      <div class="card-list" id="ch3-cards"></div>
+      <p class="empty" id="ch3-empty" data-testid="ch3-empty" hidden>조건에 맞는 메뉴가 없어요. 설정 바꾸기 버튼을 눌러 조건을 확인해 주세요</p>
+    </section>
+
+    <!-- CH-4 대리 주문: 확인 (되돌아가기는 상단 뒤로 하나, U2). 영양 정보는 [주문하기] 아래 -->
+    <section class="screen" id="ch-4" hidden>
+      <h1 id="ch4-title" data-testid="ch4-title">어머님께 이대로 주문할까요?</h1>
+      <div class="order-line" id="ch4-menu-line">
+        <img class="order-pic" id="ch4-pic" src="assets/menus/m01.svg" width="96" height="96" alt="고른 메뉴 그림">
+        <p class="lines" id="ch4-menu" data-testid="ch4-menu"></p>
+      </div>
+      <p class="lines detail" id="ch4-detail" data-testid="ch4-detail"></p>
+      <p class="reason" id="ch4-reason" data-testid="ch4-reason"></p>
+      <p class="guide" id="ch4-guide" data-testid="ch4-guide"></p>
+      <p class="error" id="ch4-error" data-testid="ch4-error" role="alert" hidden>주문을 저장하지 못했어요. 주문하기 버튼을 한 번 더 눌러 주세요</p>
+      <div class="actions">
+        <button type="button" class="btn btn-big btn-primary choice" id="guardian-btn-order" data-testid="guardian-btn-order">주문하기</button>
+      </div>
+      <div class="nutri-box" id="ch4-nutrition" data-testid="ch4-nutrition">
+        <h2 class="nutri-title">이 메뉴의 영양 정보</h2>
+        <dl class="nutri-table" id="ch4-rows"></dl>
+        <p class="nutri-note">추정치예요</p>
+        <div id="ch4-results"></div>
+        <p class="disclaimer" data-testid="health-disclaimer">의사·영양사 상담을 대신하지 않아요</p>
+      </div>
+    </section>
+
+    <!-- CH-5 메뉴 영양 정보 (v4 H): 판매 중인 메뉴마다 영양 수치·조건 결과·계산 방법과 출처(글자만, 링크 아님) -->
+    <section class="screen" id="ch-5" hidden>
+      <h1 data-testid="ch5-title">메뉴 영양 정보</h1>
+      <p class="disclaimer" data-testid="health-disclaimer">공개 자료로 계산한 추정치예요. 의사·영양사 상담을 대신하지 않아요</p>
+      <div class="nutri-list" id="ch5-list"></div>
+    </section>
+
+    <!-- CH-H 주문 내역 (v4 L) -->
+    <section class="screen" id="ch-h" hidden>
+      <h1 data-testid="chh-title">주문 내역</h1>
+      <div class="row-list" id="chh-list"></div>
+      <p class="empty" id="chh-empty" data-testid="chh-empty" hidden>아직 주문이 없어요. 어머님이 메뉴를 고르시면 여기에 보여요</p>
+    </section>
+
+    <!-- CH-N 알림 (v4 L): 주문 기록과 단계 시각으로 계산, 따로 저장하지 않음 -->
+    <section class="screen" id="ch-n" hidden>
+      <h1 data-testid="chn-title">알림</h1>
+      <div class="row-list" id="chn-list"></div>
+      <p class="empty" id="chn-empty" data-testid="chn-empty" hidden>아직 알림이 없어요</p>
+    </section>
+
+    <!-- CH-MY 내 정보 (v4 L): 선택지 3개 + 처음으로 -->
+    <section class="screen" id="ch-my" hidden>
+      <h1 data-testid="chmy-title">내 정보</h1>
+      <p class="my-account" id="my-account" data-testid="my-account"></p>
+      <div class="code-show-box">
+        <p class="code-help" id="my-code-help">어머님이 들어오실 때 누르는 번호예요</p>
+        <p class="family-code" id="my-family-code" data-testid="family-code"></p>
+      </div>
+      <p class="done-note" id="my-done" data-testid="my-done" role="status" hidden></p>
+      <div class="actions" id="my-actions">
+        <button type="button" class="btn btn-secondary" id="btn-my-settings" data-testid="btn-my-settings">설정 바꾸기</button>
+        <button type="button" class="btn btn-secondary" id="btn-parent-logout" data-testid="btn-parent-logout">어머님 화면 로그아웃</button>
+        <!-- (T50 D-01) 홈에서 옮겨 옴: 홈을 짧게 해서 아래 탭 막대와 겹치지 않게 -->
+        <button type="button" class="btn btn-secondary" id="btn-reset" data-testid="btn-reset">처음 상태로 되돌리기</button>
+        <button type="button" class="btn btn-danger" id="btn-logout" data-testid="btn-logout">로그아웃</button>
+      </div>
+      <div id="reset-confirm" hidden>
+        <p class="message">설정과 주문 기록을 모두 지울까요?</p>
+        <div class="actions">
+          <button type="button" class="btn btn-danger" id="btn-reset-yes" data-testid="btn-reset-yes">네, 지워요</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-no" data-testid="btn-reset-no">아니요</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 아래 탭 막대 (v4 L): 탭 첫 화면에만. 화면 바닥에 고정(T50 D-01), 본문은 막대 높이 + 24px 만큼 아래 여백 -->
+  <nav class="tabbar" id="tabbar" data-testid="tabbar" aria-label="보호자 메뉴" hidden>
+    <button type="button" class="tab" data-testid="nav-home" data-tab="ch-2"><img src="assets/tab_home.svg" width="32" height="32" alt="집 그림"><span>홈</span></button>
+    <button type="button" class="tab" data-testid="nav-orders" data-tab="ch-h"><img src="assets/tab_orders.svg" width="32" height="32" alt="주문서 그림"><span>주문 내역</span></button>
+    <button type="button" class="tab" data-testid="nav-alerts" data-tab="ch-n"><img src="assets/tab_alerts.svg" width="32" height="32" alt="종 그림"><span>알림</span></button>
+    <button type="button" class="tab" data-testid="nav-my" data-tab="ch-my"><img src="assets/tab_my.svg" width="32" height="32" alt="사람 그림"><span>내 정보</span></button>
+  </nav>
+  <script src="common.js"></script>
+  <script src="child.js"></script>
+</body>
+</html>

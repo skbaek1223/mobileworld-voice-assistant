@@ -1,0 +1,282 @@
+<title>밥마중 v6 진행 보고서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 한 줄 문서(본문 약 70자). 협업 사슬은 단계 카드가 화살표로 이어지는 세로 흐름 */
+:root{
+  --bg:#FBF7F2; --fg:#2A1E17; --sub:#6F5F55; --line:#E8DBCF; --card:#FFFFFF;
+  --accent:#B23E0B; --mgr:#0F6B6B; --mgr-soft:#E3F2F1; --done:#2E7D4F; --part:#A36500; --todo:#8A8A8A; --ext:#5B4AA8; --bad:#B4232C;
+  --display:"Gowun Batang","Noto Serif KR",serif; --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1512;--fg:#F1E7DF;--sub:#BCA99B;--line:#3A2E27;--card:#241C18;--accent:#F08A55;--mgr:#6CC7C2;--mgr-soft:#16302F;--done:#6FC594;--part:#E2A94A;--todo:#A3A3A3;--ext:#A99AF0;--bad:#F08A8F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1512;--fg:#F1E7DF;--sub:#BCA99B;--line:#3A2E27;--card:#241C18;--accent:#F08A55;--mgr:#6CC7C2;--mgr-soft:#16302F;--done:#6FC594;--part:#E2A94A;--todo:#A3A3A3;--ext:#A99AF0;--bad:#F08A8F;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.75 var(--body)}
+.wrap{max-width:900px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(28px,4.4vw,40px)/1.25 var(--display);margin:0 0 8px;text-wrap:balance}
+h2{font:700 24px/1.35 var(--display);margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:18px;margin:32px 0 8px}
+p,li{max-width:72ch}
+.lead{color:var(--sub);margin:0}
+a{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.links a{flex:1 1 240px;text-decoration:none;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;background:var(--card);color:var(--fg)}
+.links a b{display:block;color:var(--accent)}
+.links a span{font-size:13.5px;color:var(--sub)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:20px 0 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.2 var(--display);color:var(--accent)}
+.kpi small{color:var(--sub);font-size:13px}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--sub);font-size:13px;white-space:nowrap}
+.note{font-size:14px;color:var(--sub)}
+code{font-size:.9em;background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px;word-break:break-all}
+ul,ol{padding-left:1.2em}
+pre.mermaid{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+/* 협업 사슬 */
+.chain{display:flex;flex-direction:column;gap:0;margin:14px 0 8px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+.step.mgr{background:var(--mgr-soft);border-color:var(--mgr)}
+.step.ceo{border:2px solid var(--accent)}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-bottom:4px}
+.who b{font-size:15px}
+.tag{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;border:1.5px solid currentColor;white-space:nowrap}
+.t-mgr{color:var(--mgr)}.t-agent{color:var(--accent)}.t-ceo{color:var(--ext)}.t-fail{color:var(--bad)}
+.step p{margin:2px 0;font-size:15px}
+.step .out{font-size:13.5px;color:var(--sub)}
+.arrow{align-self:center;color:var(--sub);font-size:13px;line-height:1;padding:6px 0}
+.arrow::before{content:"↓ ";font-weight:700}
+.st{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor}
+.done{color:var(--done)}.part{color:var(--part)}.todo{color:var(--todo)}.ext{color:var(--ext)}
+</style>
+<div class="wrap">
+<header>
+  <p class="note">2026-12-04 · 서버13 <code>coursework/bapmajung-platform</code> · 브랜치 <code>v6-platform</code></p>
+  <h1>밥마중 v6 진행 보고서</h1>
+  <p class="lead">밥마중을 안암 지역 독립 배달 플랫폼으로 키우는 프로젝트를 AI 에이전트 조직이 어떻게 운영했는지 기록한 보고서입니다. Manager가 어떤 에이전트를 왜 깨웠고, 그 에이전트가 무엇을 조사·제작했고, 그 결과를 다음 에이전트가 어떻게 받아 이어 갔는지를 실제 파일 기록 그대로 따라갑니다.</p>
+  <div class="links">
+    <a href="https://microphone-herein-projectors-referrals.trycloudflare.com/" target="_blank" rel="noopener"><b>v6 공개 베타 열기 (실제 서버)</b><span>서버13에서 도는 실제 서비스. "데모로 둘러보기"로 보호자·어르신·아이·일반·음식점 계정에 바로 들어갑니다. 결제·배달은 테스트</span></a>
+    <a href="https://claude.ai/artifact/NMmJ7Tgb1qgm91gsWChR12" target="_blank" rel="noopener"><b>v6 체험판 (12/4 시제품)</b><span>서버 없이 브라우저 안에서만 동작하던 첫 시제품</span></a>
+    <a href="gallery.html"><b>디자인 시스템 견본</b><span>designer 에이전트가 만든 일반·고령자·아동 세 모드의 화면 부품</span></a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>23회</b><small>Manager가 에이전트를 깨운 횟수</small></div>
+    <div class="kpi"><b>17종</b><small>실제로 일한 역할 (정의 35종 중)</small></div>
+    <div class="kpi"><b>24개</b><small>Manager가 쓴 작업 지시서</small></div>
+    <div class="kpi"><b>3회</b><small>결과가 부족해 방법을 바꿔 다시 시킨 횟수</small></div>
+    <div class="kpi"><b>2회</b><small>조사와 분리된 독립 검증</small></div>
+    <div class="kpi"><b>29건</b><small>기록된 결정 (CEO 직접 4건)</small></div>
+  </div>
+</header>
+
+<h2>1. 운영 구조</h2>
+<h3>누가 무엇을 맡았나</h3>
+<ul>
+  <li><b>CEO(사람)</b>: 프로젝트 지시서를 주고, 되돌리기 어려운 결정(공개 범위, 기능 제외, 외부 계정·결제·연락)을 내립니다.</li>
+  <li><b>Manager(Claude Code 메인 세션)</b>: 일을 쪼개 지시서를 쓰고, 맞는 에이전트를 깨우고, 돌아온 결과를 검토합니다. 결과가 부족하면 원인을 직접 확인해 방법을 바꿔 다시 시키고, 에이전트 사이의 결정을 내리고, 다음 담당에게 넘기고, 커밋합니다.</li>
+  <li><b>전문 에이전트(서브에이전트)</b>: 깨어나면 회사 규칙(<code>CLAUDE.md</code>) → 자기 역할 정의(<code>.claude/agents/&lt;이름&gt;.md</code>) → 지시서(<code>docs/agents/briefs/T###_*.md</code>)를 읽고 일합니다. 끝나면 작업 기록 1건과 전달 요약을 남깁니다.</li>
+</ul>
+<h3>지킨 운영 규칙</h3>
+<ul>
+  <li><b>파일로만 주고받기</b>: 에이전트끼리 직접 대화하지 않습니다. 앞 담당의 산출물 파일을 읽고 시작합니다. 그래서 모든 인계가 파일로 남았습니다.</li>
+  <li><b>병렬 + 파일 소유 범위</b>: 서로 의존하지 않는 일은 동시에 깨우고, 지시서마다 "쓸 수 있는 파일"을 정해 충돌을 막았습니다. 커밋은 Manager만 했습니다.</li>
+  <li><b>조사와 검증 분리</b>: 조사한 에이전트와 다른 에이전트(fact-checker)가 출처를 다시 열어 대조했습니다.</li>
+  <li><b>정직 규칙</b>: 확인 못 한 것은 "미확인", 실패는 실패로 보고. 차단된 사이트는 우회하지 않고, 외부 연락·계정·결제는 CEO 승인 사항으로 남깁니다.</li>
+</ul>
+<p class="note">이 세션에서는 Claude Code의 Agent Teams 기능을 쓰지 않았습니다. Manager가 서브에이전트를 하나씩 띄우고, 실행 중인 에이전트에게는 메시지로 결정을 전달하는 방식입니다.</p>
+
+<h3>전체 흐름</h3>
+<pre class="mermaid">
+flowchart TD
+  CEO[CEO 지시서] --> M((Manager))
+  M -->|1차 동시 투입 13명| W1[조직 구성 · 기존 분석 2 · 경쟁 조사 3 · 음식점 조사 2 · 결제 · 법 · 배포 · 접근성 · 아동]
+  W1 -->|부족한 결과| R[재시도 3건: 땡겨요 · 음식점 A · 법령 원문]
+  W1 -->|앱 전용 화면 빈칸| GF[researcher 보강]
+  R --> FC1[fact-checker 경쟁 조사 검증]
+  GF --> FC1
+  R --> FC2[fact-checker 음식점 검증]
+  FC1 --> PP[product-planner 비교표 · PRD]
+  FC2 --> MS[merchant-system 최종 데이터 · 입점 계획]
+  W1 --> DS[designer 디자인 시스템]
+  PP --> BE[backend-engineer 계약 · 기반]
+  W1 -->|결제 설계 · 결정| BE
+  CEO -->|결정 3건| M
+  M -->|메시지로 전달| BE
+  DS --> PT[체험판]
+  MS --> PT
+</pre>
+
+<h2>2. 1차 동시 투입: Manager가 깨운 13명</h2>
+<p class="note">Manager는 지시서의 Phase 0(기존 분석), 1(경쟁 조사), 2(음식점 조사)와, 개발 전에 미리 알아야 할 결제·법·배포·접근성·아동 조사를 서로 의존하지 않는 일로 보고 한꺼번에 깨웠습니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>에이전트</th><th>Manager가 깨운 이유와 지시</th><th>실제로 조사·제작한 것</th><th>결과를 받은 쪽</th></tr></thead>
+<tbody>
+<tr><td>documentation-agent</td><td>조직을 파일로 만들 것: 기존 17 + 음성팀 4 + 신규 14</td><td>역할 정의 35개(역할·목표·입력·도구·파일·산출물·완료 조건·협업 대상 8항목), 조직도</td><td>이후 모든 에이전트가 자기 정의를 읽고 시작</td></tr>
+<tr><td>developer</td><td>고치기 전에 기존 v5를 정확히 알 것, 테스트를 직접 돌려 기준선 확보</td><td>테스트 직접 실행(run_tests 160/0, 백엔드 20/0, e2e 9/9). 업무 규칙이 3곳에 따로 있음, 결제는 글자뿐, 상태는 시간 계산, 가족 번호 무제한 시도를 발견</td><td>Manager(스택 결정 D11), backend-engineer</td></tr>
+<tr><td>voice-lead</td><td>음성 비서를 코드로 확인, 새 백엔드에 붙일 접점 설계. 유료 API 호출 금지</td><td>모델·호출 위치를 줄 번호로 정리, 기존 테스트 147 통과. <b>쓰던 OpenAI 모델 전부 종료 예정</b>을 발견. 음성 서버가 브라우저가 올린 주문을 그대로 믿는 문제</td><td>Manager(공식 페이지로 재확인 → CEO 확인 C01)</td></tr>
+<tr><td>competitor-analyst ×3</td><td>배민·요기요·땡겨요를 한 명씩 맡아 26개 기능을 공식 자료로. 미확인은 미확인으로</td><td>배민 확인 18·미확인 8, 요기요 18·8, 땡겨요 9·17. 공식 수수료·입점 단계·취소 규정 확인</td><td>Manager(부족분 재시도·보강 판단) → fact-checker</td></tr>
+<tr><td>local-market-researcher ×2</td><td>안암 실제 음식점을 업종 두 묶음으로 나눠 조사. 수량을 채우려고 지어내지 말 것</td><td>A 묶음 2곳(막힘), B 묶음 9곳·메뉴 122개</td><td>Manager(A 재시도) → fact-checker</td></tr>
+<tr><td>payment-engineer</td><td>실제 돈이 안 나가는 PG 테스트 환경 조사, 결제 설계안</td><td>토스 문서 약 45쪽, API 13회 호출, 결제 설계안. 보호자 카드 자동결제는 추가 계약 필요함을 확인</td><td>Manager(결정 D12·D13) → backend-engineer</td></tr>
+<tr><td>privacy-security-engineer</td><td>공개 베타에서 해도 되는 것과 막을 것을 법령으로</td><td>요구사항 PR-01~37. 조문 원문은 못 읽음(2차 해설)</td><td>Manager(원문 대조 재시도)</td></tr>
+<tr><td>devops-engineer</td><td>기존 배포(서버13 + 임시 터널)의 한계와 대안 조사</td><td>임시 터널은 SSE 미지원 → 폴링, 무료 호스팅은 SQLite 불가</td><td>Manager(D05·D06) → backend-engineer</td></tr>
+<tr><td>accessibility-specialist</td><td>고령자 모드 요구사항을 측정 가능한 기준으로</td><td>기준 A01~A20(WCAG 2.2 등 출처), 자동 점검 C1~C20. 기존 "글자 크게 제외" 결정과 충돌 보고</td><td>Manager(D09) → designer</td></tr>
+<tr><td>child-ux-specialist</td><td>아동 화면과 보호자 통제. 아동이 결제를 못 하게</td><td>요청과 결제 분리, 미취학은 항상 승인, 테스트 조건 T-1~T-17</td><td>designer, backend-engineer</td></tr>
+</tbody></table></div>
+
+<h2>3. 협업 사슬: 누가 받아서 무엇을 이어 했나</h2>
+
+<h3>사슬 A. 경쟁 서비스 조사 → 보강 → 검증 → 요구사항</h3>
+<div class="chain">
+  <div class="step"><div class="who"><b>competitor-analyst ×3</b><span class="tag t-agent">조사</span></div><p>세 서비스를 동시에 26개 기능씩 조사. 땡겨요는 공식 웹이 스크립트로 그려져 17개를 확인하지 못함.</p><p class="out">산출: docs/01_parts/baemin·yogiyo·ddangyo (.md, .csv)</p></div>
+  <div class="arrow">전달 요약을 Manager가 검토</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">판단</span></div><p>땡겨요 사이트의 robots.txt를 직접 확인(금지 규칙 없음). 원문 5절이 공개 화면의 브라우저 자동화를 허용하므로 "로그인 없이 보이는 화면만 헤드리스 브라우저로 읽기"로 방법을 바꿔 재지시. 배민·요기요의 앱 전용 빈칸은 앱 설치(CEO 승인 사항) 대신 회사 공식 안내 자료로 채우도록 researcher를 새로 깨움.</p></div>
+  <div class="arrow">재지시 2건</div>
+  <div class="step"><div class="who"><b>competitor-analyst (2차)</b><span class="tag t-agent">재조사</span></div><p>땡겨요 공식 웹·약관 약 12쪽을 읽어 확인 9 → 16개. 만 14세 미만 가입 불가, 배달 방식 4가지 확인.</p></div>
+  <div class="step"><div class="who"><b>researcher</b><span class="tag t-agent">보강</span></div><p>우아한형제들 공식 「쉬운 배달앱 사용법」에서 배민 주문 흐름을 단계별로 찾아 미확인 8개 중 7개 보강.</p></div>
+  <div class="arrow">조사한 사람과 다른 에이전트에게 검증을 맡김</div>
+  <div class="step"><div class="who"><b>fact-checker</b><span class="tag t-agent">독립 검증</span></div><p>64행의 출처를 직접 다시 열어 대조: 일치 56, 부분 일치 7, 근거 없음 0, 접근 불가 1. 본문 수치 중 "배민 평균 최소주문 14,079원"은 인용 기사에 없음을 찾아냄. 배민 사장님 앱 버전 번호 오류 2건도 발견.</p></div>
+  <div class="arrow">정정 목록을 넘김</div>
+  <div class="step"><div class="who"><b>product-planner</b><span class="tag t-agent">종합</span></div><p>정정 20건을 모두 반영하고 근거 없는 수치는 삭제. 기능 비교표 26행, 이용 흐름 분석, 요구사항 FR-001~165(수용 기준 포함) 작성. 결제 설계의 빈 곳(일반 사용자 본인 결제 정의 없음)도 찾아 보고.</p><p class="out">산출: docs/01_competitor_analysis.md, 01_feature_comparison.csv, 01_product_requirements.md</p></div>
+  <div class="arrow">미해결 질문 19개</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">결정</span></div><p>개발이 멈추지 않게 10개를 기본값으로 결정(취소 규칙, 한도 초과 시 보호자 승인, 유효시간 15분, 미접수 5분 자동 취소, 서비스 지역 등, D15~D24)하고, 실행 중인 backend-engineer에게 메시지로 전달.</p></div>
+</div>
+
+<h3>사슬 B. 안암 음식점 조사 → 실패 → 방법 변경 → 검증 → 데이터 확정</h3>
+<div class="chain">
+  <div class="step"><div class="who"><b>local-market-researcher (A 묶음)</b><span class="tag t-fail">실패 보고</span></div><p>죽·한식·국밥·생선·건강식 조사. 맛집 사이트 403, 지도 페이지를 못 열어 2곳·메뉴 4개에서 멈춤. 지어내지 않고 그대로 보고.</p></div>
+  <div class="arrow">Manager가 원인 확인</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">원인 확인·방법 변경</span></div><p>네이버 지도·카카오맵·다이닝코드의 robots.txt를 직접 확인 → AI 봇 접근 금지. 이 세 곳은 쓰지 않기로 결정(D07). 같은 날 B 묶음이 성공한 방법(폴레 공개 장소 페이지)과 프랜차이즈 공식 매장찾기, 행정안전부 착한가격업소로 출처를 바꾸고, "확인됨" 기준(공식 자료 또는 독립 출처 2곳)을 A·B 공통으로 통일해 재지시. B에서 0곳이던 도시락 업종도 A로 옮김.</p></div>
+  <div class="arrow">재지시</div>
+  <div class="step"><div class="who"><b>local-market-researcher (A 2차)</b><span class="tag t-agent">재조사</span></div><p>약 70회 조사로 20곳·메뉴 307개(확인됨 18곳). 본죽·본도시락·한솥·이화수 공식 매장과 착한가격업소 확인. 건강식은 끝내 못 찾았다고 보고.</p></div>
+  <div class="arrow">조사자와 다른 에이전트가 검증</div>
+  <div class="step"><div class="who"><b>fact-checker</b><span class="tag t-agent">독립 검증</span></div><p>29곳 이름·주소를 출처에서 전부 대조(전부 일치). 가격은 표본이 아니라 416행 전수 대조, 불일치 0. 고대 멸치국수를 독립 출처 2곳으로 "확인됨" 승격 제안. 한상차림밥상은 2021년 기사뿐이라 현재 영업 미확인으로 지적.</p></div>
+  <div class="arrow">검증 결과를 넘김</div>
+  <div class="step"><div class="who"><b>merchant-system-engineer</b><span class="tag t-agent">확정</span></div><p>최종 후보 데이터(29곳·메뉴 429개, 전부 입점 전 상태)와 입점 단계별 계획, 입점 제안 문안 초안(발송 안 함) 작성. 빈칸은 빈칸으로 둠.</p><p class="out">산출: data/anam_restaurant_candidates.csv, anam_menu_candidates.csv, docs/02_*.md</p></div>
+  <div class="arrow">CEO 결정</div>
+  <div class="step ceo"><div class="who"><b>CEO</b><span class="tag t-ceo">결정</span></div><p>"수업 발표용이니 공개 화면에 보이게, 입점 준비 중으로." → 이 데이터가 체험판에 "입점 준비 중"으로 그대로 들어감.</p></div>
+</div>
+
+<h3>사슬 C. 결제 조사 → 설계 → 문제 행동 보고 → Manager 결정 → 백엔드 계약</h3>
+<div class="chain">
+  <div class="step"><div class="who"><b>payment-engineer</b><span class="tag t-agent">조사·설계</span></div><p>토스페이먼츠 공식 문서 약 45쪽, 포트원·KG이니시스·나이스페이 비교. 결제 화면은 떴지만 승인 성공·취소·웹훅은 계정 없이 확인 불가. 보호자 카드 자동결제는 "추가 계약 후 사용"이라 일반 연동으로는 안 된다는 것 확인. 설계: 한도 예약 → 보호자 승인 → 결제 → 확정/해제.</p><p>스스로 보고: 문서에서 내려간 테스트 키를 공식 샘플 저장소의 옛 기록에서 찾아 호출에 썼음(돈은 안 움직임).</p></div>
+  <div class="arrow">Manager 검토</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">결정</span></div><p>옛 키는 더 쓰지 않고 내부 테스트 PG로 먼저 구현(D12). 역할표에서 "한도"가 두 담당에 겹친 것을 정리해 한도·승인·결제·환불은 payment 소유, 주문 생성은 backend 소유로 결정(D13). 실행 중인 backend-engineer에게 설계안 반영을 메시지로 지시. 개발자센터 가입·실결제 계약은 CEO 확인으로 올림(C02·C03).</p></div>
+</div>
+
+<h3>사슬 D. 음성 비서 분석 → 위험 발견 → Manager 재확인 → CEO 확인 요청</h3>
+<div class="chain">
+  <div class="step"><div class="who"><b>voice-lead</b><span class="tag t-agent">분석</span></div><p>음성 비서 코드 6,690줄을 줄 번호와 함께 정리. 쓰는 OpenAI 모델이 모두 종료 예정이라고 보고.</p></div>
+  <div class="arrow">한 에이전트의 보고만 믿지 않음</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">재확인</span></div><p>별도 웹 조회 에이전트로 OpenAI 공식 종료 일정표를 다시 읽음: <code>gpt-5</code> 2026-12-11 종료(대체 <code>gpt-6.2-sol</code>), TTS 2027-01-06, STT 2027-02-26. 모델 이름을 설정값으로 빼기로 하고(D10), 지금 돌고 있는 음성 시연도 영향을 받는다는 것까지 CEO에게 급한 확인으로 올림(C01).</p></div>
+</div>
+
+<h3>사슬 E. 법적 요건 → 원문 대조 → 요구사항 수정</h3>
+<div class="chain">
+  <div class="step"><div class="who"><b>privacy-security-engineer (1차)</b><span class="tag t-agent">조사</span></div><p>아동·건강정보·처리방침·전자상거래·위치정보 요건과 요구사항 PR-01~37. 법령 사이트 본문을 못 읽어 2차 해설로 확인.</p></div>
+  <div class="arrow">Manager가 법령 사이트 robots.txt 확인(전체 허용) 후 재지시</div>
+  <div class="step"><div class="who"><b>privacy-security-engineer (2차)</b><span class="tag t-agent">원문 대조</span></div><p>현행 법령 8개를 헤드리스 브라우저로 직접 읽음. 통지 기한 10일(시행령), 아동 법정대리인 동의 방법 7가지 원문 확인. 1차의 "50회 미만 신고 면제"는 근거가 없어 삭제, 통신판매중개자 고지 의무(전자상거래법 제20조) 추가. 요구사항 7개 수정.</p></div>
+  <div class="arrow">product-planner·backend-engineer가 요구사항으로 사용</div>
+</div>
+
+<h3>사슬 F. 접근성·아동 요구 → 디자인 시스템 → 체험판</h3>
+<div class="chain">
+  <div class="step"><div class="who"><b>accessibility-specialist · child-ux-specialist</b><span class="tag t-agent">요구사항</span></div><p>고령자 기준(글자·터치 크기·대비 7:1·설정 3종), 아동의 "요청만 하고 결제는 보호자" 흐름.</p></div>
+  <div class="arrow">두 문서를 입력으로</div>
+  <div class="step"><div class="who"><b>designer</b><span class="tag t-agent">제작·자체 점검</span></div><p>일반·고령자·아동 3모드 토큰, 컴포넌트 20묶음, 아이콘 79개, 화면 명세 60개. 견본을 15회 자동 점검(가로 스크롤 0, 겹침 0, 대비 최저 5.18)하며 고령자 글자 1.5배 버그 등을 스스로 찾아 고침. 주 버튼 색을 CEO 확인으로 올림.</p></div>
+  <div class="arrow">Manager가 캡처를 직접 열어 확인</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">결정·제작</span></div><p>일반 모드는 브랜드 색 유지, 고령자·아동은 대비 7:1 색(D25). CEO 요청으로 디자인과 음식점 데이터를 합쳐 체험판 제작.</p></div>
+</div>
+
+<h3>사슬 G. 설계를 모아 백엔드로 (중단)</h3>
+<div class="chain">
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">입력 묶기</span></div><p>기존 분석, 결제 설계, 접근성·아동·개인정보 요구사항, 배포 결론, 결정 14건을 한 지시서로 묶어 backend-engineer를 깨움. "8명 이상이 이 계약을 믿고 동시에 개발한다"는 전제를 줌.</p></div>
+  <div class="arrow">실행 중 3번에 걸쳐 메시지로 추가 지시</div>
+  <div class="step ceo"><div class="who"><b>CEO</b><span class="tag t-ceo">결정 3건</span></div><p>제휴 전 음식점 공개(입점 준비 중), 주문 내역 공유 끄기 기능 제외, 음식점 탐색은 보호자 화면에서만(어르신은 메인 추천 클릭만).</p></div>
+  <div class="arrow">Manager → backend-engineer 메시지 전달 후 CEO 지시로 중단</div>
+  <div class="step"><div class="who"><b>backend-engineer</b><span class="tag t-fail">중단</span></div><p>API 계약 초안(엔드포인트 약 190개), DB 테이블 56개, 로그인·가족·초대 번호·이벤트·사용자 설정 구현, 테스트 127개 통과까지 진행. CEO 결정 3건의 반영 여부는 확인 전.</p></div>
+</div>
+
+<h2>3-2. 둘째 날(12/5): 계약 하나를 두고 12명 동시 개발 → 통합 → 배포</h2>
+<p class="note">CEO가 "어제 못한 작업 다 이어서, 완료해서 링크까지"를 지시. Manager는 중단됐던 backend-engineer의 결과(API 계약 약 190개, 테이블 56개, 테스트 127)를 점검해 CEO 결정 D26~D28이 이미 반영된 것을 확인하고, 이 계약을 유일한 약속으로 삼아 서버 9명·화면 3명을 한꺼번에 깨웠습니다. 파일 소유와 마이그레이션 번호를 담당마다 나눠 충돌을 막았습니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>에이전트</th><th>맡은 것</th><th>실제 결과</th><th>다음에 넘긴 것</th></tr></thead>
+<tbody>
+<tr><td>backend-engineer (카탈로그)</td><td>주소·음식점·메뉴·검색·즐겨찾기·리뷰</td><td>테스트 35. 입점 준비 중 29곳(메뉴별 출처), 어르신·아이 세션의 목록·검색은 서버가 403</td><td>주문 검증 함수 이름 → 주문 담당</td></tr>
+<tr><td>backend-engineer (주문)</td><td>장바구니·주문·아이 요청·쿠폰·문의</td><td>테스트 45. 한 트랜잭션 안에서 재검사 → 금액 → 한도 예약 → 승인</td><td>동시 주문 검증 → 통합 담당</td></tr>
+<tr><td>payment-engineer</td><td>한도·보호자 승인·테스트 결제·환불·웹훅</td><td>테스트 56(3회 반복 동일). 동시 주문 10개도 한도를 못 넘김, 결제 완료 5회 동시 호출 → 승인 1번</td><td>접점 함수 → 주문·가게·운영자</td></tr>
+<tr><td>merchant-system-engineer</td><td>가게 접수·조리·메뉴·품절·영업시간·정산</td><td>테스트 16. 미접수 5분 자동 취소</td><td>환불 함수 요청 → payment</td></tr>
+<tr><td>delivery-integration-engineer</td><td>테스트 배달 어댑터</td><td>테스트 23. 데모 자동 진행 결제→도착 31초 실측</td><td>취소 연동 → 주문</td></tr>
+<tr><td>personalization-engineer</td><td>개인화 항목·메모리·추천 8단계</td><td>테스트 27. 실측 후보 441 → 12 → 카드 3개, 한도 모듈과 실제 연결</td><td>음성용 함수 → voice-lead</td></tr>
+<tr><td>backend-engineer (운영자)</td><td>입점 심사·계정·주문·결제 현황·통계·설정</td><td>테스트 21</td><td>취소 사유 코드 → 화면</td></tr>
+<tr><td>privacy-security-engineer</td><td>개인정보 기능 + 공격자 관점 점검</td><td>테스트 43, <b>취약점 6건 발견</b>(로그인 없이 남의 결제 취소 등)</td><td>재현 방법과 함께 각 담당에게</td></tr>
+<tr><td>voice-lead</td><td>음성 비서를 새 서버에 연결(유료 호출 없음)</td><td>테스트 27. 확인 번호 없이는 주문 불가, 키가 없으면 "준비 중" 안내</td><td>위젯 → 화면 담당</td></tr>
+<tr><td>frontend-engineer ×3</td><td>첫 화면·일반·보호자 / 어르신·아이 / 가게·운영자</td><td>실제 API로 점검 통과(보호자 25단계, 어르신 접근성 C1~C20 화면 항목, 아이 25장면). 보호자 승인 → 어르신 화면 반영 3.4초, 새 주문 → 가게 화면 1.3초</td><td>불일치 목록 → 통합</td></tr>
+</tbody></table></div>
+<div class="chain">
+  <div class="step"><div class="who"><b>privacy-security-engineer</b><span class="tag t-agent">공격 테스트</span></div><p>서버13에서 "로그인 없이 결제 복귀 주소 한 번으로 남의 대기 결제가 취소됨"(S-05)을 실제로 재현해 보고.</p></div>
+  <div class="arrow">Manager가 아직 일하고 있던 payment-engineer에게 즉시 메시지</div>
+  <div class="step"><div class="who"><b>payment-engineer</b><span class="tag t-agent">수정</span></div><p>결제자 세션 또는 PG 재조회로 확인될 때만 상태를 바꾸게 고치고, 같은 공격 시나리오 테스트를 추가. 보안 테스트의 해당 항목이 "실패 예상"에서 "통과"로 바뀜.</p></div>
+</div>
+<div class="chain">
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">통합 판단</span></div><p>12명의 전달 요약을 대조해 어긋난 곳을 찾음(예: 운영자 화면은 <code>delivery_failed</code>를 보내는데 서버는 <code>delivery_issue</code>만 받음). 서버 통합 담당과 화면 통합 담당을 동시에 깨우고, 서버 쪽 수정 결과를 화면 담당에게 메시지로 전달.</p></div>
+  <div class="arrow">통합 2명</div>
+  <div class="step"><div class="who"><b>backend-engineer (통합)</b><span class="tag t-agent">서버</span></div><p>남은 보안 문제 3건 해결, 담당 간 연결 누락 보완, 데모 메뉴 사진 연결, 계약 v0.3. 실제 모듈을 잇는 통합 흐름 테스트 6개(어르신 주문 → 보호자 승인 → 결제 → 가게 → 배달 → 도착, 운영자 취소 → 환불, 동시 주문 2개 → 1건). <b>서버 테스트 434 통과·실패 0.</b></p></div>
+  <div class="step"><div class="who"><b>frontend-engineer (통합)</b><span class="tag t-agent">화면</span></div><p>사유 코드 통일, 음성 버튼 어르신 모드(22px·입력칸 숨김), 로그인 만료 전 안내, 모든 화면에 법률 문서·테스트 안내. 화면 점검 6개 + 통합 27단계 통과.</p></div>
+  <div class="arrow">Manager가 배포</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">배포·확인</span></div><p>서버13에 운영 설정(쿠키 보안, 데모 운영자 끔, 운영자 비밀번호는 서버 파일에만)으로 띄우고 임시 터널로 공개. 공개 주소에서 전체 흐름을 직접 실행: 어르신 추천 → 주문 → 보호자 승인 → 모의 결제창 승인 → 가게 접수·조리 → 테스트 배달 → <b>도착(delivered)</b>, 화면 JS 오류 0.</p></div>
+</div>
+
+<h3>CEO 추가 지시 반영 (12/5 오후)</h3>
+<div class="chain">
+  <div class="step ceo"><div class="who"><b>CEO</b><span class="tag t-ceo">지시</span></div><p>아동도 간편 주문, 가입 유형별 메뉴, 보호자가 여러 어르신·아동을 각각 다른 한도·메뉴로 관리, 식사 후 알림·음성으로 0~5 별점, 별점 높은 메뉴는 다른 사람에게 더 추천.</p></div>
+  <div class="arrow">Manager가 결정 D30~D32로 기록하고 3명 동시 투입</div>
+  <div class="step"><div class="who"><b>backend-engineer ×2 · frontend-engineer</b><span class="tag t-agent">개발</span></div><p>아동 간편 주문(한도 안 바로 결제, 초과 시 보호자 승인), 어르신 빼는 메뉴, 데모 가족 어르신 2·아동 2, 식사 후 별점 요청(데모 1분), 별점 반영 추천, 아동 얼굴 그림 별점, 보호자 구성원 카드 화면. 서버 테스트 455 통과.</p></div>
+  <div class="arrow">Manager가 두 서버 담당의 결과를 화면 담당에게 메시지로 전달, 아동 금액 표시 충돌은 D33으로 조정</div>
+  <div class="step mgr"><div class="who"><b>Manager</b><span class="tag t-mgr">재배포·확인</span></div><p>공개 서버를 새 버전으로 다시 띄우고 공개 주소에서 확인: 아이(하늘) 추천 → 주문 → 바로 결제 → 가게 → 테스트 배달 → 도착 → 1분 뒤 별점 요청 도착 → 별 5개 저장.</p></div>
+</div>
+
+<h2>4. Manager가 직접 개입한 지점</h2>
+<div class="tbl"><table>
+<thead><tr><th>상황</th><th>Manager가 한 일</th></tr></thead>
+<tbody>
+<tr><td>조사 에이전트가 사이트에 막혀 결과가 부족함</td><td>robots.txt를 직접 확인해 금지 사이트는 제외, 허용된 다른 출처로 방법을 바꿔 재지시(음식점 A, 땡겨요, 법령)</td></tr>
+<tr><td>앱 전용 화면은 계정이 있어야 확인 가능</td><td>계정 생성(CEO 승인 사항)을 하지 않고, 공식 안내 자료로 보강할 researcher를 새로 투입</td></tr>
+<tr><td>조사 결과의 정확성</td><td>조사자와 다른 fact-checker를 두 번 투입(경쟁 조사, 음식점 데이터)</td></tr>
+<tr><td>위험한 보고(모델 종료)</td><td>별도 조회로 공식 일정표를 재확인한 뒤 CEO에게 올림</td></tr>
+<tr><td>부적절한 행동 보고(옛 테스트 키)</td><td>사용 중단 결정, 대안(내부 테스트 PG) 지정</td></tr>
+<tr><td>역할 겹침(한도)</td><td>소유를 한 담당으로 정리해 충돌 방지</td></tr>
+<tr><td>에이전트 문서 사이의 충돌(글자 크게 제외 vs 원문 9.1)</td><td>원문 우선으로 결정(D09)</td></tr>
+<tr><td>실행 중인 에이전트에게 새 결정 전달</td><td>메시지 3회(결제 설계 반영, PRD 결정 10건, CEO 결정 3건)</td></tr>
+</tbody></table></div>
+
+<h2>5. 남은 기록 (발표 근거 파일)</h2>
+<div class="tbl"><table>
+<thead><tr><th>무엇</th><th>파일 (<code>docs/agents/</code>)</th></tr></thead>
+<tbody>
+<tr><td>Manager의 실제 업무 지시 원문</td><td><code>briefs/T001~T020</code> 24개 (재시도 지시서 포함)</td></tr>
+<tr><td>에이전트별 실행 기록</td><td><code>agent_work_log.jsonl</code> 22건: 작업 ID, 시각, 담당, 지시서 경로, 입력, 도구, 산출물, 문제, 테스트, 피드백, CEO 개입 여부</td></tr>
+<tr><td>인계 기록</td><td><code>handoff_log.md</code>: 누가 누구에게 무엇을 넘겼고 Manager가 어떻게 처리했는지</td></tr>
+<tr><td>결정 · CEO 승인</td><td><code>decision_log.md</code> 29건, <code>ceo_approval_log.md</code></td></tr>
+<tr><td>작업 현황판 · 조직</td><td><code>task_board.md</code>, <code>organization.md</code>, <code>agent_roles.md</code>, 역할 정의 <code>.claude/agents/</code> 35개</td></tr>
+<tr><td>변경 이력</td><td>git 커밋(작업 단위로 Manager가 기록)</td></tr>
+</tbody></table></div>
+
+<h2>6. 만들어진 것과 현재 상태</h2>
+<div class="tbl"><table>
+<thead><tr><th>영역</th><th>결과</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>경쟁 3사 분석</td><td>기능 26개 비교, 독립 검증 완료(앱 전용 16칸은 미확인)</td><td><span class="st done">완료</span></td></tr>
+<tr><td>안암 음식점 데이터</td><td>29곳·메뉴 429개, 출처 전수 대조</td><td><span class="st done">완료</span></td></tr>
+<tr><td>요구사항</td><td>FR 165개, 결제·개인정보·접근성·아동·배포 설계</td><td><span class="st done">완료</span></td></tr>
+<tr><td>디자인 시스템</td><td>3모드, 컴포넌트·아이콘·화면 명세</td><td><span class="st done">완료</span></td></tr>
+<tr><td>실제 서비스(서버+DB+6개 역할 화면)</td><td>주문·장바구니·보호자 한도·승인·테스트 결제·환불·음식점 관리자·운영자·테스트 배달·개인화 추천·개인정보, 서버 테스트 434 통과</td><td><span class="st done">테스트 환경 구현 완료</span></td></tr>
+<tr><td>공개 베타 배포</td><td>서버13 + 임시 터널, 공개 주소에서 전체 흐름 통과</td><td><span class="st done">테스트 환경 구현 완료</span></td></tr>
+<tr><td>음성 비서</td><td>새 서버 연결·안전장치 완료, 실제 모델 호출은 꺼짐</td><td><span class="st part">부분 구현</span></td></tr>
+<tr><td>토스 PG 테스트 연동</td><td>코드만 있음(테스트 키 없음)</td><td><span class="st ext">외부 권한 필요</span></td></tr>
+<tr><td>사람 사용자 평가</td><td>실제 고령자·아동 테스트 없음</td><td><span class="st todo">미실시</span></td></tr>
+<tr><td>실결제·고정 주소·법률 검토·입점 연락</td><td>CEO 확인 사항으로 정리</td><td><span class="st ext">외부 권한 필요</span></td></tr>
+</tbody></table></div>
+<p><b>급한 일</b>: 음성 비서의 <code>gpt-5</code>가 2026-12-11에 종료됩니다. 교체 모델을 정해야 기존 음성 시연이 끊기지 않습니다.</p>
+<p class="note">에이전트별 토큰 사용량은 실행마다 남아 있지만 아직 합산하지 않았습니다. 모든 파일은 서버13 <code>/mnt/raid6/jiminj0420/coursework/bapmajung-platform</code>에 있습니다.</p>
+</div>

@@ -1,0 +1,37 @@
+== gallery_general_390: scroll 390/390 h=22634 texts=569 minFont=13 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=569 min=5.18 <4.5=0 <7=46 manual=0 disabled<4.5=0 | press n=110 need=44 small=0 min=44x40 hard=0 | gap need=0 bad=0 min=1 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_general_1280: scroll 1280/1280 h=10742 texts=575 minFont=13 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=575 min=5.18 <4.5=0 <7=46 manual=0 disabled<4.5=0 | press n=110 need=44 small=0 min=44x40 hard=0 | gap need=0 bad=0 min=1 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_general_320: scroll 320/320 h=23424 texts=569 minFont=13 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=569 min=5.18 <4.5=0 <7=46 manual=0 disabled<4.5=0 | press n=110 need=44 small=0 min=44x40 hard=0 | gap need=0 bad=0 min=1 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_senior_390: scroll 390/390 h=34537 texts=571 minFont=22 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=60 small=0 min=65x60 hard=0 | gap need=24 bad=0 min=24 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_senior_1280: scroll 1280/1280 h=15581 texts=577 minFont=22 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=577 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=60 small=0 min=65x60 hard=0 | gap need=24 bad=0 min=24 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_senior_320: scroll 320/320 h=44992 texts=571 minFont=22 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=60 small=4 min=48x60 hard=0 | gap need=24 bad=0 min=24 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    small ['bm-bottom-nav__item "홈" 48x101', 'bm-bottom-nav__item "찾기" 48x101', 'bm-bottom-nav__item "주문" 48x101', 'bm-bottom-nav__item "내 정보" 48x101']
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_child_390: scroll 390/390 h=32281 texts=571 minFont=18 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=76 small=4 min=68x76 hard=0 | gap need=16 bad=0 min=20 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    small ['bm-bottom-nav__item "홈" 68x84', 'bm-bottom-nav__item "찾기" 68x84', 'bm-bottom-nav__item "주문" 68x84', 'bm-bottom-nav__item "내 정보" 68x84']
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_child_1280: scroll 1280/1280 h=14150 texts=577 minFont=18 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=577 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=76 small=4 min=68x76 hard=0 | gap need=16 bad=0 min=20 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    small ['bm-bottom-nav__item "홈" 68x84', 'bm-bottom-nav__item "찾기" 68x84', 'bm-bottom-nav__item "주문" 68x84', 'bm-bottom-nav__item "내 정보" 68x84']
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_child_320: scroll 320/320 h=34499 texts=571 minFont=18 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=76 small=4 min=51x76 hard=0 | gap need=16 bad=0 min=20 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    small ['bm-bottom-nav__item "홈" 51x95', 'bm-bottom-nav__item "찾기" 51x95', 'bm-bottom-nav__item "주문" 51x95', 'bm-bottom-nav__item "내 정보" 51x95']
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_senior_390_xl: scroll 390/390 h=61744 texts=571 minFont=22 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=60 small=0 min=65x88 hard=0 | gap need=24 bad=0 min=24 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_senior_320_xl: scroll 320/320 h=68594 texts=571 minFont=22 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=60 small=4 min=48x88 hard=0 | gap need=24 bad=0 min=24 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    small ['bm-bottom-nav__item "홈" 48x183', 'bm-bottom-nav__item "찾기" 48x183', 'bm-bottom-nav__item "주문" 48x183', 'bm-bottom-nav__item "내 정보" 48x183']
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_general_390_xl: scroll 390/390 h=31945 texts=569 minFont=13 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=569 min=5.18 <4.5=0 <7=46 manual=0 disabled<4.5=0 | press n=110 need=44 small=0 min=65x59 hard=0 | gap need=0 bad=0 min=1 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_child_390_xl: scroll 390/390 h=55737 texts=571 minFont=18 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=76 small=4 min=68x111 hard=0 | gap need=16 bad=0 min=20 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    small ['bm-bottom-nav__item "홈" 68x135', 'bm-bottom-nav__item "찾기" 68x135', 'bm-bottom-nav__item "주문" 68x135', 'bm-bottom-nav__item "내 정보" 68x135']
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_senior_360_rem200: scroll 360/360 h=90983 texts=571 minFont=24.4375 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=571 min=5.18 <4.5=0 <7=11 manual=0 disabled<4.5=0 | press n=110 need=60 small=4 min=58x70 hard=0 | gap need=24 bad=0 min=24 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    small ['bm-bottom-nav__item "홈" 58x238', 'bm-bottom-nav__item "찾기" 58x238', 'bm-bottom-nav__item "주문" 58x238', 'bm-bottom-nav__item "내 정보" 58x238']
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}
+== gallery_general_390_rem200: scroll 390/390 h=42008 texts=569 minFont=15.0781 | overflowRight=0 outOfBox=0 clipped=0 overlap=0 | contrast n=569 min=5.18 <4.5=0 <7=46 manual=0 disabled<4.5=0 | press n=110 need=44 small=0 min=50x44 hard=0 | gap need=0 bad=0 min=1 | console=0 http4xx=0 imgBroken=0 noAlt=0 noName=0
+    minContrastItem: 주문하기 fg=rgb(255, 255, 255) bg={"r":194,"g":65,"b":12,"a":1}

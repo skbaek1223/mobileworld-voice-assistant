@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko" data-mode="general" data-slot="merchant" data-font-scale="md" data-button-scale="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밥마중 가게 관리</title>
+<link rel="icon" href="/shared/brand/logo-mark.svg">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/components.css">
+<link rel="stylesheet" href="/merchant/console.css">
+</head>
+<body>
+<p class="bm-teststrip">테스트 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</p>
+<header class="bm-topbar">
+  <a class="bm-topbar__brand" href="/merchant/"><img src="/shared/brand/logo-mark.svg" alt="">밥마중</a>
+  <p class="bm-topbar__title"><span id="store-name">가게 관리</span> <span id="store-badges"></span></p>
+  <div class="bm-topbar__actions">
+    <div class="ui-store-state" id="store-state" hidden>
+      <span class="bm-sr-only" id="open-l">주문 받기 상태</span>
+      <div class="bm-segment" role="group" aria-labelledby="open-l" id="open-seg"></div>
+    </div>
+    <button type="button" class="bm-icon-btn" id="logout" hidden><svg class="bm-icon" aria-hidden="true"><use href="/shared/icons/sprite.svg#logout"></use></svg><span class="bm-label-auto">나가기</span></button>
+  </div>
+</header>
+<main class="bm-page bm-page--wide" id="main" tabindex="-1"></main>
+  <footer class="bm-footer bm-legal-foot bm-caption" data-legal-foot><span class="bm-legal-foot__note">테스트 결제·시연용 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</span><a class="bm-link" href="/shared/legal/privacy.html">개인정보 처리방침</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/terms.html">이용약관</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/refund.html">환불 정책</a></footer>
+<p class="bm-sr-only" aria-live="assertive" id="live"></p>
+<script src="/shared/api.js"></script>
+<script src="/shared/session-guard.js" defer></script>
+<script src="/merchant/ui.js"></script>
+<script src="/merchant/merchant.js"></script>
+</body>
+</html>

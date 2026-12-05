@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="t d">
+<title id="t">죽</title>
+<desc id="d">흰 사기 그릇에 담긴 뽀얀 흰죽과 사기 숟가락</desc>
+<defs><radialGradient id="gC3" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".65" stop-color="#EEE7D4"/><stop offset="1" stop-color="#CFC4A8"/></radialGradient>
+<radialGradient id="gSh"><stop offset="0" stop-color="#2A1C12" stop-opacity=".5"/><stop offset=".6" stop-color="#2A1C12" stop-opacity=".2"/><stop offset="1" stop-color="#2A1C12" stop-opacity="0"/></radialGradient>
+<linearGradient id="gPor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9EDF1"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#D8DEE5"/><stop offset="1" stop-color="#99A4B1"/></linearGradient>
+<linearGradient id="gPorRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE2E9"/></linearGradient>
+<linearGradient id="gPorIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3BDC8"/><stop offset=".55" stop-color="#E6EAEF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<clipPath id="c1"><ellipse cx="56" cy="56.5" rx="41" ry="10.8"/></clipPath></defs>
+<ellipse cx="59" cy="91" rx="43.7" ry="11.2" fill="url(#gSh)"/>
+<path d="M10 52 C10 81.6 30.7 90 56 90 C81.3 90 102 81.6 102 52Z" fill="url(#gPor)" stroke="#3B2A20" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M19.2 60.4 C21 72.9 32.1 83.2 43.1 86.2" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="56" cy="52" rx="46" ry="15" fill="url(#gPorRim)" stroke="#3B2A20" stroke-opacity=".55" stroke-width="1.2"/>
+<ellipse cx="56" cy="52.4" rx="43.4" ry="13" fill="url(#gPorIn)"/>
+<ellipse cx="56" cy="56.5" rx="41" ry="10.8" fill="url(#gC3)"/>
+<g clip-path="url(#c1)"><path d="M24 58 q12 -6 24 -1 t24 0" fill="none" stroke="#D8CDB2" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M15 56.5 A41 10.8 0 0 1 97 56.5" fill="none" stroke="#1A0E06" stroke-opacity=".28" stroke-width="3"/>
+<ellipse cx="37.5" cy="52.7" rx="9" ry="2.4" fill="#FFFFFF" fill-opacity=".35" transform="rotate(-8 56 56.5)"/>
+<path d="M13.7 46.3 A46 15 0 0 1 39.9 37.8" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M70 56 L108 26" stroke="#9AA4AF" stroke-width="7" stroke-linecap="round"/><path d="M70 56 L108 26" stroke="#F4F6F8" stroke-width="4.4" stroke-linecap="round"/>
+<ellipse cx="64" cy="60" rx="10" ry="5" fill="#F4F6F8" stroke="#9AA4AF" stroke-width="1.2" transform="rotate(-38 64 60)"/>
+<path d="M40 40 c-4 -6.5 4 -9.1 0 -13 s4 -5.2 0 -11.7" fill="none" stroke="#8C9AAA" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M40 40 c-4 -6.5 4 -9.1 0 -13 s4 -5.2 0 -11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M58 40 c-4 -6.5 4 -9.1 0 -13 s4 -5.2 0 -11.7" fill="none" stroke="#8C9AAA" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M58 40 c-4 -6.5 4 -9.1 0 -13 s4 -5.2 0 -11.7" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

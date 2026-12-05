@@ -1,0 +1,148 @@
+{
+ "steps": [
+  {
+   "name": "첫 화면 푸터: 처리방침·약관·환불 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "약관·정책 목록에 세 문서 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "법적 문서 열림 /shared/legal/privacy.html",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "법적 문서 열림 /shared/legal/terms.html",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "법적 문서 열림 /shared/legal/refund.html",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "데모로 둘러보기: 6개 역할 버튼",
+   "ok": true,
+   "detail": "/admin/ /app/ /child/ /guardian/ /merchant/ /senior/"
+  },
+  {
+   "name": "다른 칸 가족 번호 → 409 invite_wrong_slot·'어르신 번호예요'·다시 넣기 버튼",
+   "ok": true,
+   "detail": "409 이 번호는 어르신 번호예요. 번호는 그대로 쓸 수 있어요. 아래 버튼을 "
+  },
+  {
+   "name": "같은 번호로 어르신 칸에서 들어감(번호 소모 안 됨)",
+   "ok": true,
+   "detail": "/senior/#consent"
+  },
+  {
+   "name": "데모 진입 /guardian/ (보호자이정민)",
+   "ok": true,
+   "detail": "url=/guardian/ 푸터=1 링크=3 guard=True"
+  },
+  {
+   "name": "데모 진입 /senior/ (어르신김순자)",
+   "ok": true,
+   "detail": "url=/senior/ 푸터=1 링크=3 guard=True"
+  },
+  {
+   "name": "데모 진입 /child/ (어린이하늘 (초등 저학)",
+   "ok": true,
+   "detail": "url=/child/#req/ord_xJaWBJ5dJAaaYKdr 푸터=1 링크=3 guard=True"
+  },
+  {
+   "name": "데모 진입 /app/ (혼자 주문하는 분박일반)",
+   "ok": true,
+   "detail": "url=/app/ 푸터=1 링크=3 guard=True"
+  },
+  {
+   "name": "데모 진입 /merchant/ (가게 사장님데모 식당 )",
+   "ok": true,
+   "detail": "url=/merchant/#orders 푸터=1 링크=3 guard=True"
+  },
+  {
+   "name": "데모 진입 /admin/ (운영자데모 운영자)",
+   "ok": true,
+   "detail": "url=/admin/#metrics 푸터=1 링크=3 guard=True"
+  },
+  {
+   "name": "세션 경고(어르신) 글자 22px 이상",
+   "ok": true,
+   "detail": "24px"
+  },
+  {
+   "name": "세션 경고 /senior/: 안내→계속 쓰기→연장",
+   "ok": true,
+   "detail": "곧 자동으로 로그아웃돼요  4분쯤 뒤에 쓰지 않은 시간이 길어서 로그아웃돼요. 계속 쓰시려면 [계속 쓰기]를 눌러 주세요.  "
+  },
+  {
+   "name": "세션 경고 /guardian/: 안내→계속 쓰기→연장",
+   "ok": true,
+   "detail": "곧 자동으로 로그아웃돼요  4분쯤 뒤에 쓰지 않은 시간이 길어서 로그아웃돼요. 계속 쓰시려면 [계속 쓰기]를 눌러 주세요.  "
+  },
+  {
+   "name": "세션 경고 /app/: 안내→계속 쓰기→연장",
+   "ok": true,
+   "detail": "곧 자동으로 로그아웃돼요  4분쯤 뒤에 쓰지 않은 시간이 길어서 로그아웃돼요. 계속 쓰시려면 [계속 쓰기]를 눌러 주세요.  "
+  },
+  {
+   "name": "세션 경고(무조건 만료·데모): 같은 데모 계정으로 다시 들어가기",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "세션 경고(무조건 만료·비밀번호): 연장 버튼 없이 다시 로그인 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "세션 경고: 5분보다 많이 남으면 안 뜸",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "음성 위젯 어르신 모드: 입력칸 숨김·글자 22px 이상",
+   "ok": true,
+   "detail": "{\"formVisible\": false, \"minFont\": 22, \"senior\": true, \"note\": \"지금은 말로 하기가 어려워요. 화면을 눌러 주세요\"}"
+  },
+  {
+   "name": "음성 위젯 보호자: 입력칸 그대로",
+   "ok": true,
+   "detail": "{\"formVisible\": true, \"minFont\": 18, \"senior\": false, \"note\": \"지금은 말로 하기가 어려워요. 화면을 눌러 주세요\"}"
+  },
+  {
+   "name": "어르신 화면 말하기: 음성 키 없음 → 준비 중 안내(정직)",
+   "ok": true,
+   "detail": "음성 비서 준비 중이에요  지금은 말로 하기가 어려워요. 화면을 눌러 주세요.  알겠어요"
+  },
+  {
+   "name": "BM.poll: after=0 호출 없음, 첫 호출에 after 없음",
+   "ok": true,
+   "detail": " | ?after=69 | ?after=69"
+  },
+  {
+   "name": "운영자 취소 사유 = 서버 7개",
+   "ok": true,
+   "detail": "customer_request,store_issue,delivery_issue,payment_issue,duplicate,test_cleanup,etc"
+  },
+  {
+   "name": "나란히 보기: 보호자·어르신·음식점 세 화면 동시·각자 로그인",
+   "ok": true,
+   "detail": "{\"f-guardian\": \"/guardian/\", \"f-guardian_foot\": 1, \"f-senior\": \"/senior/\", \"f-senior_foot\": 1, \"f-third\": \"/merchant/\", \"f-third_foot\": 1} logged=[True, True, True]"
+  }
+ ],
+ "pageerrors": [],
+ "console_errors": [
+  "http://127.0.0.1:8661/?stay=1#/code/child: Failed to load resource: the server responded with a status of 409 (Conflict)"
+ ],
+ "hscroll": [],
+ "api_errors": {
+  "401 GET /api/me": 54,
+  "409 POST /api/auth/invite/redeem": 1
+ }
+}

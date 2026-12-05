@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밥마중</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app_icon_192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="adapters/pa.js"></script>
+  <script src="adapters/pb.js"></script>
+  <script src="adapters/pc.js"></script>
+  <script src="mock_api.js"></script>
+  <!-- 로그인 전 보호: 그림이 그려지기 전에 동기로 이동한다 (둘 다 로그인 → 이 시연 허브) -->
+  <script>NeulbapAPI.runGuard("index");</script>
+</head>
+<body>
+  <p class="demo-notice" data-testid="demo-notice" role="note">연습용 화면이에요. 진짜 주문이나 결제는 되지 않아요</p>
+  <main>
+    <h1>밥마중</h1>
+    <p>누가 쓰실 화면인가요?</p>
+    <nav class="links" aria-label="화면 고르기">
+      <a class="btn btn-primary btn-big" href="parent.html" data-testid="link-parent">어르신 화면 열기</a>
+      <a class="btn btn-primary btn-big" href="child.html" data-testid="link-child">보호자 화면 열기</a>
+      <a class="btn btn-secondary btn-big" href="split.html" data-testid="link-split">두 화면 나란히 보기</a>
+    </nav>
+    <p class="note">같은 브라우저에서 두 화면을 열면 주문 상태가 함께 보여요</p>
+    <p class="note variant-help">화면 디자인을 바꿔 볼 수 있어요</p>
+    <nav class="links" aria-label="디자인 고르기">
+      <a class="btn btn-secondary btn-variant" href="index.html?variant=a" data-testid="link-variant-a" data-variant-link="a">A안 화면으로 보기</a>
+      <a class="btn btn-secondary btn-variant" href="index.html?variant=b" data-testid="link-variant-b" data-variant-link="b">B안 화면으로 보기</a>
+    </nav>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      var v = NeulbapAPI.getVariant();
+      document.querySelectorAll("[data-variant-link]").forEach(function (a) {
+        if (a.getAttribute("data-variant-link") === v) {
+          a.classList.add("is-current");
+          a.setAttribute("aria-current", "page");
+          a.textContent = a.textContent + " (지금 보는 화면)";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

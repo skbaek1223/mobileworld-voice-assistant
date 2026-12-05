@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "version": "v4-draft-1",
+    "date": "2026-11-05",
+    "mealsPerDay": 3,
+    "nullPolicy": "메뉴의 해당 영양값이 null이면 '모름'으로 보고 그 조건에서는 추천하지 않는다(완화 금지).",
+    "disclaimer": "의사·영양사 상담을 대신하지 않아요."
+  },
+  "conditions": [
+    {
+      "id": "hypertension",
+      "label": "혈압이 높아요",
+      "note": "싱겁게 드시도록 골랐어요",
+      "limits": {"sodium_mg": {"max": 667}},
+      "requireTags": [],
+      "basis": "하루 나트륨 2,000mg 미만(WHO 성인 권고, 소금 5g) / 3끼 = 667mg. 한국인 영양소 섭취기준의 만성질환위험감소섭취량 2,300mg(성인)을 기준으로 하면 767mg이지만 더 엄격한 WHO 값을 택했다.",
+      "sources": [
+        {"name": "WHO, Healthy diet fact sheet (sodium <2 g/day)", "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"},
+        {"name": "보건복지부·한국영양학회, 2025 한국인 영양소 섭취기준 (참고)", "url": "https://www.kns.or.kr/fileroom/fileroom_view.asp?idx=165&BoardID=Kdr"},
+        {"name": "대한고혈압학회, 2022 고혈압 진료지침 (소금 섭취 항목 참고, 수치는 본 초안에서 원문 대조 못 함)", "url": "https://openingnow.github.io/guidelines/pdfs/%EB%8C%80%ED%95%9C%EA%B3%A0%ED%98%88%EC%95%95%ED%95%99%ED%9A%8C%20-%202022%20%EA%B3%A0%ED%98%88%EC%95%95%20%EC%A7%84%EB%A3%8C%EC%A7%80%EC%B9%A8_%EA%B5%AD%EB%AC%B8_20221206%EC%88%98%EC%A0%95_%EC%9B%B9%EC%9A%A9_%EC%B5%9C%EC%A2%85.pdf"}
+      ]
+    },
+    {
+      "id": "diabetes",
+      "label": "혈당이 높아요",
+      "note": "단 맛이 적은 음식으로 골랐어요",
+      "limits": {"sugars_g": {"max": 15}},
+      "requireTags": [],
+      "basis": "WHO 유리당(free sugars) 하루 에너지의 10% 미만. 1끼 약 600kcal(하루 약 1,800~2,000kcal / 3끼) x 10% = 60kcal = 15g. 대한당뇨병학회 2023 지침은 첨가당 최소화를 권고하나 구체 g 수치는 확인하지 못했다. 탄수화물(밥 양)은 nutrition.json에 항목이 없어 반영하지 못했다.",
+      "sources": [
+        {"name": "WHO, Healthy diet fact sheet (free sugars <10% energy)", "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"},
+        {"name": "대한당뇨병학회, 2023 당뇨병 진료지침 (첨가당 최소화)", "url": "https://openingnow.github.io/guidelines/pdfs/2023%20%EB%8B%B9%EB%87%A8%EB%B3%91%20%EC%A7%84%EB%A3%8C%EC%A7%80%EC%B9%A8_%EC%A0%84%EB%AC%B8_%EC%B5%9C%EC%A2%85.pdf"},
+        {"name": "J Korean Diabetes 24(3), 2023 (진료지침 해설)", "url": "https://synapse.koreamed.org/upload/synapsexml/0178jkd/pdf/jkd-2023-24-3-120.pdf"}
+      ]
+    },
+    {
+      "id": "kidney",
+      "label": "콩팥이 안 좋아요",
+      "note": "짜지 않고 칼륨이 적은 음식으로 골랐어요",
+      "limits": {"sodium_mg": {"max": 667}, "potassium_mg": {"max": 700}},
+      "requireTags": [],
+      "basis": "나트륨: 고혈압과 같은 WHO 값 667mg. 칼륨 700mg은 '칼륨을 줄여야 한다'는 일반 지침(서울아산병원 식사요법)에 맞춘 설계 가정(하루 약 2,000mg / 3끼)이며 학회 원문 수치로 확인하지 못했다. 단백질은 환자별 처방이 달라 한도를 넣지 않았다(고단백 메뉴가 나올 수 있어 영양사·신장내과 확인 필요).",
+      "sources": [
+        {"name": "서울아산병원, 만성콩팥병 식사요법 (나트륨·칼륨 줄이기, 수치는 의료진 처방에 따름)", "url": "https://www.amc.seoul.kr/asan/mobile/healthinfo/mealtherapy/mealTherapyDetail.do?mtId=55"},
+        {"name": "WHO, Healthy diet fact sheet (sodium <2 g/day)", "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"}
+      ]
+    },
+    {
+      "id": "chewing",
+      "label": "씹기가 힘드세요",
+      "note": "부드럽게 드실 수 있는 음식으로 골랐어요",
+      "limits": {},
+      "requireTags": ["부드러운음식"],
+      "basis": "고령친화식품 KS H 4897은 물성(경도) 단계로 나눈다(잇몸으로 섭취 5x10^4 N/m2 이하 등). 메뉴의 경도는 측정값이 없어 메뉴 태그 '부드러운음식'(조리 사양으로 보장)으로 거른다.",
+      "sources": [
+        {"name": "고령친화식품 KS H 4897 단계 기준을 인용한 논문 (농림축산식품부, 2017 제정)", "url": "https://koreascience.or.kr/article/JAKO202021853969911.pdf"},
+        {"name": "식품의약품안전처·농림축산식품부 고령친화식품 안내 (한국산업표준 원문은 standard.go.kr 확인 필요)", "url": "https://www.kihasa.re.kr/api/kihasa/file/download?seq=6867"}
+      ]
+    }
+  ]
+}

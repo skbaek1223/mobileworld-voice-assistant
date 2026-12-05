@@ -1,0 +1,43 @@
+== 에이전트 조직 지표 (v5) ==
+작업 수 40 | 완료 40 | 업무 수행률 100%
+상태별 {'done': 40} | 재작업 기록 0 | 평균 시도 1.02
+QA 검증 3회 | 통과율 100% | 1회차 통과율 100%
+사람 개입 41건
+사이클 8회 (오류 0) | 총 22.5분 | 128턴
+추정 비용 $46.12 | 완료 작업당 $1.15
+
+에이전트별 (기록 / 호출 수):
+  brand-manager    기록   1  완료   1  재작업   0  호출   1
+  business-strategist 기록   3  완료   3  재작업   0  호출   3
+  demo-producer    기록   2  완료   2  재작업   0  호출   2
+  designer         기록   2  완료   2  재작업   0  호출   2
+  developer        기록   5  완료   5  재작업   0  호출   5
+  fact-checker     기록   2  완료   2  재작업   0  호출   2
+  growth-marketer  기록   2  완료   2  재작업   0  호출   2
+  manager          기록   2  완료   2  재작업   0  호출   0
+  marketer         기록   1  완료   1  재작업   0  호출   1
+  persona-tester   기록   1  완료   1  재작업   0  호출   1
+  pitch-builder    기록   3  완료   3  재작업   0  호출   3
+  pr-lead          기록   4  완료   4  재작업   0  호출   4
+  product-planner  기록   3  완료   3  재작업   0  호출   3
+  qa-tester        기록   3  완료   3  재작업   0  호출   3
+  researcher       기록   2  완료   2  재작업   0  호출   2
+  ux-tester        기록   2  완료   1  재작업   0  호출   2
+  visual-storyteller 기록   3  완료   3  재작업   0  호출   3
+
+게이트: G1=APPROVED, G2=APPROVED, G3 (v2 재요청)=APPROVED, G4=PROVISIONAL, G5=PROVISIONAL, G6=PROVISIONAL, G7=PROVISIONAL
+e2e: 실행 6회, 전부 통과 6회, 최신 9/9 (company/artifacts/qa/screens/run_6/result.json)
+
+== 버전 비교 (v1 · v2 · v3 · v4 · v5; 이전 버전은 archive/, v1 e2e는 사후 측정) ==
+지표                        v1          v2          v3          v4          v5
+업무 수행률                  100%        100%        100%        100%        100%
+QA 1회차 통과율              100%        100%        100%         88%        100%
+재작업 기록                     0           0           0           1           0
+평균 시도                   1.11         1.0         1.0         1.0        1.02
+사람 개입                      0           8           7          34          41
+e2e 통과율(최신 실행)            0%        100%        100%        100%        100%
+e2e 실행 / 전부 통과         1 / 0       5 / 4       4 / 4     12 / 12       6 / 6
+추정 비용 (USD)            $7.21      $10.16      $12.91      $49.69      $46.12
+시간 (분, 사이클 합)           16.7        28.3        22.5        83.0        22.5
+사이클 수                      4           3           4          10           8
+작업 수                       9           8           7          33          40

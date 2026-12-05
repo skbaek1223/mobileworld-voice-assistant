@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밥마중 - 두 화면 나란히 보기</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app_icon_192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <script src="adapters/pa.js"></script>
+  <script src="adapters/pb.js"></script>
+  <script src="adapters/pc.js"></script>
+  <script src="mock_api.js"></script>
+  <script src="server_sync.js"></script>
+  <!-- 시연 도구: 로그인 세션이 비어 있으면 연습용 계정 두 역할로 연다 (iframe 이 열리기 전에) -->
+  <script>NeulbapAPI.runGuard("split");</script>
+  <style>
+    /* 시연용 나란히 보기: 왼쪽 어르신 화면, 오른쪽 보호자 화면. 두 화면은 같은 localStorage를 써서 실시간으로 함께 바뀐다. */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--nb-bg); color: var(--nb-text);
+      font-family: var(--nb-font); font-size: var(--nb-fs-body); word-break: var(--nb-word-break);
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+      max-width: 880px; margin: 0 auto; padding: 24px 16px 8px;
+    }
+    h1 { font-size: 30px; margin: 0; }
+    .tools { display: flex; flex-wrap: wrap; gap: 24px; }
+    .tools a, .tools button {
+      min-height: 60px; padding: 0 20px; border-radius: 14px; border: 3px solid var(--nb-line);
+      background: var(--nb-white); color: var(--nb-text); font: 700 var(--nb-fs-sub)/1 var(--nb-font);
+      display: inline-flex; align-items: center; text-decoration: none; cursor: pointer;
+    }
+    .note { max-width: 880px; margin: 0 auto; padding: 0 16px; font-size: var(--nb-fs-sub); color: var(--nb-text-sub); }
+    main {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;
+      max-width: 880px; margin: 0 auto; padding: 24px 16px 48px;
+    }
+    figure { margin: 0; }
+    figcaption {
+      font-size: var(--nb-fs-key); font-weight: 700; margin: 0 0 12px; text-align: center;
+    }
+    figcaption small { display: block; font-size: var(--nb-fs-sub); font-weight: 400; color: var(--nb-text-sub); }
+    iframe {
+      display: block; width: 390px; max-width: calc(100vw - 32px); height: 844px;
+      border: 3px solid var(--nb-line); border-radius: 28px; background: var(--nb-white);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>두 화면 나란히 보기</h1>
+    <div class="tools">
+      <button type="button" id="btn-sample" data-testid="split-sample">설정 예시 넣기</button>
+      <button type="button" id="btn-reset" data-testid="split-reset">처음 상태로 되돌리기</button>
+      <a href="index.html" data-testid="home-button">처음으로</a>
+    </div>
+  </header>
+  <p class="note">왼쪽에서 어르신이 주문하거나 오른쪽에서 보호자가 대신 주문하면, 다른 쪽 화면이 바로 바뀌어요.</p>
+  <p class="note" id="demo-session-note" hidden>연습용 계정으로 열었어요</p>
+  <main>
+    <figure>
+      <figcaption>어르신 화면<small>부모님이 보시는 화면</small></figcaption>
+      <iframe id="frame-parent" src="parent.html" title="어르신 화면" data-home="parent.html"></iframe>
+    </figure>
+    <figure>
+      <figcaption>보호자 화면<small>자녀분이 보시는 화면</small></figcaption>
+      <iframe id="frame-child" src="child.html" title="보호자 화면" data-home="child.html"></iframe>
+    </figure>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var A = window.NeulbapAPI;
+      if (window.__neulbabDemoSession) document.getElementById("demo-session-note").hidden = false;
+      var frames = [document.getElementById("frame-parent"), document.getElementById("frame-child")];
+
+      // 화면 안의 "처음으로"는 메인(index.html)으로 가는데, 나란히 보기에서는 그 쪽 화면의 처음으로 되돌린다.
+      frames.forEach(function (f) {
+        f.addEventListener("load", function () {
+          try {
+            if (/\/index\.html$|\/$/.test(f.contentWindow.location.pathname)) f.src = f.dataset.home;
+          } catch (e) { /* 다른 출처면 그대로 둔다 */ }
+        });
+      });
+
+      function reloadAll() { frames.forEach(function (f) { f.src = f.dataset.home; }); }
+
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        try { A.resetAll(); } catch (e) { /* 저장소를 못 쓰면 그대로 */ }
+        reloadAll();
+      });
+
+      // 보호자 설정 예시(data/sample_settings.json 과 같은 값)를 저장해 바로 추천이 보이게 한다
+      var SAMPLE = { parentName: "어머니", address: "대전시 한빛구 행복로 12", payment: "가상 카드 A",
+        preferredCategories: ["생선", "국·찌개"], allergies: ["새우"], requiredTags: ["저염"], preferredTags: ["부드러운음식"] };
+      document.getElementById("btn-sample").addEventListener("click", function () {
+        A.saveSettings(SAMPLE, Date.now());
+        reloadAll();
+      });
+
+      // 처음 연 사람도 바로 추천 메뉴가 보이도록, 설정이 비어 있으면 예시를 넣고 시작한다
+      try { if (!A.loadSettings()) { A.saveSettings(SAMPLE, Date.now()); reloadAll(); } } catch (e) { /* 저장소를 못 쓰면 그대로 */ }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="t d">
+<title id="t">흰죽과 맑은 나물</title>
+<desc id="d">흰 사기 그릇에 담긴 뽀얀 흰죽과 김, 앞쪽 작은 접시에 담긴 시금치나물과 콩나물</desc>
+<defs><radialGradient id="gCj" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFC"/><stop offset=".6" stop-color="#F1EDE0"/><stop offset="1" stop-color="#D2CBB6"/></radialGradient>
+<radialGradient id="gSh"><stop offset="0" stop-color="#2A1C12" stop-opacity=".5"/><stop offset=".6" stop-color="#2A1C12" stop-opacity=".2"/><stop offset="1" stop-color="#2A1C12" stop-opacity="0"/></radialGradient>
+<linearGradient id="gPor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9EDF1"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#D8DEE5"/><stop offset="1" stop-color="#99A4B1"/></linearGradient>
+<linearGradient id="gPorRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE2E9"/></linearGradient>
+<linearGradient id="gPorIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3BDC8"/><stop offset=".55" stop-color="#E6EAEF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="gDish" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4E9EE"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9CA7B4"/></linearGradient>
+<linearGradient id="gSpin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E8A2E"/><stop offset="1" stop-color="#1F4A16"/></linearGradient>
+<clipPath id="c1"><ellipse cx="50" cy="51.5" rx="35" ry="9.4"/></clipPath></defs>
+<!-- 바닥 그림자 -->
+<ellipse cx="53" cy="83" rx="38" ry="9.5" fill="url(#gSh)"/>
+<ellipse cx="90" cy="104" rx="31" ry="7.5" fill="url(#gSh)"/>
+<!-- 죽 그릇 몸통 -->
+<path d="M10 47.5 C10 73 28 80.5 50 80.5 C72 80.5 90 73 90 47.5Z" fill="url(#gPor)" stroke="#3B2A20" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M18 55 C19.6 66 29.3 74.6 39 77.3" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+<!-- 테두리와 안쪽 벽 -->
+<ellipse cx="50" cy="47.5" rx="40" ry="13" fill="url(#gPorRim)" stroke="#3B2A20" stroke-opacity=".55" stroke-width="1.2"/>
+<ellipse cx="50" cy="47.9" rx="37.6" ry="11.2" fill="url(#gPorIn)"/>
+<!-- 흰죽 표면 -->
+<ellipse cx="50" cy="51.5" rx="35" ry="9.4" fill="url(#gCj)"/>
+<g clip-path="url(#c1)">
+<path d="M20 53 q9 -5 19 -1 t19 0 t18 -1" fill="none" stroke="#C9C1A8" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M27 59 q10 -4 21 0 t21 -1" fill="none" stroke="#C9C1A8" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M33 47.5 q8 -3 17 0 t15 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+<!-- 퍼진 쌀알 -->
+<g fill="#FFFFFF" stroke="#CFC7AE" stroke-width=".6">
+<ellipse cx="30" cy="51" rx="2.1" ry="1.1" transform="rotate(-15 30 51)"/><ellipse cx="38" cy="55" rx="2.1" ry="1.1" transform="rotate(20 38 55)"/>
+<ellipse cx="45" cy="50" rx="2.1" ry="1.1" transform="rotate(5 45 50)"/><ellipse cx="52" cy="56.5" rx="2.1" ry="1.1" transform="rotate(-25 52 56.5)"/>
+<ellipse cx="58" cy="50.5" rx="2.1" ry="1.1" transform="rotate(30 58 50.5)"/><ellipse cx="66" cy="54" rx="2.1" ry="1.1" transform="rotate(-10 66 54)"/>
+<ellipse cx="72" cy="49.5" rx="2.1" ry="1.1" transform="rotate(15 72 49.5)"/><ellipse cx="44" cy="58.5" rx="2.1" ry="1.1" transform="rotate(-5 44 58.5)"/>
+<ellipse cx="62" cy="58.5" rx="2.1" ry="1.1" transform="rotate(25 62 58.5)"/><ellipse cx="25" cy="55" rx="2.1" ry="1.1" transform="rotate(10 25 55)"/>
+<ellipse cx="76" cy="55.5" rx="2.1" ry="1.1" transform="rotate(-20 76 55.5)"/><ellipse cx="51" cy="47" rx="2.1" ry="1.1" transform="rotate(-30 51 47)"/>
+</g>
+</g>
+<!-- 안쪽 그늘·윤기·테두리 반짝임 -->
+<path d="M15 51.5 A35 9.4 0 0 1 85 51.5" fill="none" stroke="#1A0E06" stroke-opacity=".22" stroke-width="2.6"/>
+<ellipse cx="36" cy="49" rx="9" ry="2.2" fill="#FFFFFF" fill-opacity=".6" transform="rotate(-8 50 51.5)"/>
+<path d="M13.6 42.3 A40 13 0 0 1 36.5 35.2" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.6" stroke-linecap="round"/>
+<!-- 김 -->
+<path d="M40 35 c-4 -7 4 -9.8 0 -14 s4 -5.6 0 -12.6" fill="none" stroke="#8C9AAA" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M40 35 c-4 -7 4 -9.8 0 -14 s4 -5.6 0 -12.6" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M60 35 c-4 -7 4 -9.8 0 -14 s4 -5.6 0 -12.6" fill="none" stroke="#8C9AAA" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M60 35 c-4 -7 4 -9.8 0 -14 s4 -5.6 0 -12.6" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+<!-- 앞쪽 나물 접시 -->
+<path d="M59 92 C60.5 101 72 104 88 104 C104 104 115.5 101 117 92Z" fill="url(#gDish)" stroke="#3B2A20" stroke-opacity=".55" stroke-width="1.1"/>
+<ellipse cx="88" cy="92" rx="29" ry="9" fill="url(#gPorRim)" stroke="#3B2A20" stroke-opacity=".55" stroke-width="1.1"/>
+<ellipse cx="88" cy="92.7" rx="24" ry="6.8" fill="url(#gPorIn)"/>
+<!-- 시금치나물 (왼쪽 무더기): 줄기 + 잎 -->
+<g stroke-linecap="round" fill="none">
+<path d="M67 95 q5 -6 12 -8" stroke="#8DBA5A" stroke-width="2"/><path d="M70 96 q6 -4 13 -5" stroke="#9CC468" stroke-width="2"/>
+<path d="M74 96.5 q4 -6 10 -10" stroke="#8DBA5A" stroke-width="2"/><path d="M80 96 q2 -5 6 -8" stroke="#B48A8A" stroke-width="2"/>
+</g>
+<g fill="url(#gSpin)" stroke="#183A10" stroke-width=".7">
+<path d="M66 91 c2 -6 9 -8 14 -6 c-3 4 -9 7 -14 6z"/><path d="M72 88 c3 -6 10 -6 14 -3 c-4 3 -10 5 -14 3z"/>
+<path d="M78 92 c4 -5 11 -4 13 0 c-4 2 -9 3 -13 0z"/><path d="M69 94.5 c4 -4 10 -4 13 -1 c-4 2 -9 3 -13 1z"/>
+</g>
+<path d="M68 90.5 q5 -3 11 -4.5 M74 87.5 q5 -2 11 -2 M80 91.5 q4 -2 10 -.5" fill="none" stroke="#9FCB6E" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round"/>
+<!-- 콩나물 (오른쪽 무더기): 흰 줄기 + 노란 머리 -->
+<g fill="none" stroke-linecap="round" stroke-width="2.4">
+<path d="M92 97 q4 -7 12 -9" stroke="#EDE6CF"/><path d="M94 98 q7 -5 16 -5" stroke="#F7F3E6"/>
+<path d="M93 94 q7 -7 15 -6" stroke="#E6DEC2"/><path d="M97 98.5 q6 -3 14 -2" stroke="#F7F3E6"/>
+<path d="M91 92 q5 -4 9 -8" stroke="#E6DEC2"/><path d="M96 93 q3 -6 3 -10" stroke="#EDE6CF"/>
+</g>
+<g fill="#F2C94C" stroke="#A9842A" stroke-width=".6">
+<ellipse cx="104.5" cy="87.6" rx="2.6" ry="1.9"/><ellipse cx="110.5" cy="92.6" rx="2.6" ry="1.9"/>
+<ellipse cx="108.5" cy="88" rx="2.6" ry="1.9"/><ellipse cx="111.5" cy="96.4" rx="2.6" ry="1.9"/>
+<ellipse cx="100.5" cy="83.8" rx="2.6" ry="1.9"/><ellipse cx="99" cy="82.6" rx="2.6" ry="1.9" transform="rotate(-30 99 82.6)"/>
+</g>
+<!-- 깨, 윤기 -->
+<g fill="#FFFFFF" stroke="#C9BFA2" stroke-width=".3"><ellipse cx="75" cy="88" rx="1" ry=".6"/><ellipse cx="82" cy="90" rx="1" ry=".6"/><ellipse cx="70" cy="92" rx="1" ry=".6"/><ellipse cx="100" cy="92" rx="1" ry=".6"/><ellipse cx="105" cy="95" rx="1" ry=".6"/></g>
+<path d="M60.6 89.4 A29 9 0 0 1 75 84" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

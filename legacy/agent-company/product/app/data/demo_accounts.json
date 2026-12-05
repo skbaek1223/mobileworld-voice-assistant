@@ -1,0 +1,4 @@
+{
+  "guardian": {"id": "demo", "password": "demo1234", "name": "이정민"},
+  "parent": {"familyCode": "246810", "name": "김순자"}
+}

@@ -1,0 +1,188 @@
+{
+ "steps": [
+  {
+   "step": "데모 로그인 guardian",
+   "ok": true,
+   "detail": "이정민"
+  },
+  {
+   "step": "데모 로그인 senior",
+   "ok": true,
+   "detail": "김순자"
+  },
+  {
+   "step": "서버: limits 에 same_item_qty_threshold 있음(T039)",
+   "ok": true,
+   "detail": "값 3"
+  },
+  {
+   "step": "한도 탭: '같은 메뉴 … (개)' 입력 칸",
+   "ok": true,
+   "detail": "같은 메뉴를 이만큼 넘게 시키면 내 승인 받기 (개)"
+  },
+  {
+   "step": "한도 탭: 저장된 값 3 표시",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "step": "한도 탭: 1개 → 범위 오류(2~20)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "한도 탭: 25개 → 범위 오류(2~20)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "한도 탭: 비우고 저장 → 끄기(null)",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "step": "한도 탭: 3 저장(PUT limits)",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "step": "아이 하늘: '주문마다 내 허락 받기' 꺼져 있음(D30)",
+   "ok": true,
+   "detail": "require_approval_each_order=False, locked=False"
+  },
+  {
+   "step": "아이 별: '주문마다 내 허락 받기' 꺼져 있음(D30)",
+   "ok": true,
+   "detail": "require_approval_each_order=False, locked=False"
+  },
+  {
+   "step": "어르신 같은 메뉴 2개 → 승인 사유 없음",
+   "ok": true,
+   "detail": "들깨미역국 정식 사유 []"
+  },
+  {
+   "step": "[same_item_qty] 한도 준비·장바구니 사유 same_item_qty 하나만 → 주문 awaiting_approval",
+   "ok": true,
+   "detail": "들깨미역국 정식 3개 27500원, 사유 ['same_item_qty'], 주문 awaiting_approval"
+  },
+  {
+   "step": "[same_item_qty] 보호자 홈: 승인 카드 1장, 사유 '같은 메뉴를 여러 개 주문하려고 해요'만",
+   "ok": true,
+   "detail": "카드 1, 문구 '같은 메뉴를 여러 개 주문하려고 해요 · 오후 9:37까지(15분 남음)'"
+  },
+  {
+   "step": "승인 요청 목록에도 같은 사유 문구",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "[over_limit] 한도 준비·장바구니 사유 over_limit 하나만 → 주문 awaiting_approval",
+   "ok": true,
+   "detail": "들깨미역국 정식 1개 10500원, 사유 ['over_limit'], 주문 awaiting_approval"
+  },
+  {
+   "step": "[over_limit] 보호자 홈: 승인 카드 1장, 사유 '한도를 넘었어요'만",
+   "ok": true,
+   "detail": "카드 1, 문구 '한도를 넘었어요 · 오후 9:37까지(15분 남음)'"
+  },
+  {
+   "step": "[threshold] 한도 준비·장바구니 사유 threshold 하나만 → 주문 awaiting_approval",
+   "ok": true,
+   "detail": "들깨미역국 정식 1개 10500원, 사유 ['threshold'], 주문 awaiting_approval"
+  },
+  {
+   "step": "[threshold] 보호자 홈: 승인 카드 1장, 사유 '정한 금액 이상이에요'만",
+   "ok": true,
+   "detail": "카드 1, 문구 '정한 금액 이상이에요 · 오후 9:37까지(15분 남음)'"
+  },
+  {
+   "step": "정리: 주문 취소·한도 되돌리기",
+   "ok": true,
+   "detail": "HTTP 200"
+  }
+ ],
+ "js_errors": [],
+ "api_status": {
+  "401 GET /api/me": 6
+ },
+ "pages": {
+  "limits": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "home_same_item_qty": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "approvals": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "home_over_limit": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "home_threshold": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  }
+ },
+ "captures": [
+  {
+   "capture": "v6_d34_guardian_home_same_item.png",
+   "member": "김순자",
+   "menu": "들깨미역국 정식",
+   "qty": 3,
+   "total_amount": 27500,
+   "limits": {},
+   "reasons": [
+    "same_item_qty"
+   ],
+   "card_text": "같은 메뉴를 여러 개 주문하려고 해요 · 오후 9:37까지(15분 남음)"
+  },
+  {
+   "capture": "v6_d34_guardian_over_limit.png",
+   "member": "김순자",
+   "menu": "들깨미역국 정식",
+   "qty": 1,
+   "total_amount": 10500,
+   "limits": {
+    "daily_max": 5000
+   },
+   "reasons": [
+    "over_limit"
+   ],
+   "card_text": "한도를 넘었어요 · 오후 9:37까지(15분 남음)"
+  },
+  {
+   "capture": "v6_d34_guardian_threshold.png",
+   "member": "김순자",
+   "menu": "들깨미역국 정식",
+   "qty": 1,
+   "total_amount": 10500,
+   "limits": {
+    "daily_max": 100000,
+    "approval_threshold": 5000
+   },
+   "reasons": [
+    "threshold"
+   ],
+   "card_text": "정한 금액 이상이에요 · 오후 9:37까지(15분 남음)"
+  }
+ ]
+}

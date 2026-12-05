@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="ko" data-mode="general" data-font-scale="md" data-button-scale="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밥마중 디자인 견본</title>
+<link rel="icon" href="brand/logo-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<script>
+/* 주소의 ?mode=senior&fs=xl&bs=lg 를 읽어 <html> 속성에 넣는다(그리기 전에). */
+(function () {
+  var q = new URLSearchParams(location.search), h = document.documentElement;
+  var m = q.get("mode"), fs = q.get("fs"), bs = q.get("bs");
+  if (["general", "senior", "child"].indexOf(m) >= 0) h.dataset.mode = m;
+  if (["md", "lg", "xl"].indexOf(fs) >= 0) h.dataset.fontScale = fs;
+  if (["md", "lg", "xl"].indexOf(bs) >= 0) h.dataset.buttonScale = bs;
+})();
+</script>
+<style>
+/* 견본 페이지 전용(g-*). 화면 CSS 에서는 쓰지 않는다. */
+.g-main { max-width: 1240px; margin: 0 auto; padding: var(--bm-space-5) var(--bm-page-pad) var(--bm-space-10); display: flex; flex-direction: column; gap: var(--bm-space-9); }
+.g-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--bm-gap); }
+.g-sec { display: flex; flex-direction: column; gap: var(--bm-space-3); scroll-margin-top: 16px; }
+.g-sec__note { max-width: 46em; }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--bm-space-6); align-items: start; margin-top: var(--bm-space-2); }
+.g-cell { min-width: 0; padding: var(--bm-space-4); border: 1px dashed var(--bm-c-line-strong); border-radius: 12px; }
+.g-cell--wide { grid-column: 1 / -1; }
+.g-cell__name { margin-bottom: var(--bm-space-3); font-size: var(--bm-fs-caption); font-weight: 700; color: var(--bm-c-text-sub); }
+.g-swatches, .g-icons, .g-illust { display: grid; gap: var(--bm-space-3); list-style: none; margin: 0; padding: 0; }
+.g-swatches { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--bm-fs-caption) * 7.5)), 1fr)); }
+.g-swatch { display: block; height: 48px; border: 1px solid var(--bm-c-line-strong); border-radius: 10px; }
+.g-swatch__name { display: block; margin-top: 4px; font-size: var(--bm-fs-caption); color: var(--bm-c-text-sub); }
+.g-icons { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--bm-fs-caption) * 6.5)), 1fr)); }
+.g-icons > li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--bm-space-3) 4px; font-size: var(--bm-fs-caption); text-align: center; color: var(--bm-c-text-sub); background: var(--bm-c-surface); border: 1px solid var(--bm-c-line); border-radius: 10px; }
+.g-icons > li > .bm-icon { color: var(--bm-c-text); }
+.g-illust { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.g-illust > li { padding: var(--bm-space-3); text-align: center; background: var(--bm-c-surface); border: 1px solid var(--bm-c-line); border-radius: 12px; }
+.g-illust img { width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .g-cell { padding: 0 0 var(--bm-space-5); border: 0; border-bottom: 1px dashed var(--bm-c-line-strong); border-radius: 0; }
+}
+</style>
+</head>
+<body>
+<p class="bm-teststrip">디자인 견본이에요. 가게·메뉴·금액은 모두 보기로 넣은 것이에요.</p>
+<header class="bm-topbar" id="top">
+  <a class="bm-topbar__brand" href="gallery.html"><img src="brand/logo-mark.svg" alt="">밥마중</a>
+  <p class="bm-topbar__title">디자인 견본</p>
+</header>
+<main class="g-main">
+<section class="g-controls" aria-label="보기 설정">
+  <div class="bm-field">
+    <span class="bm-label" id="g-l-mode">모드</span>
+    <div class="bm-segment" role="group" aria-labelledby="g-l-mode" data-set="mode">
+      <button type="button" data-v="general">일반</button><button type="button" data-v="senior">고령자</button><button type="button" data-v="child">아동</button>
+    </div>
+  </div>
+  <div class="bm-field">
+    <span class="bm-label" id="g-l-fs">글자 크기</span>
+    <div class="bm-segment" role="group" aria-labelledby="g-l-fs" data-set="fontScale">
+      <button type="button" data-v="md">보통</button><button type="button" data-v="lg">크게</button><button type="button" data-v="xl">아주 크게</button>
+    </div>
+  </div>
+  <div class="bm-field">
+    <span class="bm-label" id="g-l-bs">버튼 크기</span>
+    <div class="bm-segment" role="group" aria-labelledby="g-l-bs" data-set="buttonScale">
+      <button type="button" data-v="md">보통</button><button type="button" data-v="lg">크게</button><button type="button" data-v="xl">아주 크게</button>
+    </div>
+  </div>
+</section>
+<section class="g-sec" id="foundation">
+<h2 class="bm-h2">색과 글자</h2>
+<p class="bm-sub g-sec__note">색은 뜻으로 고른다. 주황은 누르는 곳과 가격, 초록은 끝난 일, 노랑은 주의, 빨강은 취소·오류, 청록은 ‘진짜가 아님’ 표시.</p>
+<div class="g-grid">
+<div class="g-cell g-cell--wide">
+<p class="g-cell__name">색 토큰</p>
+<ul class="g-swatches">
+<li><span class="g-swatch" style="background:var(--bm-c-bg)"></span><span class="g-swatch__name">바탕</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-surface)"></span><span class="g-swatch__name">카드</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-surface-2)"></span><span class="g-swatch__name">가라앉은 면</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-brand-tint)"></span><span class="g-swatch__name">강조 면</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-brand)"></span><span class="g-swatch__name">주 버튼</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-brand-hover)"></span><span class="g-swatch__name">올렸을 때</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-brand-pressed)"></span><span class="g-swatch__name">눌렀을 때</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-text)"></span><span class="g-swatch__name">본문 글자</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-text-sub)"></span><span class="g-swatch__name">보조 글자</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-text-muted)"></span><span class="g-swatch__name">덜 중요한 글자</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-line)"></span><span class="g-swatch__name">꾸밈 선</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-line-strong)"></span><span class="g-swatch__name">테두리</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-success-fill)"></span><span class="g-swatch__name">완료</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-success-tint)"></span><span class="g-swatch__name">완료 면</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-warning-fill)"></span><span class="g-swatch__name">주의</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-warning-tint)"></span><span class="g-swatch__name">주의 면</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-danger)"></span><span class="g-swatch__name">위험</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-danger-tint)"></span><span class="g-swatch__name">위험 면</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-demo)"></span><span class="g-swatch__name">시범 표시</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-demo-tint)"></span><span class="g-swatch__name">시범 표시 면</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-role-senior)"></span><span class="g-swatch__name">어르신</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-role-guardian)"></span><span class="g-swatch__name">보호자</span></li>
+<li><span class="g-swatch" style="background:var(--bm-c-role-child)"></span><span class="g-swatch__name">어린이</span></li>
+</ul>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">글자 크기 단계</p>
+<div class="bm-stack bm-stack--tight">
+<p class="bm-display">음식을 만들고 있어요</p>
+<p class="bm-h1">오늘 뭐 드실래요?</p>
+<p class="bm-h2">가까운 가게</p>
+<p class="bm-h3">들깨미역국 정식</p>
+<p class="bm-key">주문하기 · 8,500원</p>
+<p class="bm-body">따뜻한 밥 한 끼, 가족이 챙겨 드려요.</p>
+<p class="bm-sub">배달비 2,000원 · 최소 주문 12,000원</p>
+<p class="bm-caption">12월 4일 12:03</p>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">브랜드</p>
+<div class="bm-row">
+  <img src="brand/logo-mark.svg" alt="밥마중 로고" width="72" height="72">
+  <div class="bm-stack bm-stack--tight"><p class="bm-h1" style="color:var(--bm-c-price)">밥마중</p><p class="bm-body">따뜻한 밥 한 끼, 가족이 챙겨 드려요</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="buttons">
+<h2 class="bm-h2">버튼</h2>
+<p class="bm-sub g-sec__note">한 화면에 주 버튼은 하나. 되돌릴 수 없는 일은 위험 버튼 + 확인 시트.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-btn--primary / 기본(보조) / --danger</p>
+<div class="bm-actions">
+  <button type="button" class="bm-btn bm-btn--primary bm-btn--lg bm-btn--block">주문하기</button>
+  <button type="button" class="bm-btn bm-btn--block"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#cart"></use></svg>장바구니에 담기</button>
+  <button type="button" class="bm-btn bm-btn--danger bm-btn--block">주문 취소</button>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">--danger-fill / --ghost / 비활성 / 처리 중</p>
+<div class="bm-actions">
+  <button type="button" class="bm-btn bm-btn--danger-fill bm-btn--block">취소하기</button>
+  <button type="button" class="bm-btn bm-btn--ghost bm-btn--block">사진 출처 보기</button>
+  <button type="button" class="bm-btn bm-btn--primary bm-btn--block" disabled>지금은 주문할 수 없어요</button>
+  <button type="button" class="bm-btn bm-btn--primary bm-btn--block is-loading" aria-busy="true"><span class="bm-spinner" aria-hidden="true"></span>결제 확인 중</button>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-actions--row / --sm / .bm-icon-btn</p>
+<div class="bm-stack">
+  <div class="bm-actions bm-actions--row">
+    <button type="button" class="bm-btn">뒤로</button>
+    <button type="button" class="bm-btn bm-btn--primary">다음</button>
+  </div>
+  <div class="bm-row">
+    <button type="button" class="bm-btn bm-btn--sm"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#refresh"></use></svg>다시 주문</button>
+    <button type="button" class="bm-icon-btn"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#heart"></use></svg><span class="bm-label-auto">즐겨찾기</span></button>
+    <button type="button" class="bm-icon-btn"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#cart"></use></svg><span class="bm-label-auto">장바구니</span><span class="bm-icon-btn__count">2<span class="bm-sr-only">개 담김</span></span></button>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="badges">
+<h2 class="bm-h2">배지</h2>
+<p class="bm-sub g-sec__note">‘진짜가 아님’을 알리는 표시는 청록색으로 통일한다. 숨기지 않는다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">정직 표시</p>
+<div class="bm-tags">
+  <span class="bm-badge bm-badge--demo"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#info"></use></svg>데모 가게</span>
+  <span class="bm-badge bm-badge--test"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#card"></use></svg>테스트 결제</span>
+  <span class="bm-badge bm-badge--sample"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#image"></use></svg>예시 이미지</span>
+  <span class="bm-badge bm-badge--prep">입점 준비 중</span>
+  <span class="bm-badge bm-badge--soldout">품절</span>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">주문 상태</p>
+<div class="bm-tags">
+  <span class="bm-badge bm-badge--brand"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#bell"></use></svg>새 주문</span>
+  <span class="bm-badge bm-badge--warning"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#hourglass"></use></svg>승인 기다림</span>
+  <span class="bm-badge bm-badge--brand"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-cooking"></use></svg>조리 중</span>
+  <span class="bm-badge bm-badge--brand"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-delivering"></use></svg>배달 중</span>
+  <span class="bm-badge bm-badge--success"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#check-circle"></use></svg>도착</span>
+  <span class="bm-badge bm-badge--danger"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#x-circle"></use></svg>취소됨</span>
+  <span class="bm-badge">영업 전</span>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">누가 주문했는지</p>
+<div class="bm-tags">
+  <span class="bm-badge bm-badge--role-senior">어머니가 주문</span>
+  <span class="bm-badge bm-badge--role-guardian">내가 대신 주문</span>
+  <span class="bm-badge bm-badge--role-child">아이가 요청</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="store">
+<h2 class="bm-h2">음식점 카드</h2>
+<p class="bm-sub g-sec__note">주문할 수 있는 곳은 데모 가게뿐이다. 실제 가게는 제휴 전까지 ‘입점 준비 중’으로만 보인다(사진·평점 없음).</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-store-card (데모 가게)</p>
+<a class="bm-store-card" href="#store">
+  <span class="bm-photo bm-store-card__photo"><img src="img/sample_menus/m07.jpg" alt="된장찌개 정식"><span class="bm-photo__label">예시 이미지</span></span>
+  <div class="bm-store-card__body">
+    <div class="bm-store-card__head"><h3 class="bm-store-card__name">밥마중 시범 식당</h3><span class="bm-badge bm-badge--demo">데모 가게</span></div>
+    <p class="bm-store-card__meta">한식 · 국·찌개</p>
+    <ul class="bm-meta-list">
+      <li><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#clock"></use></svg>25~35분</li>
+      <li><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-delivering"></use></svg>배달비 2,000원</li>
+      <li>최소 주문 12,000원</li>
+    </ul>
+  </div>
+</a>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-store-card (입점 준비 중)</p>
+<div class="bm-store-card" aria-disabled="true">
+  <span class="bm-photo bm-photo--placeholder bm-store-card__photo"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#cat-korean"></use></svg></span>
+  <div class="bm-store-card__body">
+    <div class="bm-store-card__head"><h3 class="bm-store-card__name">○○식당</h3><span class="bm-badge bm-badge--prep">입점 준비 중</span></div>
+    <p class="bm-store-card__meta">한식 · 안암동</p>
+    <p class="bm-caption">아직 주문할 수 없어요. 메뉴와 가격은 확인하고 있어요.</p>
+  </div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-store-card.is-closed</p>
+<a class="bm-store-card is-closed" href="#store">
+  <span class="bm-photo bm-store-card__photo"><img src="img/sample_menus/m11.jpg" alt="잔치국수"><span class="bm-photo__label">예시 이미지</span></span>
+  <div class="bm-store-card__body">
+    <div class="bm-store-card__head"><h3 class="bm-store-card__name">밥마중 시범 국수집</h3><span class="bm-badge bm-badge--demo">데모 가게</span><span class="bm-badge">영업 전</span></div>
+    <p class="bm-store-card__meta">면 · 분식</p>
+    <ul class="bm-meta-list"><li><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#clock"></use></svg>오전 11시에 열어요</li></ul>
+  </div>
+</a>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="menu">
+<h2 class="bm-h2">메뉴 카드</h2>
+<p class="bm-sub g-sec__note">일반 모드는 글이 먼저, 고령자·아동 모드는 그림이 먼저. 같은 마크업이 모드에 따라 바뀐다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-menu-card</p>
+<div class="bm-stack">
+  <button type="button" class="bm-menu-card">
+    <span class="bm-menu-card__text">
+      <span class="bm-menu-card__name">된장찌개 정식</span>
+      <span class="bm-menu-card__desc">두부와 채소를 넣은 된장찌개</span>
+      <span class="bm-price">8,000원</span>
+    </span>
+    <span class="bm-photo bm-menu-card__photo"><img src="img/sample_menus/m07.jpg" alt=""><span class="bm-photo__label">예시</span></span>
+    <svg class="bm-icon bm-menu-card__chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-right"></use></svg>
+  </button>
+  <button type="button" class="bm-menu-card">
+    <span class="bm-menu-card__text">
+      <span class="bm-menu-card__name">들깨미역국 정식</span>
+      <span class="bm-menu-card__desc">들깨로 고소하게 끓인 미역국과 반찬 3가지</span>
+      <span class="bm-price">8,500원</span>
+    </span>
+    <span class="bm-photo bm-menu-card__photo"><img src="img/sample_menus/m01.jpg" alt=""><span class="bm-photo__label">예시</span></span>
+    <svg class="bm-icon bm-menu-card__chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-right"></use></svg>
+  </button>
+  <button type="button" class="bm-menu-card is-soldout" aria-disabled="true">
+    <span class="bm-menu-card__text">
+      <span class="bm-menu-card__name">새우볶음밥</span>
+      <span class="bm-menu-card__desc">새우와 달걀을 넣은 볶음밥</span>
+      <span class="bm-row" style="gap:8px"><span class="bm-price">8,000원</span><span class="bm-badge bm-badge--soldout">품절</span></span>
+    </span>
+    <span class="bm-photo bm-menu-card__photo"><img src="img/sample_menus/m10.jpg" alt=""><span class="bm-photo__label">예시</span></span>
+  </button>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-pick-card (한 번에 한 메뉴)</p>
+<button type="button" class="bm-pick-card">
+  <span class="bm-photo bm-pick-card__photo"><img src="img/sample_menus/m04.jpg" alt=""><span class="bm-photo__label">예시 이미지</span></span>
+  <span class="bm-pick-card__name">전복죽</span>
+  <span class="bm-pick-card__price bm-price">10,000원</span>
+  <span class="bm-pick-card__cta">이걸로 할게요</span>
+</button>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-pick-grid (그림으로 고르기)</p>
+<div class="bm-pick-grid">
+  <button type="button" class="bm-pick-card bm-pick-card--noband" aria-pressed="true"><span class="bm-photo bm-pick-card__photo"><img src="img/sample_menus/m05.jpg" alt=""><span class="bm-photo__label">예시</span></span><span class="bm-pick-card__name">단호박죽</span></button>
+  <button type="button" class="bm-pick-card bm-pick-card--noband" aria-pressed="false"><span class="bm-photo bm-pick-card__photo"><img src="img/sample_menus/m11.jpg" alt=""><span class="bm-photo__label">예시</span></span><span class="bm-pick-card__name">잔치국수</span></button>
+  <button type="button" class="bm-pick-card bm-pick-card--noband" aria-pressed="false"><span class="bm-photo bm-pick-card__photo"><img src="img/sample_menus/m09.jpg" alt=""><span class="bm-photo__label">예시</span></span><span class="bm-pick-card__name">소불고기</span></button>
+  <button type="button" class="bm-pick-card bm-pick-card--noband" aria-pressed="false"><span class="bm-photo bm-pick-card__photo"><img src="img/sample_menus/m02.jpg" alt=""><span class="bm-photo__label">예시</span></span><span class="bm-pick-card__name">고등어구이</span></button>
+</div>
+<p class="bm-photo-credit" style="margin-top:8px">음식 사진은 예시예요. <a class="bm-link" href="#photos">사진 출처</a></p>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="list">
+<h2 class="bm-h2">목록 행</h2>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-list (주문 내역)</p>
+<ul class="bm-list">
+  <li><a class="bm-list-row" href="#order">
+    <span class="bm-photo bm-list-row__thumb"><img src="img/sample_menus/m01.jpg" alt=""><span class="bm-photo__label">예시</span></span>
+    <span class="bm-list-row__main"><span class="bm-list-row__title">들깨미역국 정식 외 1개</span><span class="bm-list-row__sub">12월 3일 · 도착</span></span>
+    <span class="bm-list-row__trail">17,500원</span><svg class="bm-icon bm-list-row__chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-right"></use></svg>
+  </a></li>
+  <li><a class="bm-list-row" href="#order">
+    <span class="bm-photo bm-list-row__thumb"><img src="img/sample_menus/m04.jpg" alt=""><span class="bm-photo__label">예시</span></span>
+    <span class="bm-list-row__main"><span class="bm-list-row__title">전복죽</span><span class="bm-list-row__sub">12월 1일 · 취소됨</span></span>
+    <span class="bm-list-row__trail">10,000원</span><svg class="bm-icon bm-list-row__chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-right"></use></svg>
+  </a></li>
+</ul>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-list (설정·알림)</p>
+<ul class="bm-list">
+  <li><a class="bm-list-row" href="#address"><span class="bm-list-row__lead"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#pin"></use></svg></span>
+    <span class="bm-list-row__main"><span class="bm-list-row__title">받는 곳</span><span class="bm-list-row__sub">안암동 (보기 주소)</span></span><svg class="bm-icon bm-list-row__chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-right"></use></svg></a></li>
+  <li><a class="bm-list-row" href="#pay"><span class="bm-list-row__lead"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#card"></use></svg></span>
+    <span class="bm-list-row__main"><span class="bm-list-row__title">결제 수단</span><span class="bm-list-row__sub">테스트 카드</span></span><svg class="bm-icon bm-list-row__chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-right"></use></svg></a></li>
+  <li><a class="bm-list-row is-unread" href="#alert"><span class="bm-list-row__lead"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#bell"></use></svg></span>
+    <span class="bm-list-row__main"><span class="bm-list-row__title">어머니가 주문을 요청했어요</span><span class="bm-list-row__sub">새 알림 · 방금</span></span><svg class="bm-icon bm-list-row__chev" aria-hidden="true"><use href="icons/sprite.svg#chevron-right"></use></svg></a></li>
+</ul>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-summary (주문 요약)</p>
+<dl class="bm-summary">
+  <div class="bm-summary__row"><dt>메뉴 금액</dt><dd>17,500원</dd></div>
+  <div class="bm-summary__row"><dt>배달비</dt><dd>2,000원</dd></div>
+  <div class="bm-summary__row"><dt>결제</dt><dd>테스트 카드</dd></div>
+  <div class="bm-summary__row bm-summary__row--total"><dt>모두 합쳐서</dt><dd>19,500원</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="form">
+<h2 class="bm-h2">입력과 선택</h2>
+<p class="bm-sub g-sec__note">오류는 입력칸 바로 아래에 ‘무엇이 틀렸고 어떻게 고치는지’ 한 줄로.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-field / .bm-input / .bm-select</p>
+<div class="bm-stack">
+  <div class="bm-field">
+    <label class="bm-label" for="g-addr">받는 곳</label>
+    <input class="bm-input" id="g-addr" type="text" value="안암동 (보기 주소)" autocomplete="off">
+    <p class="bm-hint">동·호수까지 적어 주세요.</p>
+  </div>
+  <div class="bm-field">
+    <label class="bm-label" for="g-name">받는 분</label>
+    <input class="bm-input" id="g-name" type="text" aria-invalid="true" aria-describedby="g-name-err" placeholder="이름" autocomplete="off">
+    <p class="bm-error-text" id="g-name-err"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#alert"></use></svg>이름이 비어 있어요. 받는 분 이름을 적어 주세요.</p>
+  </div>
+  <div class="bm-field">
+    <label class="bm-label" for="g-req">문 앞 요청</label>
+    <select class="bm-select" id="g-req"><option>문 앞에 두기</option><option>직접 받기</option><option>도착하면 전화</option></select>
+  </div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-search / .bm-textarea</p>
+<div class="bm-stack">
+  <div class="bm-field">
+    <label class="bm-label" for="g-q">찾기</label>
+    <div class="bm-search"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#search"></use></svg><input class="bm-input" id="g-q" type="search" placeholder="가게나 메뉴 이름" autocomplete="off"></div>
+  </div>
+  <div class="bm-field">
+    <label class="bm-label" for="g-memo">가게에 남길 말</label>
+    <textarea class="bm-textarea" id="g-memo" placeholder="예: 덜 짜게 해 주세요"></textarea>
+  </div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-check / .bm-switch / .bm-segment</p>
+<div class="bm-stack">
+  <label class="bm-check"><input type="checkbox" checked><span class="bm-check__box"></span><span>일회용 수저는 빼 주세요</span></label>
+  <div class="bm-stack" role="radiogroup" aria-label="받는 방법">
+    <label class="bm-check"><input type="radio" name="g-way" checked><span class="bm-check__box"></span><span>배달로 받기</span></label>
+    <label class="bm-check"><input type="radio" name="g-way"><span class="bm-check__box"></span><span>가게에서 찾아가기</span></label>
+  </div>
+  <label class="bm-switch"><span class="bm-switch__text"><span>음성 안내</span><span class="bm-switch__state">켜져 있어요</span></span><input type="checkbox" role="switch" checked><span class="bm-switch__track"></span></label>
+  <div class="bm-field">
+    <span class="bm-label" id="g-rate-l">음성 안내 속도</span>
+    <div class="bm-segment" role="group" aria-labelledby="g-rate-l" data-demo="segment">
+      <button type="button" aria-pressed="true">느리게</button><button type="button" aria-pressed="false">보통</button><button type="button" aria-pressed="false">빠르게</button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="chips">
+<h2 class="bm-h2">칩·필터와 카테고리</h2>
+<p class="bm-sub g-sec__note">고른 것은 색 + 체크 표시로 알린다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-chips / .bm-chip</p>
+<div class="bm-chips" role="group" aria-label="필터" data-demo="chips">
+  <button type="button" class="bm-chip" aria-pressed="true">배달 가능</button>
+  <button type="button" class="bm-chip" aria-pressed="false">1만 원 이하</button>
+  <button type="button" class="bm-chip" aria-pressed="false"><svg class="bm-icon bm-icon--sm" aria-hidden="true"><use href="icons/sprite.svg#leaf"></use></svg>순한 맛</button>
+  <button type="button" class="bm-chip" aria-pressed="false">포장 가능</button>
+  <button type="button" class="bm-chip" aria-pressed="false"><svg class="bm-icon bm-icon--sm" aria-hidden="true"><use href="icons/sprite.svg#filter"></use></svg>정렬</button>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-cats / .bm-cat</p>
+<ul class="bm-cats">
+  <li><button type="button" class="bm-cat" aria-pressed="true"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-all"></use></svg></span>전체</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-korean"></use></svg></span>한식</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-soup"></use></svg></span>국·찌개</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-porridge"></use></svg></span>죽</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-noodle"></use></svg></span>면</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-fish"></use></svg></span>생선</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-meat"></use></svg></span>고기</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-snack"></use></svg></span>분식</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-lunchbox"></use></svg></span>도시락</button></li>
+  <li><button type="button" class="bm-cat" aria-pressed="false"><span class="bm-cat__icon"><svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#cat-salad"></use></svg></span>샐러드</button></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="nav">
+<h2 class="bm-h2">탭과 내비게이션</h2>
+<p class="bm-sub g-sec__note">고령자 화면에는 아래 내비게이션을 두지 않는다(도움 줄만). 보호자·일반 화면용.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-topbar</p>
+<header class="bm-topbar" style="border:1px solid var(--bm-c-line);border-radius:var(--bm-radius)">
+  <a class="bm-topbar__brand" href="#top"><img src="brand/logo-mark.svg" alt="">밥마중</a>
+  <div class="bm-topbar__actions">
+    <button type="button" class="bm-icon-btn"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#bell"></use></svg><span class="bm-label-auto">알림</span></button>
+  </div>
+</header>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-tabs / .bm-tab</p>
+<div class="bm-tabs" role="tablist" aria-label="가게 정보" data-demo="tabs">
+  <button type="button" class="bm-tab" role="tab" aria-selected="true">메뉴</button>
+  <button type="button" class="bm-tab" role="tab" aria-selected="false">가게 정보</button>
+  <button type="button" class="bm-tab" role="tab" aria-selected="false">리뷰</button>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-bottom-nav</p>
+<nav class="bm-bottom-nav" aria-label="주 메뉴" style="border:1px solid var(--bm-c-line);border-radius:var(--bm-radius);overflow:hidden">
+  <a class="bm-bottom-nav__item" href="#home" aria-current="page"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#home"></use></svg><span>홈</span></a>
+  <a class="bm-bottom-nav__item" href="#search"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#search"></use></svg><span>찾기</span></a>
+  <a class="bm-bottom-nav__item" href="#orders"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#orders"></use></svg><span>주문</span></a>
+  <a class="bm-bottom-nav__item" href="#my"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#user"></use></svg><span>내 정보</span></a>
+</nav>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="cart">
+<h2 class="bm-h2">수량 조절과 장바구니 바</h2>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-stepper</p>
+<div class="bm-row bm-row--between">
+  <span class="bm-key">수량</span>
+  <div class="bm-stepper" role="group" aria-label="수량" data-demo="stepper">
+    <button type="button" class="bm-stepper__btn" data-step="-1"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#minus"></use></svg><span class="bm-label-auto">빼기</span></button>
+    <output class="bm-stepper__value" aria-live="polite">2</output>
+    <button type="button" class="bm-stepper__btn" data-step="1"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#plus"></use></svg><span class="bm-label-auto">더하기</span></button>
+  </div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-cartbar (화면 아래 .bm-dock 안에)</p>
+<div class="bm-cartbar" style="border:1px solid var(--bm-c-line);border-radius:var(--bm-radius)">
+  <div class="bm-cartbar__info"><span class="bm-cartbar__count">메뉴 2개</span><span class="bm-cartbar__total">17,500원</span></div>
+  <button type="button" class="bm-btn bm-btn--primary">장바구니 보기</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="sheet">
+<h2 class="bm-h2">확인 시트</h2>
+<p class="bm-sub g-sec__note">주문·결제·취소처럼 되돌리기 어려운 일 앞에서 메뉴 이름·금액·누가 결제하는지를 다시 보여 준다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-sheet (주문 전 재확인)</p>
+<div class="bm-sheet bm-sheet--dialog" role="dialog" aria-labelledby="g-sheet-t" style="max-height:none">
+  <h3 class="bm-sheet__title" id="g-sheet-t">이대로 주문할까요?</h3>
+  <div class="bm-sheet__item"><span class="bm-photo "><img src="img/sample_menus/m01.jpg" alt=""><span class="bm-photo__label">예시</span></span>
+    <div class="bm-stack bm-stack--tight"><span class="bm-h3">들깨미역국 정식 1개</span><span class="bm-price">8,500원</span></div>
+  </div>
+  <dl class="bm-summary">
+    <div class="bm-summary__row"><dt>배달비</dt><dd>2,000원</dd></div>
+    <div class="bm-summary__row"><dt>결제하는 사람</dt><dd>보호자 (테스트 카드)</dd></div>
+    <div class="bm-summary__row bm-summary__row--total"><dt>모두 합쳐서</dt><dd>10,500원</dd></div>
+  </dl>
+  <p class="bm-notice bm-notice--demo"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#info"></use></svg><span class="bm-notice__main"><span class="bm-notice__title">테스트 결제예요</span><span class="bm-notice__body">실제 돈은 나가지 않고, 음식도 오지 않아요.</span></span></p>
+  <div class="bm-actions">
+    <button type="button" class="bm-btn bm-btn--primary bm-btn--lg bm-btn--block">주문하기</button>
+    <button type="button" class="bm-btn bm-btn--block">뒤로</button>
+  </div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-sheet (취소 확인)</p>
+<div class="bm-sheet bm-sheet--dialog" role="alertdialog" aria-labelledby="g-sheet-c" style="max-height:none">
+  <h3 class="bm-sheet__title" id="g-sheet-c">이 주문을 취소할까요?</h3>
+  <p class="bm-sheet__desc">들깨미역국 정식 1개 · 10,500원</p>
+  <div class="bm-actions">
+    <button type="button" class="bm-btn bm-btn--danger-fill bm-btn--block">취소하기</button>
+    <button type="button" class="bm-btn bm-btn--block">그대로 두기</button>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="notice">
+<h2 class="bm-h2">토스트와 안내 상자</h2>
+<p class="bm-sub g-sec__note">토스트는 곧 사라지므로 꼭 봐야 하는 내용에는 쓰지 않는다. 고령자·아동 모드에서는 안내 상자로 화면에 남긴다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-toast</p>
+<div class="bm-stack bm-stack--tight">
+  <div class="bm-toast" role="status"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#check-circle"></use></svg>장바구니에 담았어요</div>
+  <div class="bm-toast bm-toast--danger" role="alert"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#alert"></use></svg>연결이 끊겼어요. 다시 해 주세요</div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-notice</p>
+<div class="bm-stack bm-stack--tight">
+  <div class="bm-notice bm-notice--success"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#check-circle"></use></svg><div class="bm-notice__main"><p class="bm-notice__title">보호자에게 알렸어요</p><p class="bm-notice__body">답이 오면 여기에서 알려 드릴게요.</p></div></div>
+  <div class="bm-notice bm-notice--warning"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#alert"></use></svg><div class="bm-notice__main"><p class="bm-notice__title">이번 주 한도가 얼마 남지 않았어요</p><p class="bm-notice__body">남은 금액은 3,000원이에요.</p></div></div>
+  <div class="bm-notice bm-notice--danger"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#x-circle"></use></svg><div class="bm-notice__main"><p class="bm-notice__title">주문하지 못했어요</p><p class="bm-notice__body">가게가 지금은 주문을 받지 않아요. 다른 가게를 골라 주세요.</p></div></div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-notice (정보 없음 · 테스트)</p>
+<div class="bm-stack bm-stack--tight">
+  <div class="bm-notice"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#info"></use></svg><div class="bm-notice__main"><p class="bm-notice__title">알레르기 정보가 없는 메뉴예요</p><p class="bm-notice__body">가게에서 재료 정보를 받지 못했어요. 걱정되면 주문 전에 가게에 물어봐 주세요.</p></div></div>
+  <div class="bm-notice bm-notice--demo"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#info"></use></svg><div class="bm-notice__main"><p class="bm-notice__title">테스트 서비스예요</p><p class="bm-notice__body">실제 결제와 배달은 이루어지지 않아요.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="status">
+<h2 class="bm-h2">주문 상태</h2>
+<p class="bm-sub g-sec__note">색 + 그림 + 글자로 알린다. 상태 이름 옆에 쉬운 설명 한 줄.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-status / .bm-steps</p>
+<div class="bm-stack">
+  <div class="bm-status"><p class="bm-status__now">음식을 만들고 있어요</p><p class="bm-status__desc">가게에서 조리를 시작했어요.</p></div>
+  <ol class="bm-steps" aria-label="주문 진행 상태">
+    <li class="bm-step is-done"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-received"></use></svg></span><span>접수</span><span class="bm-sr-only">끝</span></li>
+    <li class="bm-step is-current" aria-current="step"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-cooking"></use></svg></span><span>조리 중</span><span class="bm-sr-only">지금</span></li>
+    <li class="bm-step"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-delivering"></use></svg></span><span>배달 중</span></li>
+    <li class="bm-step"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-arrived"></use></svg></span><span>도착</span></li>
+  </ol>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-steps (도착)</p>
+<div class="bm-stack">
+  <div class="bm-status"><p class="bm-status__now is-arrived">음식이 도착했어요</p><p class="bm-status__desc">문 앞에 두었어요. 맛있게 드세요.</p></div>
+  <ol class="bm-steps" aria-label="주문 진행 상태">
+    <li class="bm-step is-done"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-received"></use></svg></span><span>접수</span><span class="bm-sr-only">끝</span></li>
+    <li class="bm-step is-done"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-cooking"></use></svg></span><span>조리 중</span><span class="bm-sr-only">끝</span></li>
+    <li class="bm-step is-done"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-delivering"></use></svg></span><span>배달 중</span><span class="bm-sr-only">끝</span></li>
+    <li class="bm-step is-current is-final" aria-current="step"><span class="bm-step__dot"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-arrived"></use></svg></span><span>도착</span><span class="bm-sr-only">지금</span></li>
+  </ol>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-timeline (시각이 붙은 기록)</p>
+<ol class="bm-timeline">
+  <li class="bm-timeline__item is-done"><span class="bm-timeline__dot"></span><div class="bm-timeline__main"><p class="bm-timeline__title">주문을 접수했어요</p><p class="bm-timeline__meta">낮 12:03</p></div></li>
+  <li class="bm-timeline__item is-current"><span class="bm-timeline__dot"></span><div class="bm-timeline__main"><p class="bm-timeline__title">음식을 만들고 있어요</p><p class="bm-timeline__meta">낮 12:05 · 15분쯤 걸려요</p></div></li>
+  <li class="bm-timeline__item"><span class="bm-timeline__dot"></span><div class="bm-timeline__main"><p class="bm-timeline__title">배달을 출발해요</p></div></li>
+  <li class="bm-timeline__item"><span class="bm-timeline__dot"></span><div class="bm-timeline__main"><p class="bm-timeline__title">도착</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="states">
+<h2 class="bm-h2">빈 화면 · 로딩 · 오류</h2>
+<p class="bm-sub g-sec__note">세 상태 모두 ‘지금 어떤 상황인지’와 ‘다음에 할 일’을 말한다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-state (빈 화면)</p>
+<div class="bm-state">
+  <img class="bm-state__art" src="illust/empty.svg" alt="" width="240" height="180">
+  <p class="bm-state__title">아직 주문한 적이 없어요</p>
+  <p class="bm-state__desc">가까운 가게에서 먹고 싶은 메뉴를 골라 보세요.</p>
+  <button type="button" class="bm-btn bm-btn--primary">가게 둘러보기</button>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-loading / .bm-skeleton</p>
+<div class="bm-stack">
+  <div class="bm-loading" role="status"><span class="bm-spinner" aria-hidden="true"></span>불러오는 중이에요</div>
+  <div class="bm-menu-card" aria-hidden="true">
+    <span class="bm-menu-card__text"><span class="bm-skeleton bm-skeleton--line" style="width:60%"></span><span class="bm-skeleton bm-skeleton--line" style="width:90%"></span><span class="bm-skeleton bm-skeleton--line" style="width:30%"></span></span>
+    <span class="bm-skeleton bm-skeleton--thumb"></span>
+  </div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-state (오류)</p>
+<div class="bm-state" role="alert">
+  <img class="bm-state__art" src="illust/error.svg" alt="" width="240" height="180">
+  <p class="bm-state__title">연결이 끊겼어요</p>
+  <p class="bm-state__desc">인터넷 연결을 확인하고 다시 해 주세요. 주문은 아직 들어가지 않았어요.</p>
+  <button type="button" class="bm-btn"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#refresh"></use></svg>다시 해 보기</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="table">
+<h2 class="bm-h2">표 · 숫자 타일 · 한도 막대</h2>
+<p class="bm-sub g-sec__note">음식점·운영자·보호자 화면용. 좁은 화면에서는 표가 줄마다 카드로 쌓인다.</p>
+<div class="g-grid">
+<div class="g-cell g-cell--wide">
+<p class="g-cell__name">.bm-table.bm-table--stack (음식점 주문 접수)</p>
+<div class="bm-table-wrap">
+<table class="bm-table bm-table--stack">
+  <thead><tr><th scope="col">주문 번호</th><th scope="col">시각</th><th scope="col">메뉴</th><th scope="col" class="is-num">금액</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead>
+  <tbody>
+    <tr><td data-label="주문 번호" class="is-strong">T-1042</td><td data-label="시각">낮 12:03</td><td data-label="메뉴">들깨미역국 정식 1, 전복죽 1</td><td data-label="금액" class="is-num">18,500원</td>
+      <td data-label="상태"><span class="bm-badge bm-badge--brand"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#bell"></use></svg>새 주문</span></td>
+      <td><div class="bm-table__actions"><button type="button" class="bm-btn bm-btn--primary bm-btn--sm">접수</button><button type="button" class="bm-btn bm-btn--danger bm-btn--sm">거절</button></div></td></tr>
+    <tr><td data-label="주문 번호" class="is-strong">T-1041</td><td data-label="시각">오전 11:48</td><td data-label="메뉴">된장찌개 정식 2</td><td data-label="금액" class="is-num">16,000원</td>
+      <td data-label="상태"><span class="bm-badge bm-badge--brand"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#status-cooking"></use></svg>조리 중</span></td>
+      <td><div class="bm-table__actions"><button type="button" class="bm-btn bm-btn--sm">조리 끝</button></div></td></tr>
+    <tr><td data-label="주문 번호" class="is-strong">T-1040</td><td data-label="시각">오전 11:20</td><td data-label="메뉴">잔치국수 1</td><td data-label="금액" class="is-num">7,000원</td>
+      <td data-label="상태"><span class="bm-badge bm-badge--success"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#check-circle"></use></svg>도착</span></td>
+      <td><div class="bm-table__actions"><button type="button" class="bm-btn bm-btn--sm">내역 보기</button></div></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="bm-caption" style="margin-top:8px">주문 번호 앞의 T 는 테스트 주문이라는 뜻이에요.</p>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-stats / .bm-stat</p>
+<div class="bm-stats">
+  <div class="bm-stat"><p class="bm-stat__label">오늘 주문</p><p class="bm-stat__value">12<span class="bm-stat__unit">건</span></p><p class="bm-stat__delta is-good"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#chevron-up"></use></svg>어제보다 3건 많아요</p></div>
+  <div class="bm-stat"><p class="bm-stat__label">평균 조리 시간</p><p class="bm-stat__value">14<span class="bm-stat__unit">분</span></p><p class="bm-stat__delta is-bad"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#chevron-up"></use></svg>어제보다 2분 길어요</p></div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-meter (한도)</p>
+<div class="bm-stack">
+  <div class="bm-meter" role="meter" aria-valuemin="0" aria-valuemax="60000" aria-valuenow="42000" aria-label="이번 주 쓴 금액">
+    <div class="bm-meter__head"><span class="bm-meter__label">이번 주</span><span class="bm-meter__value"><b>42,000원</b> / 60,000원</span></div>
+    <div class="bm-meter__track"><div class="bm-meter__fill" style="width:70%"></div></div>
+    <p class="bm-meter__note">18,000원 더 쓸 수 있어요</p>
+  </div>
+  <div class="bm-meter bm-meter--warning" role="meter" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="18000" aria-label="오늘 쓴 금액">
+    <div class="bm-meter__head"><span class="bm-meter__label">오늘</span><span class="bm-meter__value"><b>18,000원</b> / 20,000원</span></div>
+    <div class="bm-meter__track"><div class="bm-meter__fill" style="width:90%"></div></div>
+    <p class="bm-meter__note">한도가 얼마 남지 않았어요 (2,000원)</p>
+  </div>
+  <div class="bm-meter bm-meter--danger" role="meter" aria-valuemin="0" aria-valuemax="200000" aria-valuenow="200000" aria-label="이번 달 쓴 금액">
+    <div class="bm-meter__head"><span class="bm-meter__label">이번 달</span><span class="bm-meter__value"><b>200,000원</b> / 200,000원</span></div>
+    <div class="bm-meter__track"><div class="bm-meter__fill" style="width:100%"></div></div>
+    <p class="bm-meter__note">한도를 다 썼어요. 보호자 승인이 있어야 주문할 수 있어요</p>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="keypad">
+<h2 class="bm-h2">키패드와 가족 번호</h2>
+<p class="bm-sub g-sec__note">가족 번호 6자리. 칸은 글자 상자이고 누르는 곳은 키패드뿐이다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-code / .bm-keypad</p>
+<div class="bm-stack">
+  <div class="bm-code" role="img" aria-label="가족 번호 6자리 중 3자리 입력됨">
+    <span class="bm-code__slot is-filled">2</span><span class="bm-code__slot is-filled">4</span><span class="bm-code__slot is-filled">6</span><span class="bm-code__slot is-active"></span><span class="bm-code__slot"></span><span class="bm-code__slot"></span>
+  </div>
+  <div class="bm-keypad"><button type="button" class="bm-keypad__key">1</button><button type="button" class="bm-keypad__key">2</button><button type="button" class="bm-keypad__key">3</button><button type="button" class="bm-keypad__key">4</button><button type="button" class="bm-keypad__key">5</button><button type="button" class="bm-keypad__key">6</button><button type="button" class="bm-keypad__key">7</button><button type="button" class="bm-keypad__key">8</button><button type="button" class="bm-keypad__key">9</button><button type="button" class="bm-keypad__key bm-keypad__key--fn">지우기</button><button type="button" class="bm-keypad__key bm-keypad__key--wide">0</button></div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">.bm-role-btn (시작 화면)</p>
+<div class="bm-actions">
+  <a class="bm-role-btn bm-role-btn--senior" href="#senior"><img class="bm-role-btn__pic" src="brand/role-senior.svg" alt=""><span class="bm-role-btn__text">어르신으로 시작</span></a>
+  <a class="bm-role-btn bm-role-btn--guardian" href="#guardian"><img class="bm-role-btn__pic" src="brand/role-guardian.svg" alt=""><span class="bm-role-btn__text">보호자로 시작</span></a>
+  <a class="bm-role-btn bm-role-btn--child" href="#child"><img class="bm-role-btn__pic" src="brand/role-child.svg" alt=""><span class="bm-role-btn__text">어린이로 시작</span></a>
+  <a class="bm-role-btn" href="#general"><img class="bm-role-btn__pic" src="brand/role-general.svg" alt=""><span class="bm-role-btn__text">혼자 주문하기</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="assist">
+<h2 class="bm-h2">고령자·아동 화면 전용</h2>
+<p class="bm-sub g-sec__note">도움 줄은 고령자 모든 화면의 같은 자리(맨 아래)에 둔다. 아동은 ‘주문’이 아니라 ‘먹고 싶어요’ 요청만 한다.</p>
+<div class="g-grid">
+<div class="g-cell">
+<p class="g-cell__name">.bm-assist / .bm-voice-caption (고령자)</p>
+<div class="bm-stack">
+  <div class="bm-voice-caption" role="status"><span class="bm-voice-caption__who">들은 말</span><span>“된장찌개 주세요”</span></div>
+  <div class="bm-actions bm-actions--row">
+    <button type="button" class="bm-btn bm-btn--primary">맞아요</button>
+    <button type="button" class="bm-btn">다시 말할게요</button>
+  </div>
+  <div class="bm-assist" style="border:2px solid var(--bm-c-line);border-radius:var(--bm-radius)">
+    <button type="button" class="bm-btn" data-nav="help"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#help-hand"></use></svg>도움 요청</button>
+    <button type="button" class="bm-btn bm-btn--ink" data-nav="voice"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#mic"></use></svg>말하기</button>
+  </div>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">아동: 요청 보내기</p>
+<div class="bm-stack">
+  <div class="bm-row bm-row--between"><p class="bm-h1">뭐 먹고 싶어요?</p><button type="button" class="bm-listen"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#speaker"></use></svg>다시 듣기</button></div>
+  <button type="button" class="bm-btn bm-btn--primary bm-btn--lg bm-btn--block"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#smile"></use></svg>먹고 싶어요</button>
+  <button type="button" class="bm-btn bm-btn--block">그만할래요</button>
+  <p class="bm-notice bm-notice--demo"><svg class="bm-icon" aria-hidden="true"><use href="icons/sprite.svg#eye"></use></svg><span class="bm-notice__main"><span class="bm-notice__title">엄마 아빠가 볼 수 있어요</span></span></p>
+</div>
+</div>
+<div class="g-cell">
+<p class="g-cell__name">아동: 기다림 · 쉬는 시간</p>
+<div class="bm-stack">
+  <div class="bm-state"><img class="bm-state__art" src="illust/sent.svg" alt="" width="240" height="180"><p class="bm-state__title">보냈어요. 기다려요.</p><p class="bm-state__desc">엄마 아빠가 보면 알려 줄게요.</p></div>
+  <div class="bm-state"><img class="bm-state__art" src="illust/rest.svg" alt="" width="240" height="180"><p class="bm-state__title">지금은 쉬는 시간이에요.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="icons">
+<h2 class="bm-h2">아이콘</h2>
+<p class="bm-sub g-sec__note">24칸 격자, 선으로만 그린다. 굵기는 모드가 정한다. 그림만 두지 않고 글자 라벨을 같이 둔다.</p>
+<div class="g-grid">
+<div class="g-cell g-cell--wide">
+<p class="g-cell__name">icons/sprite.svg</p>
+<ul class="g-icons" id="g-icons"><li>아이콘 목록을 불러오는 중이에요</li></ul>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="illust">
+<h2 class="bm-h2">그림</h2>
+<p class="bm-sub g-sec__note">빈 화면·오류·아동 안내에 쓰는 그림. 평평한 색, 같은 선 굵기.</p>
+<div class="g-grid">
+<div class="g-cell g-cell--wide">
+<p class="g-cell__name">illust/*.svg</p>
+<ul class="g-illust"><li><img src="illust/empty.svg" alt="빈 화면" width="240" height="180"><span class="g-swatch__name">empty.svg · 빈 화면</span></li><li><img src="illust/sent.svg" alt="보냈어요" width="240" height="180"><span class="g-swatch__name">sent.svg · 보냈어요</span></li><li><img src="illust/approved.svg" alt="좋대요" width="240" height="180"><span class="g-swatch__name">approved.svg · 좋대요</span></li><li><img src="illust/choose.svg" alt="다른 걸 골라요" width="240" height="180"><span class="g-swatch__name">choose.svg · 다른 걸 골라요</span></li><li><img src="illust/rest.svg" alt="쉬는 시간" width="240" height="180"><span class="g-swatch__name">rest.svg · 쉬는 시간</span></li><li><img src="illust/error.svg" alt="연결 끊김" width="240" height="180"><span class="g-swatch__name">error.svg · 연결 끊김</span></li></ul>
+</div>
+</div>
+</section>
+
+<section class="g-sec" id="photos">
+<h2 class="bm-h2">음식 사진과 출처 표시</h2>
+<div class="g-grid">
+<div class="g-cell g-cell--wide">
+<p class="g-cell__name">사진 쓰는 규칙</p>
+<div class="bm-stack bm-stack--tight">
+  <p class="bm-body">지금 있는 음식 사진 12장은 위키미디어 공용에서 가져온 <strong>예시 사진</strong>이에요. 그 가게의 실제 음식이 아니에요.</p>
+  <p class="bm-body">데모 가게 메뉴에만 쓰고, 사진마다 ‘예시’ 표시를 붙여요. 작가와 사용 조건은 <a class="bm-link" href="img/sample_menus/credits.json">사진 출처 목록</a>에 있어요.</p>
+  <p class="bm-body">실제 가게(입점 준비 중)에는 사진을 쓰지 않고 카테고리 그림을 보여요.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+(function () {
+  var h = document.documentElement;
+  var KEY = { mode: "mode", fontScale: "fs", buttonScale: "bs" };
+  /* 보기 설정: 누르면 <html> 속성과 주소를 바꾼다 */
+  function sync() {
+    document.querySelectorAll("[data-set]").forEach(function (g) {
+      g.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(h.dataset[g.dataset.set] === b.dataset.v));
+      });
+    });
+  }
+  document.querySelectorAll("[data-set] button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.parentNode.dataset.set;
+      h.dataset[k] = b.dataset.v;
+      var q = new URLSearchParams(location.search);
+      q.set(KEY[k], b.dataset.v);
+      history.replaceState(null, "", "?" + q.toString());
+      sync();
+    });
+  });
+  sync();
+  /* 견본 안의 고르기 동작(칩·탭·세그먼트·그림 카드·수량) */
+  document.querySelectorAll('[data-demo="chips"] .bm-chip').forEach(function (c) {
+    c.addEventListener("click", function () { c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); });
+  });
+  function single(sel, attr) {
+    document.querySelectorAll(sel).forEach(function (g) {
+      var items = g.querySelectorAll("button");
+      items.forEach(function (b) {
+        b.addEventListener("click", function () { items.forEach(function (x) { x.setAttribute(attr, String(x === b)); }); });
+      });
+    });
+  }
+  single('[data-demo="segment"]', "aria-pressed");
+  single('[data-demo="tabs"]', "aria-selected");
+  single(".bm-pick-grid", "aria-pressed");
+  single(".bm-cats", "aria-pressed");
+  document.querySelectorAll('[data-demo="stepper"]').forEach(function (s) {
+    var out = s.querySelector("output");
+    s.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { out.textContent = String(Math.max(1, Math.min(9, Number(out.textContent) + Number(b.dataset.step)))); });
+    });
+  });
+  /* 아이콘 목록: icons/icons.json 을 읽어 그린다 */
+  fetch("icons/icons.json").then(function (r) { return r.json(); }).then(function (list) {
+    var ul = document.getElementById("g-icons");
+    ul.textContent = "";
+    list.forEach(function (i) {
+      var li = document.createElement("li");
+      li.innerHTML = '<svg class="bm-icon bm-icon--lg" aria-hidden="true"><use href="icons/sprite.svg#' + i.name + '"></use></svg>';
+      var a = document.createElement("span"); a.textContent = i.label;
+      var b = document.createElement("span"); b.textContent = i.name;
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+  }).catch(function () {
+    document.getElementById("g-icons").innerHTML = "<li>아이콘 목록을 불러오지 못했어요. 서버로 열어 주세요.</li>";
+  });
+})();
+</script>
+</body>
+</html>

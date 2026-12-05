@@ -1,0 +1,367 @@
+<title>밥마중 안암 체험판</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* 레이아웃: 위에 역할 전환 띠, 가운데 휴대폰 폭(430px) 화면 하나. 상태는 이 브라우저 안에서만 공유 */
+:root{
+  --bg:#F6EFE8; --paper:#FFFDFB; --ink:#2A1E17; --sub:#6B5B51; --line:#EADCD0;
+  --brand:#C2410C; --brand-deep:#9A3309; --brand-soft:#FCE9DD; --teal:#0F6B6B; --teal-soft:#E3F2F1;
+  --ok:#2E7D4F; --ok-soft:#E4F3EA; --warn:#9A6200; --warn-soft:#FBF0D9; --bad:#B4232C; --bad-soft:#FBE4E5;
+  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1411;--paper:#231B17;--ink:#F3EAE3;--sub:#BFAEA2;--line:#3B2F28;--brand:#F08A55;--brand-deep:#F5A57A;--brand-soft:#3A2418;--teal:#6CC7C2;--teal-soft:#16302F;--ok:#7BCB9B;--ok-soft:#1B3024;--warn:#E6B45C;--warn-soft:#332713;--bad:#F08A8F;--bad-soft:#3A1C1E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1411;--paper:#231B17;--ink:#F3EAE3;--sub:#BFAEA2;--line:#3B2F28;--brand:#F08A55;--brand-deep:#F5A57A;--brand-soft:#3A2418;--teal:#6CC7C2;--teal-soft:#16302F;--ok:#7BCB9B;--ok-soft:#1B3024;--warn:#E6B45C;--warn-soft:#332713;--bad:#F08A8F;--bad-soft:#3A1C1E;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.top-in{max-width:960px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+.brand img{width:28px;height:28px}
+.roles{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px;flex-wrap:wrap}
+.roles button{border:0;background:transparent;padding:8px 12px;border-radius:9px;font-weight:700;color:var(--sub);position:relative}
+.roles button[aria-pressed="true"]{background:var(--paper);color:var(--brand-deep);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dot{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--bad);color:#fff;font-size:10.5px;line-height:16px}
+.notice{flex:1 1 280px;font-size:12.5px;color:var(--teal);min-width:0}
+.reset{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 10px;font-size:13px;color:var(--sub)}
+main{max-width:430px;margin:16px auto 48px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.screen{background:var(--paper);border:1px solid var(--line);border-radius:22px;min-height:640px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:17px;margin:0;flex:1;min-width:0}
+.back{border:0;background:transparent;font-size:22px;line-height:1;padding:4px 8px 4px 0;color:var(--sub)}
+.body{flex:1;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;border-top:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 0 12px;font-size:13px;font-weight:700;color:var(--sub);position:relative}
+.tabs button[aria-current="page"]{color:var(--brand-deep)}
+.tabs .dot{top:6px;right:calc(50% - 26px)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.b-demo{background:var(--teal-soft);color:var(--teal)}
+.b-ready{border:1.5px dashed var(--sub);color:var(--sub)}
+.b-test{background:var(--teal-soft);color:var(--teal)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}.b-warn{background:var(--warn-soft);color:var(--warn)}.b-bad{background:var(--bad-soft);color:var(--bad)}
+.search{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--sub)}
+.chip[aria-pressed="true"]{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.store{display:flex;gap:12px;text-align:left;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:12px}
+.thumb{flex:none;width:68px;height:68px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--brand-deep);font-size:13px;text-align:center;line-height:1.2}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.store .t{font-weight:700;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.meta{font-size:12.5px;color:var(--sub)}
+.muted{color:var(--sub);font-size:13px}
+.menu{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.menu .info{flex:1;min-width:0}
+.menu .name{font-weight:700}
+.price{font-weight:800;font-variant-numeric:tabular-nums}
+.src{font-size:11.5px;color:var(--sub)}
+.src a{color:var(--sub)}
+.add{border:1.5px solid var(--brand);color:var(--brand-deep);background:var(--paper);border-radius:10px;padding:6px 12px;font-weight:700}
+.add[disabled]{border-color:var(--line);color:var(--sub);cursor:not-allowed}
+.banner{border-radius:12px;padding:10px 12px;font-size:13px}
+.banner.ready{background:var(--bg);border:1.5px dashed var(--sub)}
+.banner.demo{background:var(--teal-soft);color:var(--teal)}
+.cartbar{position:sticky;bottom:0;margin:0 -16px -20px;padding:12px 16px;background:var(--paper);border-top:1px solid var(--line)}
+.primary{width:100%;border:0;background:var(--brand-deep);color:#fff;border-radius:12px;padding:13px;font-weight:800;font-size:16px}
+.primary[disabled]{opacity:.45;cursor:not-allowed}
+.ghost{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card.alert{border-color:var(--warn);background:var(--warn-soft)}
+.btns{display:flex;gap:8px}.btns>*{flex:1}
+.ok{border:0;background:var(--ok);color:#fff;border-radius:10px;padding:10px;font-weight:800}
+.no{border:1.5px solid var(--bad);color:var(--bad);background:var(--paper);border-radius:10px;padding:10px;font-weight:800}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);font-weight:800}
+.steps{display:flex;gap:4px}.steps span{flex:1;text-align:center;font-size:11.5px;padding:6px 0;border-radius:6px;background:var(--bg);color:var(--sub);font-weight:700}
+.steps span.on{background:var(--brand-soft);color:var(--brand-deep)}
+select,input[type=number]{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+label.check{display:flex;gap:8px;align-items:center}
+h3{margin:6px 0 0;font-size:15px}
+/* 고령자 모드 */
+.senior{font-size:22px}
+.senior .bar h2{font-size:22px}
+.senior .hello{font-size:28px;font-weight:800;line-height:1.35;margin:4px 0}
+.big{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);text-align:left;width:100%;padding:0}
+.big img{width:100%;height:150px;object-fit:cover}
+.big .in{padding:12px 16px 14px}
+.big .nm{font-size:24px;font-weight:800}
+.big .pr{font-size:22px;font-weight:800;color:var(--brand-deep)}
+.big .from{font-size:17px;color:var(--sub)}
+.senior .primary,.senior .ghost{font-size:22px;padding:18px;border-radius:16px;min-height:64px}
+.senior .steps span{font-size:16px;padding:10px 0}
+.photo-note{font-size:12px;color:var(--sub);padding:0 16px 8px}
+/* 아이 모드 */
+.kid{font-size:20px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kbtn{border:3px solid var(--line);border-radius:20px;background:var(--paper);padding:0;overflow:hidden;text-align:center;font-weight:800;font-size:19px}
+.kbtn img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.kbtn span{display:block;padding:8px 4px 10px}
+.face{font-size:60px;text-align:center;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;max-width:90vw}
+@media (prefers-reduced-motion:no-preference){.screen{transition:opacity .15s}}
+</style>
+
+<div class="top"><div class="top-in">
+  <div class="brand"><img src="img/logo-mark.svg" alt="">밥마중 <span class="muted">안암 체험판</span></div>
+  <div class="roles" id="roles" role="group" aria-label="누구의 화면으로 볼까요"></div>
+  <div class="notice">체험용 시제품이에요. 이 브라우저 안에서만 동작하고 실제 주문·결제·배달은 없어요(테스트 결제).</div>
+  <button class="reset" id="reset" type="button">처음 상태로</button>
+</div></div>
+<main><div id="app" class="screen"><div class="body"><p class="muted">불러오는 중…</p></div></div></main>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+"use strict";
+const DEMO_STORE = { id: "DEMO", name: "밥마중 시범 식당", cat: "한식·백반", addr: "안암동 (데모 가게)", fee: 2000 };
+const MEMBERS = { senior: { name: "어머니", who: "어르신" }, child: { name: "민준", who: "아이(초등 저학년)" } };
+const STEPS = [["placed", "접수 대기"], ["accepted", "접수"], ["cooking", "조리 중"], ["delivering", "배달 중"], ["arrived", "도착"]];
+const won = (n) => n == null ? "가격 미확인" : n.toLocaleString("ko-KR") + "원";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let DATA = null;
+const KEY = "bmj_v6_try";
+const fresh = () => ({
+  orders: [], seq: 1,
+  limits: { senior: 10000, child: 9000 },
+  kidAllowed: ["m05", "m07", "m10", "m11"],
+  soldout: [], help: [],
+});
+let S = fresh();
+try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.orders) S = Object.assign(fresh(), v); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+window.addEventListener("storage", (e) => { if (e.key === KEY) { try { S = Object.assign(fresh(), JSON.parse(e.newValue)); } catch (x) {} render(); } });
+
+let role = "guardian";
+const V = { guardian: { tab: "home", view: null, q: "", cat: "전체", cart: [], forWhom: "self" }, senior: { view: "home", pick: null, recoStart: 0 }, child: { view: "home" }, merchant: { tab: "orders" } };
+
+function toast(t) { const el = document.getElementById("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2200); }
+const menuById = (id) => DATA.demo.find((m) => m.id === id);
+const pending = () => S.orders.filter((o) => o.status === "approval");
+const merchantNew = () => S.orders.filter((o) => o.status === "placed");
+const todaySpent = (who) => S.orders.filter((o) => o.member === who && !["rejected", "canceled", "denied"].includes(o.status)).reduce((a, o) => a + o.total, 0);
+
+function newOrder({ member, items, by }) {
+  const sub = items.reduce((a, it) => a + it.p * it.q, 0);
+  const total = sub + DEMO_STORE.fee;
+  const o = { id: "B" + String(S.seq++).padStart(4, "0"), member, items, sub, fee: DEMO_STORE.fee, total, by, at: Date.now(), log: [] };
+  const lim = member === "self" ? null : S.limits[member];
+  if (member === "child" || (lim != null && total > lim)) {
+    o.status = "approval";
+    o.reason = member === "child" ? "아이 주문은 보호자 허락이 있어야 해요" : `한 번에 ${won(lim)}까지 허용돼 있어요 (이번 주문 ${won(total)})`;
+    o.log.push(["approval", Date.now()]);
+  } else { o.status = "placed"; o.paid = true; o.log.push(["placed", Date.now()]); }
+  S.orders.unshift(o); save(); return o;
+}
+function setStatus(o, st) { o.status = st; o.log.push([st, Date.now()]); if (st === "placed") o.paid = true; save(); render(); }
+
+function statusBadge(o) {
+  const m = { approval: ["승인 기다림", "b-warn"], placed: ["접수 대기", "b-warn"], accepted: ["접수됨", "b-ok"], cooking: ["조리 중", "b-ok"], delivering: ["배달 중(테스트)", "b-ok"], arrived: ["도착", "b-ok"], rejected: ["가게가 거절", "b-bad"], canceled: ["취소됨", "b-bad"], denied: ["보호자가 거절", "b-bad"] }[o.status];
+  return `<span class="badge ${m[1]}">${m[0]}</span>`;
+}
+function stepsBar(o) {
+  const i = STEPS.findIndex((s) => s[0] === o.status);
+  return `<div class="steps">${STEPS.map((s, k) => `<span class="${i >= k ? "on" : ""}">${s[1]}</span>`).join("")}</div>`;
+}
+const whoLabel = (o) => o.member === "self" ? "나" : MEMBERS[o.member].name;
+const itemsText = (o) => o.items.map((it) => `${it.n}${it.q > 1 ? " ×" + it.q : ""}`).join(", ");
+
+/* ---------------- 역할 전환 ---------------- */
+function renderRoles() {
+  const r = [["guardian", "보호자", pending().length], ["senior", "어르신"], ["child", "아이"], ["merchant", "음식점", merchantNew().length]];
+  document.getElementById("roles").innerHTML = r.map(([k, t, n]) => `<button type="button" data-role="${k}" aria-pressed="${role === k}">${t}${n ? `<span class="dot">${n}</span>` : ""}</button>`).join("");
+}
+document.getElementById("roles").addEventListener("click", (e) => { const b = e.target.closest("[data-role]"); if (!b) return; role = b.dataset.role; render(); window.scrollTo(0, 0); });
+document.getElementById("reset").addEventListener("click", () => { S = fresh(); save(); V.guardian.cart = []; V.senior.view = "home"; V.child.view = "home"; toast("처음 상태로 돌렸어요"); render(); });
+
+function render() {
+  renderRoles();
+  const app = document.getElementById("app");
+  app.className = "screen" + (role === "senior" ? " senior" : role === "child" ? " kid" : "");
+  app.innerHTML = { guardian: gView, senior: sView, child: cView, merchant: mView }[role]();
+}
+
+/* ---------------- 보호자 ---------------- */
+function gView() {
+  const g = V.guardian;
+  if (g.view) return g.view.type === "store" ? gStore(g.view.id) : gCart();
+  const tabs = `<nav class="tabs">${[["home", "홈"], ["orders", "주문·승인"], ["family", "가족 관리"]].map(([k, t]) => `<button type="button" data-gtab="${k}" ${g.tab === k ? 'aria-current="page"' : ""}>${t}${k === "orders" && pending().length ? `<span class="dot">${pending().length}</span>` : ""}</button>`).join("")}</nav>`;
+  let body = "";
+  if (g.tab === "home") {
+    const cats = ["전체", ...new Set(DATA.restaurants.map((r) => r.cat))];
+    const q = g.q.trim();
+    const hit = (r) => (g.cat === "전체" || r.cat === g.cat) && (!q || r.name.includes(q) || r.menus.some((m) => m.n.includes(q)));
+    const list = DATA.restaurants.filter(hit);
+    const demoHit = (g.cat === "전체" || g.cat === "한식·백반") && (!q || DEMO_STORE.name.includes(q) || DATA.demo.some((m) => m.n.includes(q)));
+    body = `<input class="search" id="gq" type="search" placeholder="음식점이나 메뉴 찾기 (예: 죽, 국수)" value="${esc(g.q)}" aria-label="검색">
+      <div class="chips">${cats.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${g.cat === c}">${esc(c)}</button>`).join("")}</div>
+      <p class="muted">배달 지역: 성북구 안암동·종암동, 동대문구 제기동 · 음식점 ${list.length + (demoHit ? 1 : 0)}곳</p>
+      ${demoHit ? `<button type="button" class="store" data-store="DEMO"><div class="thumb"><img src="img/m07.jpg" alt=""></div><div><div class="t">${DEMO_STORE.name} <span class="badge b-demo">데모 가게 · 주문 가능</span></div><div class="meta">한식·백반 · 배달비 ${won(DEMO_STORE.fee)} · 메뉴 ${DATA.demo.length}개</div><div class="meta">기능 체험용 가상 가게예요</div></div></button>` : ""}
+      ${list.map((r) => `<button type="button" class="store" data-store="${r.id}"><div class="thumb">${esc(r.cat)}</div><div style="min-width:0"><div class="t">${esc(r.name)} <span class="badge b-ready">입점 준비 중</span></div><div class="meta">${esc(r.cat)} · 메뉴 ${r.menus.length}개${r.area === "가장자리" ? " · 배달 지역 가장자리" : ""}</div><div class="meta">${esc(r.addr)}</div></div></button>`).join("")}
+      ${!list.length && !demoHit ? `<p class="muted">찾는 음식점이 없어요. 다른 말로 찾아 보세요.</p>` : ""}`;
+  } else if (g.tab === "orders") {
+    const p = pending();
+    body = `${p.length ? `<h3>허락을 기다리는 주문 ${p.length}건</h3>` + p.map((o) => `<div class="card alert"><div class="row"><b>${esc(whoLabel(o))}의 주문</b>${statusBadge(o)}</div><div>${esc(itemsText(o))}</div><div class="row"><span>합계(배달비 포함)</span><span class="price">${won(o.total)}</span></div><div class="muted">${esc(o.reason)}</div><div class="btns"><button type="button" class="ok" data-approve="${o.id}">허락하고 결제</button><button type="button" class="no" data-deny="${o.id}">거절</button></div></div>`).join("") : `<p class="muted">허락을 기다리는 주문이 없어요.</p>`}
+      <h3>우리 가족 주문</h3>
+      ${S.orders.filter((o) => o.status !== "approval").map((o) => `<div class="card"><div class="row"><b>${esc(whoLabel(o))} · ${esc(itemsText(o))}</b>${statusBadge(o)}</div><div class="row muted"><span>${o.by === "guardian" && o.member !== "self" ? "내가 대신 주문" : o.member === "self" ? "내 주문" : esc(MEMBERS[o.member].name) + "가 직접 주문"} · ${o.id}</span><span>${won(o.total)}${o.paid ? " · 테스트 결제" : ""}</span></div>${STEPS.some((s) => s[0] === o.status) ? stepsBar(o) : ""}</div>`).join("") || `<p class="muted">아직 주문이 없어요.</p>`}
+      ${S.help.length ? `<h3>도움 요청</h3>` + S.help.map((h) => `<div class="card alert">${esc(h)}</div>`).join("") : ""}`;
+  } else {
+    body = `<p class="muted">가족별로 한 번에 주문할 수 있는 금액을 정해요. 넘으면 내 허락을 받아야 주문돼요.</p>
+      ${["senior", "child"].map((k) => `<div class="card"><div class="row"><b>${MEMBERS[k].name}</b><span class="muted">${MEMBERS[k].who}</span></div>
+        <label class="row" for="lim-${k}"><span>한 번에 주문할 수 있는 금액</span><select id="lim-${k}" data-lim="${k}">${[7000, 9000, 10000, 12000, 15000, 20000].map((v) => `<option value="${v}" ${S.limits[k] === v ? "selected" : ""}>${won(v)}</option>`).join("")}</select></label>
+        <div class="row muted"><span>지금까지 쓴 금액</span><span>${won(todaySpent(k))}</span></div>
+        ${k === "child" ? `<div class="muted">아이는 금액과 상관없이 항상 내 허락이 있어야 주문돼요.</div><h3>아이에게 보여 줄 음식</h3>${DATA.demo.map((m) => `<label class="check"><input type="checkbox" data-kid="${m.id}" ${S.kidAllowed.includes(m.id) ? "checked" : ""}> ${esc(m.n)} <span class="muted">${won(m.p)}</span></label>`).join("")}` : `<div class="muted">어르신 화면에는 데모 가게의 추천 메뉴만 크게 보여요. 음식점 둘러보기는 이 보호자 화면에서만 해요.</div>`}
+      </div>`).join("")}`;
+  }
+  return `<div class="bar"><h2>${{ home: "안암 배달", orders: "주문·승인", family: "가족 관리" }[g.tab]}</h2><span class="muted">김민지 님</span></div><div class="body">${body}</div>${tabs}`;
+}
+function gStore(id) {
+  const g = V.guardian;
+  if (id === "DEMO") {
+    return `<div class="bar"><button class="back" type="button" data-gback aria-label="뒤로">‹</button><h2>${DEMO_STORE.name}</h2></div><div class="body">
+      <div class="banner demo">데모 가게예요. 기능 체험용이라 주문해도 실제 음식은 오지 않아요. 사진은 예시 이미지예요.</div>
+      <div class="muted">배달비 ${won(DEMO_STORE.fee)} · 최소 주문 금액 없음(데모 설정)</div>
+      ${DATA.demo.map((m) => { const so = S.soldout.includes(m.id); return `<div class="menu"><div class="thumb"><img src="${m.img}" alt=""></div><div class="info"><div class="name">${esc(m.n)}</div><div class="muted">${esc(m.desc)}</div><div class="price">${won(m.p)}</div></div><button type="button" class="add" data-add="${m.id}" ${so ? "disabled" : ""}>${so ? "품절" : "담기"}</button></div>`; }).join("")}
+      ${g.cart.length ? `<div class="cartbar"><button type="button" class="primary" data-gcart>장바구니 ${g.cart.reduce((a, c) => a + c.q, 0)}개 · ${won(g.cart.reduce((a, c) => a + c.p * c.q, 0))}</button></div>` : ""}
+    </div>`;
+  }
+  const r = DATA.restaurants.find((x) => x.id === id);
+  return `<div class="bar"><button class="back" type="button" data-gback aria-label="뒤로">‹</button><h2>${esc(r.name)}</h2></div><div class="body">
+    <div class="banner ready"><b>입점 준비 중이에요.</b> 아직 밥마중과 제휴하지 않아 주문할 수 없어요. 아래 메뉴와 가격은 공개 자료를 조사한 것이라 실제와 다를 수 있어요.</div>
+    <div class="meta">${esc(r.cat)} · ${esc(r.addr)}</div>
+    ${r.hours ? `<div class="meta">영업시간(조사): ${esc(r.hours)}</div>` : `<div class="meta">영업시간: 확인 못 함</div>`}
+    <div class="src">조사 출처: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(new URL(r.src).hostname)}</a> · 확인 ${esc(r.d)} · ${esc(r.vs)}</div>
+    ${r.menus.length ? r.menus.map((m) => `<div class="menu"><div class="info"><div class="name">${esc(m.n)}</div><div class="price">${won(m.p)}</div>${m.note ? `<div class="src">${esc(m.note)}</div>` : ""}</div><button type="button" class="add" disabled>주문 불가</button></div>`).join("") : `<p class="muted">메뉴를 아직 조사하지 못했어요.</p>`}
+  </div>`;
+}
+function gCart() {
+  const g = V.guardian;
+  const sub = g.cart.reduce((a, c) => a + c.p * c.q, 0), total = sub + DEMO_STORE.fee;
+  return `<div class="bar"><button class="back" type="button" data-gstore="DEMO" aria-label="뒤로">‹</button><h2>장바구니</h2></div><div class="body">
+    <div class="muted">${DEMO_STORE.name} <span class="badge b-demo">데모 가게</span></div>
+    ${g.cart.map((c, i) => `<div class="menu"><div class="info"><div class="name">${esc(c.n)}</div><div class="price">${won(c.p * c.q)}</div></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="빼기">−</button><b>${c.q}</b><button type="button" data-q="${i}" data-d="1" aria-label="더하기">+</button></div></div>`).join("")}
+    <label class="row" for="forwhom"><span>받는 사람</span><select id="forwhom">${[["self", "나 (김민지)"], ["senior", "어머니 (대신 주문)"]].map(([k, t]) => `<option value="${k}" ${g.forWhom === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+    <div class="card"><div class="row"><span>메뉴</span><span>${won(sub)}</span></div><div class="row"><span>배달비</span><span>${won(DEMO_STORE.fee)}</span></div><div class="row"><b>합계</b><b class="price">${won(total)}</b></div><div class="row muted"><span>결제</span><span class="badge b-test">테스트 결제 · 실제 돈 안 나감</span></div></div>
+    <button type="button" class="primary" data-gorder ${g.cart.length ? "" : "disabled"}>${won(total)} 주문하기</button>
+  </div>`;
+}
+
+/* ---------------- 어르신 ---------------- */
+function recos() {
+  const ok = DATA.demo.filter((m) => !S.soldout.includes(m.id));
+  const soft = ok.filter((m) => m.tags.includes("부드러운음식") || m.tags.includes("저염"));
+  const pool = soft.length >= 3 ? soft.concat(ok.filter((m) => !soft.includes(m))) : ok;
+  const s = V.senior.recoStart % pool.length;
+  return [0, 1, 2].map((k) => pool[(s + k) % pool.length]);
+}
+function sView() {
+  const v = V.senior;
+  const mine = S.orders.find((o) => o.member === "senior" && !["arrived", "rejected", "canceled", "denied"].includes(o.status));
+  if (v.view === "confirm" && v.pick) {
+    const m = menuById(v.pick), total = m.p + DEMO_STORE.fee, over = total > S.limits.senior;
+    return `<div class="bar"><button class="back" type="button" data-sback aria-label="뒤로">‹</button><h2>이걸로 할까요?</h2></div><div class="body">
+      <div class="big"><img src="${m.img}" alt=""><div class="in"><div class="nm">${esc(m.n)}</div><div class="from">${DEMO_STORE.name}</div></div></div>
+      <div class="card"><div class="row"><span>음식</span><span>${won(m.p)}</span></div><div class="row"><span>배달비</span><span>${won(DEMO_STORE.fee)}</span></div><div class="row"><b>모두</b><b class="price">${won(total)}</b></div></div>
+      <p>${over ? "정해 둔 금액보다 많아서 <b>자녀분께 허락을 구할게요.</b>" : "자녀분 카드로 결제돼요 <span class=\"badge b-test\">테스트</span>"}</p>
+      <button type="button" class="primary" data-sorder="${m.id}">${over ? "자녀분께 물어보기" : "주문하기"}</button>
+      <button type="button" class="ghost" data-sback>다시 고를래요</button>
+    </div>`;
+  }
+  if (mine) {
+    const msg = { approval: "자녀분 허락을 기다리고 있어요", placed: "가게에 주문을 보냈어요", accepted: "가게가 주문을 받았어요", cooking: "음식을 만들고 있어요", delivering: "배달하고 있어요" }[mine.status];
+    return `<div class="bar"><h2>밥마중</h2></div><div class="body">
+      <div class="hello">${msg}</div>
+      <div class="big"><img src="${menuById(mine.items[0].id).img}" alt=""><div class="in"><div class="nm">${esc(mine.items[0].n)}</div><div class="from">${DEMO_STORE.name}</div></div></div>
+      ${mine.status === "approval" ? "" : stepsBar(mine)}
+      ${["approval", "placed"].includes(mine.status) ? `<button type="button" class="ghost" data-scancel="${mine.id}">주문 취소</button>` : ""}
+      <button type="button" class="ghost" data-help>자녀에게 도와 달라고 하기</button>
+    </div>`;
+  }
+  const last = S.orders.find((o) => o.member === "senior");
+  const r = recos();
+  return `<div class="bar"><h2>밥마중</h2></div><div class="body">
+    ${last && ["arrived", "rejected", "denied", "canceled"].includes(last.status) ? `<div class="banner ${last.status === "arrived" ? "demo" : "ready"}">${{ arrived: "지난 식사가 도착했어요.", rejected: "가게가 지난 주문을 받지 못했어요. 돈은 나가지 않았어요.", denied: "자녀분이 지난 주문을 다음에 하자고 했어요.", canceled: "지난 주문을 취소했어요." }[last.status]}</div>` : ""}
+    <div class="hello">어머니, 오늘 뭐 드실래요?</div>
+    ${r.map((m) => `<button type="button" class="big" data-spick="${m.id}"><img src="${m.img}" alt=""><div class="in"><div class="nm">${esc(m.n)}</div><div class="pr">${won(m.p)}</div><div class="from">${DEMO_STORE.name}</div></div></button>`).join("")}
+    <p class="photo-note">사진은 예시 이미지예요.</p>
+    <button type="button" class="ghost" data-smore>다른 메뉴 보기</button>
+    <button type="button" class="ghost" data-help>자녀에게 도와 달라고 하기</button>
+  </div>`;
+}
+
+/* ---------------- 아이 ---------------- */
+function cView() {
+  const mine = S.orders.find((o) => o.member === "child");
+  if (mine && V.child.view !== "home") {
+    const face = { approval: "엄마한테 물어보고 있어요", denied: "오늘은 다음에 먹자고 했어요", placed: "엄마가 허락했어요! 가게에 보냈어요", accepted: "가게가 받았어요", cooking: "요리하고 있어요", delivering: "오고 있어요", arrived: "도착했어요! 맛있게 먹어요", rejected: "가게가 지금은 못 만든대요", canceled: "취소했어요" }[mine.status];
+    return `<div class="bar"><h2>밥마중</h2></div><div class="body">
+      <div class="big"><img src="${menuById(mine.items[0].id).img}" alt=""><div class="in"><div class="nm">${esc(mine.items[0].n)}</div></div></div>
+      <div class="hello" style="font-size:26px;font-weight:800;text-align:center">${face}</div>
+      ${["placed", "accepted", "cooking", "delivering", "arrived"].includes(mine.status) ? stepsBar(mine) : ""}
+      <button type="button" class="ghost" data-chome style="font-size:20px;padding:16px">처음으로</button></div>`;
+  }
+  const list = S.kidAllowed.map(menuById).filter((m) => m && !S.soldout.includes(m.id));
+  return `<div class="bar"><h2>밥마중</h2></div><div class="body">
+    <div style="font-size:26px;font-weight:800">민준아, 뭐 먹고 싶어?</div>
+    <p class="muted" style="font-size:15px">그림을 누르면 엄마한테 물어봐 줄게요.</p>
+    <div class="kgrid">${list.map((m) => `<button type="button" class="kbtn" data-kpick="${m.id}"><img src="${m.img}" alt=""><span>${esc(m.n)}</span></button>`).join("") || `<p>지금은 고를 수 있는 음식이 없어요.</p>`}</div>
+    <p class="photo-note" style="padding:0">사진은 예시 이미지예요. 엄마가 고른 음식만 보여요.</p></div>`;
+}
+
+/* ---------------- 음식점 관리자 ---------------- */
+function mView() {
+  const m = V.merchant;
+  const tabs = `<nav class="tabs">${[["orders", "주문 접수"], ["menu", "메뉴·품절"], ["sales", "매출"]].map(([k, t]) => `<button type="button" data-mtab="${k}" ${m.tab === k ? 'aria-current="page"' : ""}>${t}${k === "orders" && merchantNew().length ? `<span class="dot">${merchantNew().length}</span>` : ""}</button>`).join("")}</nav>`;
+  let body = "";
+  if (m.tab === "orders") {
+    const act = S.orders.filter((o) => ["placed", "accepted", "cooking", "delivering"].includes(o.status));
+    const next = { placed: [["accepted", "접수하기"], ["rejected", "거절"]], accepted: [["cooking", "조리 시작"]], cooking: [["delivering", "배달 출발(테스트 배달)"]], delivering: [["arrived", "도착 처리"]] };
+    body = act.length ? act.map((o) => `<div class="card ${o.status === "placed" ? "alert" : ""}"><div class="row"><b>${o.id} · ${esc(itemsText(o))}</b>${statusBadge(o)}</div><div class="row muted"><span>${o.member === "senior" ? "어르신 주문(쉬운 화면)" : o.member === "child" ? "아이 주문(보호자 허락됨)" : "일반 주문"}</span><span>${won(o.total)} · 테스트 결제</span></div><div class="btns">${next[o.status].map(([st, t]) => `<button type="button" class="${st === "rejected" ? "no" : "ok"}" data-mset="${o.id}" data-st="${st}">${t}</button>`).join("")}</div></div>`).join("") : `<p class="muted">들어온 주문이 없어요. 위에서 보호자·어르신·아이 화면으로 주문해 보세요.</p>`;
+  } else if (m.tab === "menu") {
+    body = DATA.demo.map((d) => `<div class="menu"><div class="thumb"><img src="${d.img}" alt=""></div><div class="info"><div class="name">${esc(d.n)}</div><div class="price">${won(d.p)}</div></div><label class="check"><input type="checkbox" data-sold="${d.id}" ${S.soldout.includes(d.id) ? "checked" : ""}> 품절</label></div>`).join("");
+  } else {
+    const done = S.orders.filter((o) => o.status === "arrived");
+    body = `<div class="card"><div class="row"><span>배달 완료</span><b>${done.length}건</b></div><div class="row"><span>매출(테스트 결제)</span><b class="price">${won(done.reduce((a, o) => a + o.sub, 0))}</b></div><div class="row muted"><span>거절·취소</span><span>${S.orders.filter((o) => ["rejected", "canceled"].includes(o.status)).length}건</span></div></div><p class="muted">수수료·정산 규칙은 아직 정하지 않았어요.</p>`;
+  }
+  return `<div class="bar"><h2>${DEMO_STORE.name} 사장님</h2><span class="badge b-demo">데모 가게</span></div><div class="body">${body}</div>${tabs}`;
+}
+
+/* ---------------- 이벤트 ---------------- */
+document.getElementById("app").addEventListener("input", (e) => {
+  if (e.target.id === "gq") { V.guardian.q = e.target.value; const pos = e.target.selectionStart; render(); const el = document.getElementById("gq"); el.focus(); el.setSelectionRange(pos, pos); }
+});
+document.getElementById("app").addEventListener("change", (e) => {
+  const t = e.target, d = t.dataset;
+  if (d.lim) { S.limits[d.lim] = +t.value; save(); toast("한도를 바꿨어요"); render(); }
+  if (d.kid) { S.kidAllowed = t.checked ? [...new Set([...S.kidAllowed, d.kid])] : S.kidAllowed.filter((x) => x !== d.kid); save(); render(); }
+  if (d.sold) { S.soldout = t.checked ? [...new Set([...S.soldout, d.sold])] : S.soldout.filter((x) => x !== d.sold); save(); toast(t.checked ? "품절로 바꿨어요" : "다시 팔아요"); render(); }
+  if (t.id === "forwhom") V.guardian.forWhom = t.value;
+});
+document.getElementById("app").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset, g = V.guardian;
+  if (d.gtab) { g.tab = d.gtab; g.view = null; }
+  else if (d.cat) g.cat = d.cat;
+  else if (d.store) g.view = { type: "store", id: d.store };
+  else if (d.gstore) g.view = { type: "store", id: d.gstore };
+  else if ("gback" in d) g.view = null;
+  else if (d.add) { const m = menuById(d.add); const c = g.cart.find((x) => x.id === m.id); c ? c.q++ : g.cart.push({ id: m.id, n: m.n, p: m.p, q: 1 }); toast(`${m.n} 담았어요`); }
+  else if ("gcart" in d) g.view = { type: "cart" };
+  else if (d.q) { const c = g.cart[+d.q]; c.q += +d.d; if (c.q < 1) g.cart.splice(+d.q, 1); if (!g.cart.length) g.view = { type: "store", id: "DEMO" }; }
+  else if ("gorder" in d) { const o = newOrder({ member: g.forWhom, items: g.cart, by: "guardian" }); g.cart = []; g.view = null; g.tab = "orders"; toast(o.status === "approval" ? "한도를 넘어 승인이 필요해요" : "주문했어요. 음식점 화면에서 접수해 보세요"); }
+  else if (d.approve) { const o = S.orders.find((x) => x.id === d.approve); setStatus(o, "placed"); toast("허락했어요. 테스트 결제 후 가게로 보냈어요"); return; }
+  else if (d.deny) { const o = S.orders.find((x) => x.id === d.deny); setStatus(o, "denied"); toast("거절했어요"); return; }
+  else if (d.spick) { V.senior.pick = d.spick; V.senior.view = "confirm"; }
+  else if ("sback" in d) V.senior.view = "home";
+  else if ("smore" in d) V.senior.recoStart += 3;
+  else if (d.sorder) { const m = menuById(d.sorder); const o = newOrder({ member: "senior", items: [{ id: m.id, n: m.n, p: m.p, q: 1 }], by: "senior" }); V.senior.view = "home"; toast(o.status === "approval" ? "자녀분께 물어봤어요" : "주문했어요"); }
+  else if (d.scancel) { const o = S.orders.find((x) => x.id === d.scancel); setStatus(o, "canceled"); toast("주문을 취소했어요. 돈은 나가지 않아요"); return; }
+  else if ("help" in d) { S.help.unshift(`어머니가 도움을 요청했어요 (${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })})`); save(); toast("자녀분께 알렸어요"); }
+  else if (d.kpick) { const m = menuById(d.kpick); newOrder({ member: "child", items: [{ id: m.id, n: m.n, p: m.p, q: 1 }], by: "child" }); V.child.view = "status"; toast("엄마한테 물어봤어요"); }
+  else if ("chome" in d) V.child.view = "home";
+  else if (d.mtab) V.merchant.tab = d.mtab;
+  else if (d.mset) { const o = S.orders.find((x) => x.id === d.mset); setStatus(o, d.st); return; }
+  else return;
+  render();
+});
+
+fetch("data.json").then((r) => r.json()).then((d) => { DATA = d; render(); }).catch(() => { document.getElementById("app").innerHTML = '<div class="body"><p>데이터를 불러오지 못했어요. 새로 고침해 주세요.</p></div>'; });
+</script>

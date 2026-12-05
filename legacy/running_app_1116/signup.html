@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밥마중 - 보호자 회원가입</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app_icon_192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="adapters/pa.js"></script>
+  <script src="adapters/pb.js"></script>
+  <script src="adapters/pc.js"></script>
+  <script src="mock_api.js"></script>
+  <script src="server_sync.js"></script>
+  <script>NeulbapAPI.runGuard("signup");</script>
+</head>
+<body>
+  <p class="demo-notice" data-testid="demo-notice" role="note">연습용 화면이에요. 진짜 주문이나 결제는 되지 않아요</p>
+  <header class="topbar">
+    <button type="button" class="btn btn-secondary btn-nav-back" id="btn-nav-back" data-testid="btn-nav-back">뒤로</button>
+    <a class="btn btn-secondary btn-home" data-testid="home-button" href="index.html">처음으로</a>
+  </header>
+  <main>
+    <!-- SU-1 가입: 이름·아이디·비밀번호 -->
+    <section class="screen" id="su-1">
+      <p class="step-count">3단계 중 1단계예요</p>
+      <h1>보호자 회원가입</h1>
+      <p class="notice-box" data-testid="practice-notice">연습용 계정이에요. 평소 쓰는 비밀번호는 넣지 마세요</p>
+      <label class="field-label" for="input-signup-name">부르실 이름(별명도 돼요)</label>
+      <input type="text" id="input-signup-name" data-testid="input-signup-name" autocomplete="off">
+      <label class="field-label" for="input-signup-id">아이디(영어 소문자·숫자 4~12자)</label>
+      <input type="text" id="input-signup-id" data-testid="input-signup-id" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label class="field-label" for="input-signup-password">비밀번호(4자 이상)</label>
+      <input type="password" id="input-signup-password" data-testid="input-signup-password" autocomplete="new-password">
+      <div class="login-error" id="signup-error" data-testid="signup-error" role="alert" hidden></div>
+      <div class="actions">
+        <button type="button" class="btn btn-big btn-primary" id="btn-signup-next" data-testid="btn-signup-next">다음</button>
+      </div>
+    </section>
+
+    <!-- SU-2 부모님 등록 -->
+    <section class="screen" id="su-2" hidden>
+      <p class="step-count">3단계 중 2단계예요</p>
+      <h1>부모님 등록</h1>
+      <p class="field-label" id="label-parent-name">부모님을 뭐라고 부르세요?</p>
+      <div class="options toggle-list" id="opt-parent-name" data-testid="opt-parent-name" role="group" aria-labelledby="label-parent-name">
+        <button type="button" class="option" aria-pressed="true" data-value="어머니">어머니<span class="opt-mark"> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="아버지">아버지<span class="opt-mark" hidden> (골랐어요)</span></button>
+        <button type="button" class="option" aria-pressed="false" data-value="">직접 쓰기<span class="opt-mark" hidden> (골랐어요)</span></button>
+      </div>
+      <div id="custom-name-box" hidden>
+        <label class="field-label" for="input-custom-name">부르는 이름을 써 주세요</label>
+        <input type="text" id="input-custom-name" autocomplete="off">
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-big btn-primary" id="btn-issue-code" data-testid="btn-issue-code">가족 번호 받기</button>
+      </div>
+    </section>
+
+    <!-- SU-3 가족 번호 발급 -->
+    <section class="screen" id="su-3" hidden>
+      <p class="step-count">3단계 중 3단계예요</p>
+      <img class="code-pic" src="assets/family_code.svg" width="96" height="96" alt="가족 열쇠 그림">
+      <h1 id="su3-title">부모님께 이 번호를 알려 주세요</h1>
+      <p class="family-code family-code-big" id="family-code" data-testid="family-code"></p>
+      <p id="su3-help"></p>
+      <p class="note">이 번호는 내 정보에서 언제든 다시 볼 수 있어요</p>
+      <div class="actions">
+        <button type="button" class="btn btn-big btn-primary" id="btn-go-setup" data-testid="btn-go-setup">첫 설정 하러 가기</button>
+      </div>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script>
+    /* 보호자 가입 3단계 (v4 L, screens.md 11-6). 계정은 이 기기 저장소에만, 비밀번호는 연습용 해시만 저장 */
+    (function () {
+      "use strict";
+      var A = window.NeulbapAPI, U = window.NeulbapUI;
+      var $ = function (id) { return document.getElementById(id); };
+      var current = "su-1", form = null;
+      function show(id, back) {
+        ["su-1", "su-2", "su-3"].forEach(function (s) { $(s).hidden = s !== id; });
+        $("btn-nav-back").hidden = id === "su-3"; // 번호를 받은 뒤에는 되돌아가지 않는다(이미 가입됨)
+        U.enter($(id), back);
+        current = id;
+        window.scrollTo(0, 0);
+      }
+      $("btn-nav-back").addEventListener("click", function () {
+        if (current === "su-2") show("su-1", true); else window.location.href = "login.html";
+      });
+      $("btn-signup-next").addEventListener("click", function () {
+        var f = { name: $("input-signup-name").value, id: $("input-signup-id").value, password: $("input-signup-password").value };
+        var v = A.validateSignup(f, A.loadAccounts());
+        var box = $("signup-error");
+        box.textContent = "";
+        if (!v.ok) {
+          ["name", "id", "password"].forEach(function (k) { if (v.errors[k]) box.appendChild(U.el("p", "", v.errors[k])); });
+          box.hidden = false;
+          return;
+        }
+        box.hidden = true;
+        form = f;
+        show("su-2");
+      });
+      var group = $("opt-parent-name");
+      group.addEventListener("click", function (ev) {
+        var b = ev.target.closest(".option");
+        if (!b) return;
+        group.querySelectorAll(".option").forEach(function (x) {
+          var on = x === b;
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+          x.querySelector(".opt-mark").hidden = !on;
+        });
+        $("custom-name-box").hidden = b.dataset.value !== "";
+      });
+      $("btn-issue-code").addEventListener("click", function () {
+        var picked = group.querySelector('[aria-pressed="true"]');
+        var name = picked && picked.dataset.value ? picked.dataset.value : ($("input-custom-name").value.trim() || "어머니");
+        var SV = window.NeulbapServer;
+        if (SV && SV.isHinted()) { // (v5 BE) 서버가 앱을 서빙할 때만: 서버에 가입하고 가족 번호를 받는다 (server_sync.js)
+          SV.register(form, name).then(function (r) { done(r, name); });
+          return;
+        }
+        done(A.registerAccount(form, name, Date.now()), name);
+      });
+      function done(r, name) {
+        if (!r.ok) {
+          var box = $("signup-error");
+          box.textContent = "";
+          ["name", "id", "password"].forEach(function (k) { if (r.errors && r.errors[k]) box.appendChild(U.el("p", "", r.errors[k])); });
+          box.hidden = !box.textContent;
+          show("su-1");
+          return;
+        }
+        var honor = A.parentHonorific({ parentName: name });
+        $("family-code").textContent = A.familyCodeText(r.account.familyCode);
+        $("su3-help").textContent = honor + " 휴대폰에서 어르신으로 시작을 누르고 이 번호를 눌러 주세요";
+        show("su-3");
+      }
+      $("btn-go-setup").addEventListener("click", function () { window.location.href = "child.html#setup"; });
+    })();
+  </script>
+</body>
+</html>

@@ -1,3 +1,15 @@
 __pycache__/
 *.pyc
 .venv/
+
+# ── v6 플랫폼 ──
+.env
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+.pytest_cache/
+tests/_runs/
+var/
+*.log
+*.pid

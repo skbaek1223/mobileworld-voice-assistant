@@ -1,0 +1,16 @@
+/* 어린이 화면 배치만 정한다. 색·크기는 토큰(var(--bm-…))만 쓴다. */
+.ch-main { display: flex; flex-direction: column; gap: var(--bm-gap); padding-bottom: var(--bm-space-8); }
+.ch-main:focus { outline: none; }
+.ch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bm-gap-touch); }
+.ch-big-photo { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--bm-radius-lg); }
+.ch-big-photo.bm-photo--placeholder .bm-icon { max-width: 120px; max-height: 120px; }
+.ch-stop { margin-top: var(--bm-space-6); }
+.ch-center { text-align: center; }
+/* 별점(D32): 얼굴 그림 6개를 2줄 3칸 큰 버튼으로 */
+.ch-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bm-gap-touch); }
+.ch-face-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--bm-space-2); min-height: 120px; padding: var(--bm-space-3) var(--bm-space-1); white-space: normal; text-align: center; line-height: 1.3; }
+.ch-face { width: 56px; height: 56px; color: var(--bm-c-text); }
+.ch-face.is-happy { color: var(--bm-c-brand-text); }
+/* 화면이 바뀔 때 제목으로 옮긴 포커스(화면낭독기용)는 테두리를 그리지 않는다. 누르는 요소의 포커스 표시는 그대로 */
+.ch-main h1[tabindex="-1"]:focus { outline: none; }
+.ch-why { display: block; padding: 0 var(--bm-space-2) var(--bm-space-2); text-align: center; }

@@ -1,0 +1,139 @@
+{
+ "pages": {
+  "start": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "login": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "signup": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "code": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "demo": {
+   "scroll": [
+    390,
+    390
+   ],
+   "h_scroll": false
+  },
+  "split_1440": {
+   "scroll": [
+    1440,
+    1440
+   ],
+   "h_scroll": false
+  }
+ },
+ "steps": [
+  {
+   "step": "시작 화면: 역할 버튼 4개 + 가게·운영자 링크",
+   "ok": true,
+   "detail": "역할 4"
+  },
+  {
+   "step": "시작 화면: 테스트 띠",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "로그인 틀림 → 쉬운 오류 문구",
+   "ok": true,
+   "detail": "아이디나 비밀번호가 맞지 않아요. 다시 적어 주세요."
+  },
+  {
+   "step": "보호자 로그인 → /guardian/",
+   "ok": true,
+   "detail": "http://127.0.0.1:8661/guardian/"
+  },
+  {
+   "step": "다른 역할 계정 → 그 역할 화면(/app/)",
+   "ok": true,
+   "detail": "http://127.0.0.1:8661/app/"
+  },
+  {
+   "step": "가입: 빈 칸 입력 오류",
+   "ok": true,
+   "detail": "오류 줄 4"
+  },
+  {
+   "step": "가입 → /app/",
+   "ok": true,
+   "detail": "http://127.0.0.1:8661/app/"
+  },
+  {
+   "step": "틀린 가족 번호 → 안내 문구",
+   "ok": true,
+   "detail": "번호가 맞지 않아요. 엄마 아빠에게 다시 물어봐요."
+  },
+  {
+   "step": "키패드 8칸 채움",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "맞는 가족 번호 → /child/",
+   "ok": true,
+   "detail": "http://127.0.0.1:8661/child/"
+  },
+  {
+   "step": "데모 계정 목록",
+   "ok": true,
+   "detail": "7개"
+  },
+  {
+   "step": "데모 어르신으로 들어감 → /senior/",
+   "ok": true,
+   "detail": "http://127.0.0.1:8661/senior/"
+  },
+  {
+   "step": "여러 역할 로그인 상태 → 이어서 하기 목록",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "step": "PWA: 매니페스트·서비스 워커 등록",
+   "ok": true,
+   "detail": "manifest 200, sw True"
+  },
+  {
+   "step": "오프라인 안내 화면",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "나란히 보기: 데모 세 화면(보호자·어르신·음식점)",
+   "ok": true,
+   "detail": "/guardian/ | /senior/ | /merchant/#orders"
+  },
+  {
+   "step": "나란히 보기: 보호자 칸 로그인 유지",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "js_errors": [],
+ "api_status": {
+  "401 GET /api/me": 45,
+  "401 POST /api/auth/login": 1,
+  "401 POST /api/auth/invite/redeem": 1
+ }
+}

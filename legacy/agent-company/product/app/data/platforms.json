@@ -1,0 +1,7 @@
+{
+  "platforms": [
+    {"id": "pa", "label": "가 배달앱", "adapter": "adapters/pa.js", "icon": "assets/platforms/pa.svg", "note": "연습용 모의 배달앱"},
+    {"id": "pb", "label": "나 배달앱", "adapter": "adapters/pb.js", "icon": "assets/platforms/pb.svg", "note": "연습용 모의 배달앱"},
+    {"id": "pc", "label": "다 배달앱", "adapter": "adapters/pc.js", "icon": "assets/platforms/pc.svg", "note": "연습용 모의 배달앱"}
+  ]
+}

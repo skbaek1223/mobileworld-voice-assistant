@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko" data-mode="child" data-slot="child" data-font-scale="md" data-button-scale="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밥마중 - 어린이 화면</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="icon" href="/shared/brand/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/components.css">
+  <link rel="stylesheet" href="/child/child.css">
+  <script src="/shared/api.js"></script>
+<script src="/shared/session-guard.js" defer></script>
+</head>
+<body>
+  <p class="bm-teststrip" role="note" id="teststrip">이건 연습이에요. 진짜 음식은 안 와요.</p>
+  <header class="bm-topbar">
+    <span class="bm-topbar__brand"><img src="/shared/brand/logo-mark.svg" alt="">밥마중</span>
+  </header>
+  <main class="bm-page bm-page--phone ch-main" id="main" tabindex="-1">
+    <div class="bm-loading" role="status"><span class="bm-spinner" aria-hidden="true"></span>불러오는 중이에요</div>
+  </main>
+  <footer class="bm-footer bm-legal-foot bm-caption" data-legal-foot><span class="bm-legal-foot__note">연습용(시연용) 화면이에요. 진짜 돈이 나가지 않고 음식도 오지 않아요.</span><a class="bm-link" href="/shared/legal/privacy.html">개인정보 처리방침</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/terms.html">이용약관</a><span class="bm-legal-foot__sep" aria-hidden="true"> · </span><a class="bm-link" href="/shared/legal/refund.html">환불 정책</a></footer>
+  <div class="bm-sheet-host" id="sheet-host" hidden></div>
+  <script src="/child/child.js"></script>
+</body>
+</html>

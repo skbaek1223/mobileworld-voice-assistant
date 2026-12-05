@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="일반 사용자">
+  <circle cx="48" cy="48" r="48" fill="#8A5A3C"/>
+  <clipPath id="c"><circle cx="48" cy="48" r="48"/></clipPath>
+  <g clip-path="url(#c)">
+    <path d="M14 100c0-20 15-32 34-32s34 12 34 32z" fill="#FFF1DD" stroke="#5A3E2A" stroke-width="1.4"/>
+    <path d="M40 68l8 9 8-9" fill="#F2A36B"/>
+    <rect x="42" y="56" width="12" height="12" rx="5" fill="#E8B48C"/>
+    <ellipse cx="48" cy="44" rx="17" ry="19" fill="#F6CFAD" stroke="#8A5232" stroke-width="1.6"/>
+    <!-- 단정한 짧은 머리 -->
+    <path d="M30 44c-3-15 6-25 18-25s21 10 18 25c-1-6-4-10-8-12-8 3-16 2-22-1-3 3-5 7-6 13z" fill="#2E221B"/>
+    <circle cx="40.5" cy="45" r="1.8" fill="#241710"/><circle cx="55.5" cy="45" r="1.8" fill="#241710"/>
+    <path d="M36.5 40.5c1.5-1 3.5-1.2 5-.6M54.5 39.9c1.5-.6 3.5-.4 5 .6" fill="none" stroke="#2E221B" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M42 53.5c3.5 3.5 8.5 3.5 12 0" fill="none" stroke="#7A3A1A" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

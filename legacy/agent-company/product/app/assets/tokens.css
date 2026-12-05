@@ -1,0 +1,236 @@
+/* 밥마중 디자인 토큰 (designer, T19, v3 — v2 T11에서 개정)
+ * 사용: style.css 보다 먼저 <link rel="stylesheet" href="assets/tokens.css"> 로 불러오고 var(--...) 로 쓴다.
+ * v3 규칙(헌장 v3-1 U5·U6, v3-2):
+ *   - 화면의 모든 글자 22px 이상 (--nb-fs-min). 핵심 문구(메뉴명·상태·알림·버튼) 26px 이상 (--nb-fs-key).
+ *   - 터치 60px 이상, 버튼·카드 사이 간격 24px 이상 (--nb-gap-touch, --nb-gap-card).
+ *   - 글자/배경 대비 4.5:1 필수, 본문 7:1 목표 → 아래 모든 글자색 조합이 7:1 이상 (값은 각 줄 주석, 표는 design.md 9-3절).
+ *   - 한국어 단어 중간 줄바꿈 금지: body { word-break: keep-all; overflow-wrap: break-word; } (--nb-word-break)
+ * 대비는 WCAG 2.x 상대휘도 공식. 색 조합을 새로 만들면 대비를 다시 계산한다.
+ * 밥마중 고유 팔레트: 쌀(바탕) + 먹(글자) + 감(주 버튼). 실제 배달 서비스의 색 조합을 쓰지 않는다. */
+:root {
+  /* ---- 색: 바탕·글자 ---- */
+  --nb-bg: #FFFBF4;            /* 쌀색 바탕 */
+  --nb-surface: #FFF1DC;       /* 카드 바탕 (누룽지색) */
+  --nb-surface-strong: #F4E4CC;/* 눌린 카드·현재 단계 칸 바탕 */
+  --nb-white: #FFFFFF;
+  --nb-text: #231A14;          /* 먹색 본문: bg 16.56, surface 15.35, surface-strong 13.68, white 17.08 */
+  --nb-text-sub: #4A3828;      /* v3: #5A4636→#4A3828. 보조 문구: bg 10.79, surface 10.00, banner 8.63, notice 10.10 */
+  --nb-line: #3B2A20;          /* 카드 테두리·그림 외곽선 (비텍스트): bg 13.24 */
+
+  /* ---- 색: 행동 ---- */
+  --nb-primary: #8E3210;       /* v3: #A23B12→#8E3210. 감색 주 버튼, 흰 글자 8.03 */
+  --nb-on-primary: #FFFFFF;
+  --nb-primary-text: #8E3210;  /* 바탕 위 강조 글자(가격): bg 7.79, surface 7.22 */
+  --nb-danger: #9E1F18;        /* v3: #B3261E→#9E1F18. 취소: 흰 바탕 + 이 색 글자·테두리 (white 7.89, bg 7.64) */
+  --nb-focus: #231A14;
+
+  /* ---- 색: 알림 ---- */
+  --nb-banner-bg: #FFE08A;     /* 상태 배너·대리 주문 알림 (먹색 글자 13.24) */
+  --nb-banner-line: #8A4B00;   /* 배너 테두리 (비텍스트, 배너 바탕 대비 5.27 ≥ 3) */
+  --nb-notice-bg: #FFF4CC;     /* 자녀 알림·연습용 안내 (먹색 글자 15.51) */
+
+  /* ---- 색: 주문 상태 — 색만으로 구분하지 않고 그림 + 글자 라벨 필수 ---- */
+  --nb-st-received: #244C8F;   /* 접수: 흰 글자 8.38 / bg 위 글자 8.13 */
+  --nb-st-cooking: #7A4200;    /* v3: #8A4B00→#7A4200. 조리중: 흰 글자 8.06 / bg 위 글자 7.81 */
+  --nb-st-delivering: #6A3E9C; /* 배달중: 흰 글자 7.55 / bg 위 글자 7.32 */
+  --nb-st-arrived: #1F5E3A;    /* 도착: 흰 글자 7.72 / bg 위 글자 7.48 */
+  --nb-st-todo: #4A3828;       /* 아직 안 온 단계 글자 (bg 10.79), 테두리는 점선 */
+
+  /* ---- 글꼴: 시스템 글꼴만 (외부·전용 글꼴 금지) ---- */
+  --nb-font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --nb-word-break: keep-all;   /* body 에 word-break: var(--nb-word-break) */
+  --nb-fs-min: 22px;           /* v3 신규. 화면의 어떤 글자도 이보다 작게 만들지 않는다 */
+  --nb-fs-sub: 22px;           /* v3: 20→22. 보조 문구·연습용 안내 */
+  --nb-fs-body: 24px;          /* v3: 22→24. 본문 기본 (보호자 화면 본문도 동일) */
+  --nb-fs-strong: 24px;        /* 가격, 상태 쉬운 설명 한 줄, 주문자 표시 */
+  --nb-fs-key: 26px;           /* v3 신규. 핵심 문구 최소값: 메뉴명·상태·알림·버튼 */
+  --nb-fs-button: 26px;        /* 버튼 글자 */
+  --nb-fs-status: 28px;        /* v3 신규. 지금 상태 문장 [data-testid=order-status], 타임라인 단계 이름 */
+  --nb-fs-card-title: 28px;    /* 메뉴 카드 이름 [data-testid=menu-name] */
+  --nb-fs-title: 30px;         /* 화면 제목 h1 */
+  --nb-fs-alert: 32px;         /* 상태 배너, 대리 주문 알림, 도착 알림 */
+  --nb-lh: 1.45;
+
+  /* ---- 간격 (v3 U5: 버튼·카드 사이 24px 이상) ---- */
+  --nb-space-xs: 8px;          /* 한 요소 안쪽 여백 전용 (터치 요소 사이에 쓰지 않음) */
+  --nb-space-sm: 12px;         /* 한 요소 안쪽 여백 전용 */
+  --nb-space-md: 16px;         /* 카드 안 그림-글자 사이 등 안쪽 간격 */
+  --nb-space-lg: 24px;
+  --nb-space-xl: 32px;
+  --nb-gap-touch: 24px;        /* v3: 16→24. 인접 버튼·터치 요소 사이 최소 간격 */
+  --nb-gap-card: 24px;         /* v3 신규. 메뉴 카드·타임라인 칸·배너 사이 간격 */
+  --nb-page-pad: 20px;         /* 화면 좌우 여백 */
+
+  /* ---- 크기 (터치 60px 이상) ---- */
+  --nb-touch-min: 60px;
+  --nb-btn-h: 64px;            /* 일반 버튼, "처음으로" */
+  --nb-btn-big-h: 72px;        /* 주 버튼, "다른 메뉴 보기" */
+  --nb-card-h: 120px;          /* 메뉴 카드(가로형, 1열) 최소 높이 */
+  --nb-card-pic: 96px;         /* 메뉴 카드(가로형) 안 그림 한 변 */
+  --nb-card-col-h: 200px;      /* v3 신규. 다른 메뉴 화면 2열 세로형 카드 최소 높이 */
+  --nb-card-col-pic: 112px;    /* v3 신규. 2열 세로형 카드 그림 한 변 */
+  --nb-tile-h: 168px;          /* (v2 카테고리 타일, v3에서는 쓰지 않음 — 이름만 유지) */
+  --nb-tile-pic: 88px;         /* (v2 카테고리 타일 그림) */
+  --nb-status-pic: 64px;       /* v3: 56→64. 타임라인·배너 상태 그림 한 변 (입체 그림이 작으면 뭉개짐) */
+  --nb-confirm-pic: 160px;     /* v3: 140→160. 확인 화면 큰 그림 한 변 */
+
+  /* ---- 모서리·선·그림자 ---- */
+  --nb-radius-sm: 10px;
+  --nb-radius: 16px;
+  --nb-radius-lg: 20px;
+  --nb-border: 3px;
+  /* v3: 카드가 실제로 떠 있는 듯한 두 겹 그림자 (U3 스큐어모픽 그림과 어울리게) */
+  --nb-shadow: 0 2px 0 rgba(35, 26, 20, 0.22), 0 6px 14px rgba(35, 26, 20, 0.16);
+  --nb-shadow-pressed: inset 0 3px 6px rgba(35, 26, 20, 0.25);
+  /* 카드 바탕 위 윗빛. background-color: var(--nb-surface) 와 함께 background-image 로만 쓴다.
+     가장 어두운 끝 #F8E6CB 기준: 먹색 13.97, 강조 글자 #8E3210 6.57 (가격은 카드 위쪽 밝은 부분에 둔다) */
+  --nb-card-sheen: linear-gradient(180deg, #FFF8EC 0%, #FFF1DC 55%, #F8E6CB 100%);
+}
+
+/* ===== v4 추가 (designer, T34, 2026-11-05) — 위 v3 토큰은 바꾸지 않았다. 명세: design.md 10절 =====
+ * 모든 글자 22px 이상, 핵심 26px 이상, 글자 대비 7:1 이상(값은 각 줄 주석). 간격 24px 이상. */
+:root {
+  /* ---- 보호자 화면 v4: 선택 토글(opt-health 여러 개, opt-platform 하나) ---- */
+  --nb-toggle-on-bg: #231A14;      /* 고른 토글 바탕. 흰 글자 17.08 */
+  --nb-toggle-on-text: #FFFFFF;
+  --nb-toggle-off-bg: #FFFFFF;     /* 안 고른 토글. 먹색 글자 17.08, 테두리 --nb-line 3px */
+  --nb-toggle-h: 64px;             /* 토글 높이(터치 60 이상) */
+  /* ---- 영양 정보(CH-4, CH-5) ---- */
+  --nb-nutri-bg: #FFFFFF;          /* 영양 표 바탕: 결과 색 글자는 흰 바탕에서만 7:1 이상 */
+  --nb-nutri-ok: #1F5E3A;          /* "기준에 맞아요": 흰 바탕 7.72 (카드 바탕 #FFF1DC 위에서는 6.94라 쓰지 않는다) */
+  --nb-nutri-over: #9E1F18;        /* "기준보다 많아요": 흰 바탕 7.89 */
+  --nb-nutri-unknown: #4A3828;     /* "정보가 없어서 빼 두었어요": 흰 바탕 11.13 */
+  --nb-nutri-pic: 72px;            /* CH-5 메뉴 그림 */
+  --nb-health-icon: 40px;          /* assets/health/health-check.svg (보호자 화면 전용, 글자 옆 보조) */
+  /* ---- 플랫폼 배지(order-platform, opt-platform) ---- */
+  --nb-platform-badge: 40px;       /* assets/platforms/<id>.svg 한 변. 이름은 HTML 글자로 옆에 */
+  --nb-platform-chip-bg: #FFF1DC;  /* 먹색 글자 15.35 */
+  /* ---- 메인 A안/B안 링크 ---- */
+  --nb-variant-link-h: 64px;
+  --nb-variant-current-bg: #F4E4CC;/* 지금 보는 화면: 먹색 글자 13.68, 테두리 4px --nb-text */
+
+  /* ---- B안 (한 번에 한 메뉴) 크기: 이름만 정의, .variant-b 아래에서만 쓴다 ---- */
+  --b-card-pic: 180px;             /* 큰 카드 그림 한 변 (세로 예산이 넘치면 --b-card-pic-small) */
+  --b-card-pic-small: 150px;
+  --b-name: 32px;                  /* 메뉴명 [data-testid=menu-name] */
+  --b-price: 26px;                 /* 가격 */
+  --b-title: 30px;                 /* 제목 = --nb-fs-title 과 같음 */
+  --b-card-pad: 16px;              /* 카드 안쪽 여백 (위·좌·우) */
+  --b-card-border: 4px;            /* A안 3px보다 굵게: 화면에 카드가 하나뿐이라 경계를 또렷이 */
+  --b-card-radius: 20px;
+  --b-pick-h: 72px;                /* 카드 아래 띠 "이걸로 할게요" [data-testid=pick-label] */
+  --b-pick-fs: 28px;
+  --b-pick-bg: #8E3210;            /* = --nb-primary. 흰 글자 8.03 */
+  --b-pick-bg-pressed: #6E260C;    /* 눌렀을 때. 흰 글자 10.79 */
+  --b-pick-text: #FFFFFF;
+  --b-position-fs: 24px;           /* "메뉴 5개 중 1번째예요" [data-testid=b-position] */
+  --b-position-color: #4A3828;     /* bg 10.79 */
+  --b-dot: 14px;                   /* 위치 점(선택). 지금 = #8E3210 채움, 나머지 = 바탕색 + #4A3828 2px 테두리(비텍스트 10.79). 점만 쓰지 말고 글자와 함께 */
+  --b-gap: 24px;                   /* 카드-위치-버튼 사이 */
+  --b-last-bg: #FFF4CC;            /* "이게 마지막 메뉴예요" [data-testid=pam-last]: 먹색 글자 15.51 */
+}
+
+/* B안 카드 기본 모양 (developer가 style.css에서 그대로 쓰거나 옮겨도 된다).
+   <html data-variant="b"> 또는 <body class="variant-b"> 둘 다 잡는다. A안 규칙에는 영향 없음. */
+[data-variant="b"] .menu-card.b-card,
+.variant-b .menu-card.b-card {
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; padding: var(--b-card-pad) var(--b-card-pad) 0; gap: 8px;
+  background-color: var(--nb-surface); background-image: var(--nb-card-sheen);
+  border: var(--b-card-border) solid var(--nb-line); border-radius: var(--b-card-radius);
+  box-shadow: var(--nb-shadow); overflow: hidden; text-align: center;
+}
+[data-variant="b"] .b-card .menu-pic,
+.variant-b .b-card .menu-pic { width: var(--b-card-pic); height: var(--b-card-pic); }
+[data-variant="b"] .b-card .menu-name,
+.variant-b .b-card .menu-name { font-size: var(--b-name); font-weight: 800; color: var(--nb-text); line-height: 1.25; }
+[data-variant="b"] .b-card .menu-price,
+.variant-b .b-card .menu-price { font-size: var(--b-price); font-weight: 700; color: var(--nb-primary-text); }
+[data-variant="b"] .b-card .pick-label,
+.variant-b .b-card .pick-label {
+  display: flex; align-items: center; justify-content: center; align-self: stretch;
+  min-height: var(--b-pick-h); margin: 8px calc(-1 * var(--b-card-pad)) 0;
+  background: var(--b-pick-bg); color: var(--b-pick-text);
+  font-size: var(--b-pick-fs); font-weight: 800;
+}
+[data-variant="b"] .b-card:active .pick-label,
+.variant-b .b-card:active .pick-label { background: var(--b-pick-bg-pressed); }
+[data-variant="b"] .b-position,
+.variant-b .b-position { font-size: var(--b-position-fs); color: var(--b-position-color); font-weight: 700; text-align: center; }
+[data-variant="b"] .pam-last,
+.variant-b .pam-last {
+  font-size: var(--nb-fs-body); color: var(--nb-text); background: var(--b-last-bg);
+  border: 3px solid var(--nb-banner-line); border-radius: var(--nb-radius); padding: 16px;
+}
+
+/* ===== v4-L 추가 (designer, T49, 2026-11-05) — 로그인·키패드·탭 바·전환. 위 토큰은 바꾸지 않았다. 명세: design.md v4-L 절 =====
+ * 글자 22px 이상(핵심 26px 이상), 터치 60px 이상, 컨트롤 사이 24px 이상, 글자 대비 7:1 이상(값은 각 줄 주석). */
+:root {
+  /* ---- 앱 껍데기 ---- */
+  --nb-theme-color: #8E3210;        /* <meta name="theme-color">, manifest theme_color. 상태 표시줄 흰 글자 8.03 */
+  --nb-manifest-bg: #FFFBF4;        /* manifest background_color = --nb-bg */
+  /* ---- 시작 화면 ---- */
+  --l-splash-ms: 1200ms;            /* 보이는 시간 1.0~1.5초 사이. 눌러서 바로 넘기기 가능 */
+  --l-splash-pic: 240px;            /* splash.svg 너비 (높이 auto, 320:260) */
+  --l-splash-icon: 120px;           /* app_icon.svg 한 변 */
+  --l-splash-name: 48px;            /* "밥마중" #8E3210 / bg 7.79 */
+  --l-splash-tag: 26px;             /* 한 줄 소개 #231A14 / bg 16.56 */
+  /* ---- 로그인 ---- */
+  --l-role-btn-h: 96px;             /* "보호자로 시작"·"어르신으로 시작" 큰 버튼 */
+  --l-role-pic: 56px;               /* 역할 버튼 안 그림 */
+  --l-input-h: 64px;                /* 아이디·비밀번호 입력 칸 */
+  --l-input-bg: #FFFFFF;            /* 먹색 글자 17.08, 테두리 3px --nb-line */
+  --l-input-placeholder: #4A3828;   /* 흰 바탕 11.13 (흐린 회색 금지) */
+  --l-error-text: #9E1F18;          /* 오류 문구: 흰 바탕 7.89 */
+  --l-error-bg: #FFFFFF;
+  --l-error-line: #9E1F18;          /* 왼쪽 6px 띠 + 3px 테두리 (비텍스트) */
+  --l-demo-bg: #FFF4CC;             /* "연습용 계정으로 둘러보기": 먹색 15.51, 감색 강조 7.29 */
+  --l-demo-line: #8A4B00;
+  /* ---- 가족 코드 ---- */
+  --l-code-slot-w: 48px;            /* 칸 6개 + 칸 사이 8px = 328px (칸은 컨트롤이 아닌 글자 상자) */
+  --l-code-slot-h: 64px;
+  --l-code-slot-gap: 8px;           /* 컨트롤이 아니므로 24px 규칙 대상 아님. input으로 만들지 말 것 */
+  --l-code-fs: 32px;                /* 칸 안 숫자 */
+  --l-code-show-fs: 44px;           /* 발급 화면의 큰 코드 표시 (#231A14 / #FFFFFF 17.08) */
+  --l-code-pic: 96px;               /* family_code.svg */
+  /* ---- 숫자 키패드 (3열 x 4행, 0은 두 칸) ---- */
+  --l-key-h: 72px;
+  --l-key-gap: 24px;                /* 가로·세로 모두 */
+  --l-key-fs: 32px;                 /* 숫자 */
+  --l-key-del-fs: 26px;             /* "지우기" 글자 */
+  --l-key-bg: #FFFFFF;              /* 먹색 숫자 17.08 */
+  --l-key-bg-pressed: #F4E4CC;      /* 13.68 */
+  --l-key-del-bg: #F4E4CC;          /* "지우기" 먹색 13.68 */
+  --l-key-shadow: 0 3px 0 rgba(35, 26, 20, 0.30), 0 5px 10px rgba(35, 26, 20, 0.12);
+  /* ---- 보호자 아래 탭 바 ---- */
+  --l-tab-h: 92px;                  /* 그림 32 + 글자 두 줄("주문 / 내역") 여유. 72 이상 */
+  --l-tab-icon: 32px;
+  --l-tab-fs: 22px;
+  --l-tab-gap: 24px;                /* 탭 버튼 사이 (S6 간격 측정 대상) */
+  --l-tab-pad-x: 12px;
+  --l-tab-bg: #FFFFFF;              /* 안 고른 탭 글자 #4A3828 11.13 */
+  --l-tab-text: #4A3828;
+  --l-tab-on-bg: #FFF1DC;           /* 고른 탭: 먹색 굵은 글자 15.35 + 위 띠 */
+  --l-tab-on-text: #231A14;
+  --l-tab-on-bar: #8E3210;          /* 고른 탭 위쪽 5px 띠 (비텍스트) */
+  --l-tab-line: #3B2A20;            /* 탭 바 위 테두리 2px */
+  /* ---- 목록 행 (주문 내역·알림함) ---- */
+  --l-row-min-h: 96px;
+  --l-row-pic: 72px;
+  --l-row-gap: 24px;
+  --l-row-unread-bg: #FFF4CC;       /* 새 알림: 먹색 15.51 + "새 알림" 글자 + 왼쪽 6px #8A4B00 띠 */
+  --l-row-read-bg: #FFFFFF;         /* 읽은 알림: 먹색 17.08, 시간 #4A3828 11.13 */
+  /* ---- 화면 전환 ---- */
+  --l-anim-ms: 180ms;               /* 200ms 이하 */
+  --l-anim-shift: 16px;
+  --l-anim-ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+/* 화면 전환: 들어오는 화면만 살짝 밀려 들어온다. 나가는 화면은 바로 숨긴다(hidden). */
+@keyframes l-screen-in { from { opacity: .01; transform: translateX(var(--l-anim-shift)); } to { opacity: 1; transform: none; } }
+@keyframes l-screen-back { from { opacity: .01; transform: translateX(calc(-1 * var(--l-anim-shift))); } to { opacity: 1; transform: none; } }
+.l-enter { animation: l-screen-in var(--l-anim-ms) var(--l-anim-ease) both; }
+.l-enter-back { animation: l-screen-back var(--l-anim-ms) var(--l-anim-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .l-enter, .l-enter-back { animation: none; }
+}

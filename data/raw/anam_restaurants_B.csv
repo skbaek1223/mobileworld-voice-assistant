@@ -1,0 +1,10 @@
+rid,name,address,category,hours,delivery_available,takeout_available,min_order,delivery_fee,source_url,source_type,verified_date,partner_status,verify_status,notes
+B01,고른햇살,서울 성북구 개운사길 14 1층,분식,,"Y(배민·요기요 링크, polle 표기)",Y,,,https://polle.com/place/29UCRD/%EA%B3%A0%EB%A5%B8%ED%96%87%EC%82%B4,맛집서비스(polle),2026-12-04,candidate,부분확인,"식신 인용글은 라볶이 5,500·치즈라볶이 6,500·물냉면 6,000으로 달라 polle(더 최근 추정) 값 사용; 영업시간 06:30-23:30은 2차 인용만(미확인)"
+B02,이공김밥 안암본점,서울 성북구 안암로 61-6,김밥·분식,,"Y(배민·요기요·쿠팡이츠 링크, 배달비는 리뷰 1건 5,000원 언급만)",Y,,,https://polle.com/place/5EQSfw/%EC%9D%B4%EA%B3%B5%EA%B9%80%EB%B0%A5,맛집서비스(polle),2026-12-04,candidate,부분확인,폐업 표시 없음
+B03,고대 멸치국수,서울 동대문구 제기로 2 1층,국수·분식,,Y(배민·쿠팡이츠 링크),Y,,,https://polle.com/place/54ly3x/%EA%B3%A0%EB%8C%80%20%EB%A9%B8%EC%B9%98%EA%B5%AD%EC%88%98,맛집서비스(polle),2026-12-04,candidate,부분확인,행정구역은 동대문구 제기동(안암동과 맞닿음); 폐업 표시 없음
+B04,돈까스 발전소,서울 성북구 고려대로28길 2 2층,돈가스,,,,,,https://polle.com/place/1m8Q6Z/%EB%8F%88%EA%B9%8C%EC%8A%A4%20%EB%B0%9C%EC%A0%84%EC%86%8C,맛집서비스(polle),2026-12-04,candidate,부분확인,페이지에 배달하기 버튼만 있고 가능 여부 미기재; 폐업 표시 없음
+B05,돌냄비 열우동,서울 성북구 회기로3길 2 1층,우동,,,,,,https://polle.com/place/21jFSO/%EB%8F%8C%EB%83%84%EB%B9%84%20%EC%97%B4%EC%9A%B0%EB%8F%99,맛집서비스(polle),2026-12-04,candidate,부분확인,회기동 쪽 주소로 안암동 경계 인접 여부는 미확인; 배달 가능 여부 미기재
+B06,퍽 앤 어니언,서울 성북구 고려대로28길 17-3 해랑빌딩 101호,수제버거,,Y,Y,,,https://polle.com/place/1CNJzV/%ED%8D%BD%20%EC%95%A4%20%EC%96%B4%EB%8B%88%EC%96%B8,맛집서비스(polle),2026-12-04,candidate,부분확인,맥주 메뉴는 menus에서 제외
+B07,미분당 고대안암점,서울 성북구 고려대로28길 13 1층,쌀국수,,,Y,,,https://polle.com/place/1dDWyB/%EB%AF%B8%EB%B6%84%EB%8B%B9,맛집서비스(polle),2026-12-04,candidate,부분확인,배달 정보 없음; 프랜차이즈 공식 사이트 미확인
+B08,대부라멘,서울 성북구 고려대로26길 14 1층,라멘,,,,,,https://polle.com/place/2K2WMZ/%EB%8C%80%EB%B6%80%EB%9D%BC%EB%A9%98,맛집서비스(polle),2026-12-04,candidate,부분확인,배달하기 버튼만 있고 가능 여부 미기재
+B09,산시면가,서울 성북구 안암로 91 1층,중식 뷔페(어린이뷔페 있음),,Y(배민 링크),Y,,,https://polle.com/place/3iMPKt/%EC%82%B0%EC%8B%9C%EB%A9%B4%EA%B0%80,맛집서비스(polle),2026-12-04,candidate,부분확인,메뉴는 뷔페 이용 가격 2개뿐; 개별 메뉴 미확인

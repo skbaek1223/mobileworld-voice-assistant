@@ -1,0 +1,72 @@
+{
+ "menus_total": 12,
+ "menus_available": 10,
+ "nutrition_null_cells": 17,
+ "nutrition_cells": 60,
+ "confidence": {
+  "low": 9,
+  "medium": 2,
+  "none": 1
+ },
+ "pass_count_no_condition": 10,
+ "pass_by_condition": {
+  "hypertension": [
+   "m01",
+   "m08",
+   "m09"
+  ],
+  "diabetes": [
+   "m11",
+   "m01",
+   "m03",
+   "m08",
+   "m02"
+  ],
+  "kidney": [
+   "m01",
+   "m08",
+   "m09"
+  ],
+  "chewing": [
+   "m05",
+   "m11",
+   "m01",
+   "m06",
+   "m04"
+  ]
+ },
+ "pass_by_combo_counts": {
+  "hypertension+diabetes": 2,
+  "hypertension+kidney": 3,
+  "hypertension+chewing": 1,
+  "diabetes+kidney": 2,
+  "diabetes+chewing": 2,
+  "kidney+chewing": 1,
+  "hypertension+diabetes+kidney": 2,
+  "hypertension+diabetes+chewing": 1,
+  "hypertension+kidney+chewing": 1,
+  "diabetes+kidney+chewing": 1,
+  "hypertension+diabetes+kidney+chewing": 1
+ },
+ "sample_settings_cards": [
+  "m01 들깨미역국 정식",
+  "m06 가자미조림 정식",
+  "m02 고등어구이 정식"
+ ],
+ "sample_settings_more": [
+  "m04 전복죽",
+  "m08 닭가슴살 채소찜"
+ ],
+ "sample_scores": {
+  "m01": 4,
+  "m02": 3,
+  "m04": 1,
+  "m06": 4,
+  "m08": 0
+ },
+ "sample_after_ordering_m01": [
+  "m06",
+  "m02",
+  "m04"
+ ]
+}

@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "version": "v4-draft-2",
+    "date": "2026-11-05",
+    "note": "T46: m05·m10·m11은 농진청 음식영양성분 자료를 옮겨 실은 2차 출처(램프쿡)의 같은 이름 또는 비슷한 음식 값으로 채웠다(각 basis 참고). m12는 여전히 null. 나머지 메뉴: 식약처·농진청 음식 DB는 직접 조회하지 못했고, 공개 자료(USDA FoodData Central 재료값, 국내 학술논문 나트륨 실측)를 합산한 추정치다. 반찬 3가지·기름·양념 설탕은 포함하지 않았다. null은 근거 있는 값을 못 찾은 항목(지어내지 않음). 앱은 null을 '모름'으로 보고 건강 조건 추천에서 제외해야 한다. 자세한 방법은 company/artifacts/research/health_data.md.",
+    "units": {"kcal": "kcal", "sodium_mg": "mg", "sugars_g": "g", "protein_g": "g", "potassium_mg": "mg"},
+    "disclaimer": "의사·영양사 상담을 대신하지 않아요."
+  },
+  "menus": {
+    "m01": {
+      "kcal": 265, "sodium_mg": 666, "sugars_g": 0.1, "protein_g": 5.1, "potassium_mg": 63,
+      "confidence": "low",
+      "basis": "추정: 밥 200g(USDA 168930 100g당 130kcal) + 생미역 10g(USDA 170496). 나트륨은 국내 실측 미역국 266.4mg/100g(가정식, Jiang & Lee 2017) x 250g = 666mg. 들깨·참기름·반찬 3가지는 포함하지 않아 열량은 하한값.",
+      "sources": [
+        {"name": "Jiang & Lee, 가정식·급식·외식 고나트륨 한식 대표 음식의 나트륨 함량 분석, J Nutr Health 2017;50(6):655-663", "url": "https://e-jnh.org/DOIx.php?id=10.4163%2Fjnh.2017.50.6.655"},
+        {"name": "USDA FoodData Central 170496 Seaweed, wakame, raw", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170496/nutrients"},
+        {"name": "USDA FoodData Central 168930 Rice, white, medium-grain, cooked", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168930/nutrients"}
+      ]
+    },
+    "m02": {
+      "kcal": 522, "sodium_mg": 889, "sugars_g": 0, "protein_g": 28.6, "potassium_mg": 459,
+      "confidence": "low",
+      "basis": "추정: 밥 200g + 구운 고등어 100g(USDA 175120 Atlantic mackerel cooked dry heat). 나트륨은 USDA 원재료값(83mg)이 소금간을 반영하지 못해, 가장 가까운 국내 실측 '고등어조림' 가정식 888.5mg을 상한 대용으로 썼다(구이는 이보다 낮을 수 있음). 당류는 양념 없는 구이로 0 가정. 반찬 제외.",
+      "sources": [
+        {"name": "Jiang & Lee 2017 (고등어조림 가정식 888.5mg/1인분)", "url": "https://e-jnh.org/DOIx.php?id=10.4163%2Fjnh.2017.50.6.655"},
+        {"name": "USDA FoodData Central 175120 Fish, mackerel, Atlantic, cooked, dry heat", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/175120/nutrients"},
+        {"name": "USDA FoodData Central 168930 Rice, white, medium-grain, cooked", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168930/nutrients"}
+      ]
+    },
+    "m03": {
+      "kcal": 359, "sodium_mg": 768, "sugars_g": 0, "protein_g": 28.8, "potassium_mg": 317,
+      "confidence": "low",
+      "basis": "추정: 밥 200g + 익힌 새우 100g(USDA 175180). 나트륨은 국내 실측 '국·찌개·탕류' 가정식 평균 767.7mg(Jiang & Lee 2017)을 대용. 채소·국물 재료의 열량 제외(하한). 당류 0 가정(양념 설탕 제외).",
+      "sources": [
+        {"name": "Jiang & Lee 2017 (국·찌개·탕류 가정식 평균 767.7mg)", "url": "https://e-jnh.org/DOIx.php?id=10.4163%2Fjnh.2017.50.6.655"},
+        {"name": "USDA FoodData Central 175180 Crustaceans, shrimp, cooked", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/175180/nutrients"},
+        {"name": "USDA FoodData Central 168930 Rice, white, medium-grain, cooked", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168930/nutrients"}
+      ]
+    },
+    "m04": {
+      "kcal": 250, "sodium_mg": null, "sugars_g": null, "protein_g": 12.7, "potassium_mg": 177,
+      "confidence": "low",
+      "basis": "부분 추정: 전복 50g(USDA 174213, 튀긴 전복 값이라 열량 과대 가능) + 밥 120g 환산. 죽의 간(소금·간장) 나트륨을 입증할 자료를 못 찾아 sodium_mg·sugars_g는 null(T46 재조사에서도 전복죽 항목을 찾지 못함). 식약처/농진청 음식 DB '전복죽' 조회 필요.",
+      "sources": [
+        {"name": "USDA FoodData Central 174213 Mollusks, abalone, cooked, fried", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/174213/nutrients"},
+        {"name": "USDA FoodData Central 168930 Rice, white, medium-grain, cooked", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168930/nutrients"}
+      ]
+    },
+    "m05": {
+      "kcal": 443, "sodium_mg": 929, "sugars_g": null, "protein_g": null, "potassium_mg": null,
+      "confidence": "low",
+      "basis": "비슷한 음식 값(T46): '호박죽' 1회 제공량 600g, 열량 442.75kcal, 나트륨 929.2mg(농촌진흥청 음식영양성분 자료를 옮겨 실은 램프쿡 페이지 기준. 단호박죽은 우유가 들어가 값이 다를 수 있음). 같은 사이트 '호박죽(서울)'은 408kcal, 889.19mg. 단백질·당류·칼륨은 해당 페이지에서 확인하지 못해 null. 참고: 식약처 DB '호박, 단호박, 찐것' 100g당 칼륨 435mg은 재료 값이라 죽에 그대로 쓰지 않음.",
+      "sources": [
+        {"name": "램프쿡 호박죽 음식영양성분표 (농촌진흥청 음식 자료 재게재, 2차 출처)", "url": "https://www.lampcook.com/food/food_nutrition_view2.php?idx_no=828"},
+        {"name": "램프쿡 호박죽(서울) 음식영양성분표 (2차 출처)", "url": "https://www.lampcook.com/food/food_nutrition_view2.php?idx_no=832"},
+        {"name": "식약처 식품영양성분DB 호박, 단호박, 찐것 (참고)", "url": "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do?searchFoodCd=R106-198040049-0000&searchRegionCd=ZZ&searchMonthCd=AVG"}
+      ]
+    },
+    "m06": {
+      "kcal": 363, "sodium_mg": 889, "sugars_g": null, "protein_g": 23.0, "potassium_mg": 294,
+      "confidence": "low",
+      "basis": "추정: 밥 200g + 익힌 가자미류 120g(USDA 174197 flatfish cooked dry heat). 나트륨은 국내 실측 '고등어조림' 가정식 888.5mg을 생선조림 대용(가자미조림 실측값 없음). 조림 양념의 당류는 근거가 없어 null.",
+      "sources": [
+        {"name": "Jiang & Lee 2017 (고등어조림 가정식 888.5mg/1인분)", "url": "https://e-jnh.org/DOIx.php?id=10.4163%2Fjnh.2017.50.6.655"},
+        {"name": "USDA FoodData Central 174197 Fish, flatfish (flounder and sole), cooked, dry heat", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/174197/nutrients"},
+        {"name": "USDA FoodData Central 168930 Rice, white, medium-grain, cooked", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168930/nutrients"}
+      ]
+    },
+    "m07": {
+      "kcal": null, "sodium_mg": 943, "sugars_g": null, "protein_g": null, "potassium_mg": null,
+      "confidence": "medium",
+      "basis": "나트륨만 국내 실측: 된장찌개 가정식 942.9mg/1인분(266.5g), Jiang & Lee 2017. 두부·채소·된장 배합량 자료가 없어 나머지는 null. 밥 포함 여부는 문헌에 없음(찌개만의 값). T46 참고: 램프쿡(농진청 음식 자료 재게재)의 된장찌개 400g 항목은 나트륨 1984~2021mg로 위 값과 크게 달라, 출처 간 불일치가 해소될 때까지 바꾸지 않았다.",
+      "sources": [
+        {"name": "Jiang & Lee 2017 (된장찌개 가정식 942.9mg/1인분)", "url": "https://e-jnh.org/DOIx.php?id=10.4163%2Fjnh.2017.50.6.655"},
+        {"name": "램프쿡 된장찌개(서울) 400g (불일치 참고, 2차 출처)", "url": "https://www.lampcook.com/food/food_nutrition_view2.php?idx_no=1034"}
+      ]
+    },
+    "m08": {
+      "kcal": 198, "sodium_mg": 89, "sugars_g": 0, "protein_g": 37.2, "potassium_mg": 307,
+      "confidence": "low",
+      "basis": "하한 추정: 익힌 닭가슴살 120g(USDA 171477). 채소찜의 채소·소스·밥은 제외(밥 별도). 나트륨 89mg은 양념 없이 쪘을 때의 값이며 소스를 곁들이면 늘어난다. 조리 사양(소스 별도 제공)을 전제로 한 값.",
+      "sources": [
+        {"name": "USDA FoodData Central 171477 Chicken, breast, meat only, cooked, roasted", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171477/nutrients"}
+      ]
+    },
+    "m09": {
+      "kcal": 523, "sodium_mg": 499, "sugars_g": null, "protein_g": 39.6, "potassium_mg": 484,
+      "confidence": "low",
+      "basis": "추정: 밥 200g + 구운 소 등심 120g(USDA 169458 top sirloin broiled). 나트륨은 국내 실측 쇠고기불고기(외식) 415.5mg/100g(Jiang & Lee 2017) x 120g = 499mg. 불고기 양념 당류는 근거가 없어 null(램프쿡 소불고기 200g 항목은 당류·나트륨 값을 확인하지 못함).",
+      "sources": [
+        {"name": "Jiang & Lee 2017 (쇠고기불고기 외식 415.5mg/100g)", "url": "https://e-jnh.org/DOIx.php?id=10.4163%2Fjnh.2017.50.6.655"},
+        {"name": "USDA FoodData Central 169458 Beef, top sirloin, cooked, broiled", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169458/nutrients"},
+        {"name": "USDA FoodData Central 168930 Rice, white, medium-grain, cooked", "url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168930/nutrients"}
+      ]
+    },
+    "m10": {
+      "kcal": 676, "sodium_mg": 1335, "sugars_g": 0.77, "protein_g": 17.91, "potassium_mg": 268,
+      "confidence": "low",
+      "basis": "T46: '새우볶음밥(경기도)' 1회 제공량 400g: 열량 676kcal, 단백질 17.91g, 당류 0.77g, 나트륨 1335.17mg(농진청 음식 자료 재게재, 램프쿡). 칼륨은 이 항목에 없어 같은 사이트의 국가표준식품성분표 '볶음밥, 새우 볶음밥' 100g당 67mg(식품코드 S0300020009a)을 400g으로 환산한 268mg(계산값). 판매 불가 메뉴.",
+      "sources": [
+        {"name": "램프쿡 새우볶음밥(경기도) 음식영양성분표 (2차 출처)", "url": "http://www.lampcook.com/food/food_nutrition_view2.php?idx_no=165"},
+        {"name": "램프쿡 국가표준식품성분표 볶음밥, 새우 볶음밥 100g (2차 출처)", "url": "https://www.lampcook.com/food/food_nutrition_view.php?idx_no=2893"}
+      ]
+    },
+    "m11": {
+      "kcal": 599, "sodium_mg": 1683, "sugars_g": 0.71, "protein_g": 21.13, "potassium_mg": null,
+      "confidence": "medium",
+      "basis": "T46: '잔치국수' 1회 제공량 700g: 열량 599.16kcal, 단백질 21.13g, 당류 0.71g, 나트륨 1683.17mg(농진청 음식 자료 재게재, 램프쿡). 같은 사이트 '잔치국수(서울)'은 574kcal, 22.01g, 0.85g, 1875.96mg. 칼륨은 두 항목 모두 확인하지 못해 null. 국물 포함 700g 기준이라 어르신 1인분으로는 많을 수 있음.",
+      "sources": [
+        {"name": "램프쿡 잔치국수 음식영양성분표 (2차 출처)", "url": "https://www.lampcook.com/food/food_nutrition_view2.php?idx_no=540"},
+        {"name": "램프쿡 잔치국수(서울) 음식영양성분표 (2차 출처)", "url": "https://www.lampcook.com/food/food_nutrition_view2.php?idx_no=544"}
+      ]
+    },
+    "m12": {
+      "kcal": null, "sodium_mg": null, "sugars_g": null, "protein_g": null, "potassium_mg": null,
+      "confidence": "none",
+      "basis": "값 미확보(T46 재조사에서도 공공 출처에서 두부전골 1인분 값을 찾지 못함. 민간 칼로리 사이트 값만 있어 쓰지 않음). 판매 불가(available=false) 메뉴. 식약처 DB '두부전골' 조회 필요.",
+      "sources": [
+        {"name": "공공데이터포털 전국통합식품영양성분정보(음식)표준데이터 (조회 대상)", "url": "https://www.data.go.kr/data/15100070/standard.do"}
+      ]
+    }
+  }
+}

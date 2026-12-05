@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+<title id="t">나 배달앱 표시(네모) — 연습용 모의 배달앱</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F4E4CC"/></linearGradient></defs>
+<rect x="3" y="4" width="58" height="58" rx="12" fill="#3B2A20" fill-opacity=".18"/>
+<rect x="2" y="2" width="58" height="58" rx="12" fill="url(#g)" stroke="#3B2A20" stroke-width="3"/>
+<rect x="17" y="17" width="28" height="28" rx="3" fill="#231A14"/>
+<rect x="25" y="25" width="12" height="12" rx="1.5" fill="#FFF1DC"/>
+<path d="M8 12 q4 -5 10 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

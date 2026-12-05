@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밥마중 - 어르신 화면</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app_icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app_icon_192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="adapters/pa.js"></script>
+  <script src="adapters/pb.js"></script>
+  <script src="adapters/pc.js"></script>
+  <script src="mock_api.js"></script>
+  <script src="server_sync.js"></script>
+  <!-- 로그인 전 보호: 어르신 세션이 없으면 그림이 그려지기 전에 login.html 로 -->
+  <script>NeulbapAPI.runGuard("parent");</script>
+</head>
+<body>
+  <p class="demo-notice" data-testid="demo-notice" role="note">연습용 화면이에요. 진짜 주문이나 결제는 되지 않아요</p>
+  <header class="topbar">
+    <button type="button" class="btn btn-secondary btn-nav-back" id="btn-nav-back" data-testid="btn-nav-back" hidden>뒤로</button>
+    <a class="btn btn-secondary btn-home" data-testid="home-button" href="index.html">처음으로</a>
+  </header>
+  <main>
+    <!-- PA-1 첫 화면: 그림 카드 3개 이하 + 다른 메뉴 보기 -->
+    <section class="screen" id="pa-1" hidden>
+      <h1 id="pa1-title" data-testid="pa1-title">오늘 뭐 드실래요?</h1>
+      <!-- (v4 H) 건강 맞춤 안내: 글자만, 조건이 있고 카드가 있을 때만 -->
+      <p class="health-note" id="health-note" data-testid="health-note" hidden></p>
+      <!-- (T50 D-02) 건강 안내가 보일 때만 함께 보이는 한 줄 -->
+      <p class="health-disclaimer" id="health-disclaimer-parent" data-testid="health-disclaimer-parent" hidden></p>
+      <div class="card-list" id="pa1-cards"></div>
+      <!-- (v4 B안) 위치 표시와 마지막 안내 -->
+      <p class="b-position" id="pa1-position" data-testid="b-position" hidden></p>
+      <p class="empty" id="pa1-empty" data-testid="pa1-empty" hidden></p>
+      <!-- (T50 D-04) "다른 메뉴 보기"가 없을 때 이유 한 줄 (A안) -->
+      <p class="more-note" id="more-note" data-testid="more-note" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn btn-big btn-secondary btn-more" id="more-menus" data-testid="more-menus">다른 메뉴 보기</button>
+      </div>
+      <p class="pam-last" id="pa1-last" data-testid="pam-last" hidden></p>
+      <p class="child-notice" data-testid="child-notice">자녀분께 알림이 가요</p>
+    </section>
+
+    <!-- PA-M 다른 메뉴 (v3 U1): 메뉴 카드 6개 이하를 바로 보여 준다. 카테고리는 카드 라벨로만.
+         (v4 B안) 같은 화면에 후보 한 장씩 + "다른 거 볼래요" -->
+    <section class="screen more-menus" id="pa-m" hidden>
+      <h1 id="pam-title" data-testid="pam-title">이런 메뉴도 있어요</h1>
+      <div class="card-grid" id="pam-cards"></div>
+      <p class="b-position" id="pam-position" data-testid="b-position" hidden></p>
+      <p class="empty" id="pam-empty" data-testid="pam-empty" hidden></p>
+      <div class="actions" id="pam-actions" hidden>
+        <button type="button" class="btn btn-big btn-secondary btn-more" id="pam-more" data-testid="more-menus">다른 거 볼래요</button>
+      </div>
+      <p class="pam-last" id="pam-last" data-testid="pam-last" hidden></p>
+      <p class="child-notice" data-testid="child-notice">자녀분께 알림이 가요</p>
+    </section>
+
+    <!-- PA-2 주문 확인 (주문 전 확인은 이 화면 1회뿐, 되돌아가기는 상단 뒤로 하나) -->
+    <section class="screen" id="pa-2" hidden>
+      <h1 data-testid="pa2-title">이대로 주문할까요?</h1>
+      <img class="confirm-pic" id="pa2-pic" data-testid="pa2-pic" src="assets/menus/m01.svg" width="160" height="160" alt="고른 메뉴 그림">
+      <p class="confirm-menu" id="pa2-menu" data-testid="pa2-menu"></p>
+      <p class="confirm-price" id="pa2-price" data-testid="pa2-price"></p>
+      <p class="confirm-pay" id="pa2-payment" data-testid="pa2-payment">자녀분 카드로 결제돼요</p>
+      <p class="error" id="pa2-error" data-testid="pa2-error" role="alert" hidden>주문을 저장하지 못했어요. 주문하기 버튼을 한 번 더 눌러 주세요</p>
+      <div class="actions">
+        <button type="button" class="btn btn-big btn-primary choice" id="btn-order" data-testid="btn-order">주문하기</button>
+      </div>
+      <p class="child-notice" data-testid="child-notice">자녀분께 알림이 가요</p>
+    </section>
+
+    <!-- PA-3 주문 상태: 1초마다 + storage 이벤트로 다시 그린다. 순서: 알림, 제목, 지금 상태, 행동 버튼, 타임라인 -->
+    <section class="screen" id="pa-3" hidden>
+      <div class="proxy-notice" id="proxy-order-notice" data-testid="proxy-order-notice" role="status" hidden>
+        <img class="proxy-pic" id="proxy-pic" src="assets/menus/m01.svg" width="96" height="96" alt="주문한 메뉴 그림">
+        <p class="proxy-text" id="proxy-text"></p>
+      </div>
+      <p class="arrival-banner" id="arrival-banner" data-testid="arrival-banner" role="status" hidden>음식이 도착했어요. 문 앞을 확인해 주세요</p>
+      <h1 id="pa3-title" data-testid="pa3-title">주문했어요</h1>
+      <p class="status" id="order-status" data-testid="order-status" data-status="" aria-live="polite"></p>
+      <p class="status-desc" id="status-desc" data-testid="status-desc"></p>
+      <p class="message" id="cancelled-note" data-testid="cancelled-note" hidden>돈은 나가지 않았어요</p>
+      <p class="message" id="cancel-confirm" data-testid="cancel-confirm" hidden>주문을 취소할까요?</p>
+      <p class="message" id="cancel-unavailable" data-testid="cancel-unavailable" hidden>이미 만들고 있어서 취소할 수 없어요. 자녀분께 연락해 주세요</p>
+      <div class="actions" id="pa3-actions"></div>
+      <ol class="steps" id="status-steps" data-testid="status-steps" aria-label="주문 진행 단계">
+        <li class="step" data-testid="status-step" data-step="received"><img class="step-pic" src="assets/status/received.svg" width="64" height="64" alt="접수 그림"><span class="step-label">접수</span><span class="step-mark" hidden></span></li>
+        <li class="step" data-testid="status-step" data-step="cooking"><img class="step-pic" src="assets/status/cooking.svg" width="64" height="64" alt="조리중 그림"><span class="step-label">조리중</span><span class="step-mark" hidden></span></li>
+        <li class="step" data-testid="status-step" data-step="delivering"><img class="step-pic" src="assets/status/delivering.svg" width="64" height="64" alt="배달중 그림"><span class="step-label">배달중</span><span class="step-mark" hidden></span></li>
+        <li class="step" data-testid="status-step" data-step="arrived"><img class="step-pic" src="assets/status/arrived.svg" width="64" height="64" alt="도착 그림"><span class="step-label">도착</span><span class="step-mark" hidden></span></li>
+      </ol>
+      <div class="order-line">
+        <img class="order-pic" id="pa3-pic" src="assets/menus/m01.svg" width="72" height="72" alt="주문한 메뉴 그림">
+        <p class="lines" id="pa3-menu" data-testid="pa3-menu"></p>
+      </div>
+      <p class="ordered-by" id="pa3-ordered-by" data-testid="ordered-by" data-ordered-by=""></p>
+      <p class="child-notice" data-testid="child-notice">자녀분께 알림이 가요</p>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="parent.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* 음식점·운영자 화면 배치(T032). 색·크기는 /shared/tokens.css 값만 쓴다. */
+.ui-shell { display: flex; flex-direction: column; gap: var(--bm-gap-section); }
+.ui-nav.bm-tabs { position: sticky; top: 0; z-index: var(--bm-z-sticky); background: var(--bm-c-bg, var(--bm-c-surface)); }
+@media (min-width: 1024px) {
+  .ui-shell--side { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: var(--bm-space-6); }
+  .ui-shell--side > .ui-nav.bm-tabs { position: sticky; top: var(--bm-space-4); flex-direction: column; border-bottom: 0; border-right: 1px solid var(--bm-c-line); overflow: visible; }
+  .ui-shell--side > .ui-nav .bm-tab { justify-content: flex-start; text-align: left; border-bottom: 0; border-left: 3px solid transparent; }
+  .ui-shell--side > .ui-nav .bm-tab[aria-selected="true"] { border-left-color: var(--bm-c-brand); }
+}
+.ui-panel { display: flex; flex-direction: column; gap: var(--bm-gap); min-width: 0; }
+.ui-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--bm-space-3); }
+.ui-filters > .bm-field { min-width: 140px; flex: 0 1 200px; }
+.ui-sheet { width: min(640px, 100%); max-height: 92vh; overflow-y: auto; }
+.ui-sheet__body { display: flex; flex-direction: column; gap: var(--bm-gap); }
+.ui-login { max-width: 480px; margin: var(--bm-space-6) auto 0; }
+.ui-num { font-variant-numeric: tabular-nums; }
+.ui-store-state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bm-space-2); }
+.ui-store-state .bm-segment { min-width: 300px; }
+/* 새 주문 강조(소리 없음): 줄 왼쪽 굵은 띠 + 옅은 바탕. 움직임 줄이기 설정이면 깜빡이지 않는다 */
+.bm-table tr.is-new > td { background: var(--bm-c-brand-tint, var(--bm-c-surface-2)); }
+.bm-table tr.is-new > td:first-child { box-shadow: inset 4px 0 0 var(--bm-c-brand); }
+@media (prefers-reduced-motion: no-preference) {
+  .bm-table tr.is-new > td:first-child { animation: ui-pulse 1.6s ease-in-out 3; }
+}
+@keyframes ui-pulse { 50% { box-shadow: inset 10px 0 0 var(--bm-c-brand); } }
+.ui-deadline { font-weight: 700; }
+.ui-deadline.is-late { color: var(--bm-c-danger, inherit); }
+.ui-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--bm-space-4); margin: 0; }
+.ui-kv dt { color: var(--bm-c-text-sub); }
+.ui-kv dd { margin: 0; overflow-wrap: anywhere; }
+.ui-hours { display: grid; gap: var(--bm-space-3); }
+.ui-hours__row { display: grid; grid-template-columns: 3em minmax(140px, 1fr) repeat(4, minmax(100px, 1fr)); gap: var(--bm-space-2); align-items: end; padding-bottom: var(--bm-space-3); border-bottom: 1px solid var(--bm-c-line); }
+@media (max-width: 760px) { .ui-hours__row { grid-template-columns: 1fr 1fr; } .ui-hours__row > :first-child { grid-column: 1 / -1; } }
+.ui-optgroup { padding: var(--bm-space-3); border: 1px solid var(--bm-c-line); border-radius: var(--bm-radius); }
+.ui-msgs { display: flex; flex-direction: column; gap: var(--bm-space-2); }
+.ui-msg { padding: var(--bm-space-3); background: var(--bm-c-surface-2); border-radius: var(--bm-radius-sm); }
+.ui-msg--mine { background: var(--bm-c-brand-tint, var(--bm-c-surface-2)); }
+.ui-scroll-x { overflow-x: auto; }
+/* 좁은 폭에서 처리 버튼이 여럿이면 글자가 세로로 꺾이지 않게 줄을 바꾼다 */
+.ui-panel .bm-table--stack .bm-table__actions > .bm-btn, .ui-sheet .bm-table--stack .bm-table__actions > .bm-btn { flex: 1 1 auto; white-space: nowrap; }
+.ui-note { display: block; width: 100%; text-align: left; }
+.bm-table td .bm-link { min-height: 0; padding: 0; background: none; border: 0; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }

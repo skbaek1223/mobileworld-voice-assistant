@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko" data-mode="senior" data-slot="senior" data-font-scale="md" data-button-scale="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밥마중 - 어르신 화면</title>
+  <meta name="theme-color" content="#8E3210">
+  <link rel="icon" href="/shared/brand/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/components.css">
+  <link rel="stylesheet" href="/senior/senior.css">
+  <script src="/shared/api.js"></script>
+<script src="/shared/session-guard.js" defer></script>
+</head>
+<body>
+  <p class="bm-teststrip" role="note">테스트 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</p>
+  <header class="bm-topbar">
+    <span class="bm-topbar__brand"><img src="/shared/brand/logo-mark.svg" alt="">밥마중</span>
+    <div class="bm-topbar__actions" id="top-actions"></div>
+  </header>
+  <main class="bm-page bm-page--phone sr-main" id="main" tabindex="-1">
+    <div class="bm-loading" role="status"><span class="bm-spinner" aria-hidden="true"></span>불러오는 중이에요</div>
+  </main>
+  <footer class="bm-footer bm-legal-foot bm-caption" data-legal-foot><span class="bm-legal-foot__note">테스트 결제·시연용 서비스예요. 실제 결제와 배달은 이루어지지 않아요.</span><a class="bm-link" href="/shared/legal/index.html">처리방침·이용약관·환불 정책 보기</a></footer>
+  <div class="bm-dock sr-dock">
+    <div class="bm-assist">
+      <button type="button" class="bm-btn" data-nav="help" data-act="help"><svg class="bm-icon" aria-hidden="true"><use href="/shared/icons/sprite.svg#help-hand"></use></svg>도움 요청</button>
+      <button type="button" class="bm-btn bm-btn--ink" data-nav="voice" data-act="voice"><svg class="bm-icon" aria-hidden="true"><use href="/shared/icons/sprite.svg#mic"></use></svg>말하기</button>
+    </div>
+  </div>
+  <div class="bm-sheet-host" id="sheet-host" hidden></div>
+  <script src="/senior/senior.js"></script>
+</body>
+</html>

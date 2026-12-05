@@ -1,0 +1,397 @@
+[
+ {
+  "name": "home",
+  "label": "홈",
+  "group": "nav"
+ },
+ {
+  "name": "search",
+  "label": "검색",
+  "group": "nav"
+ },
+ {
+  "name": "orders",
+  "label": "주문 내역",
+  "group": "nav"
+ },
+ {
+  "name": "heart",
+  "label": "즐겨찾기",
+  "group": "nav"
+ },
+ {
+  "name": "user",
+  "label": "내 정보",
+  "group": "nav"
+ },
+ {
+  "name": "bell",
+  "label": "알림",
+  "group": "nav"
+ },
+ {
+  "name": "cart",
+  "label": "장바구니",
+  "group": "nav"
+ },
+ {
+  "name": "bag",
+  "label": "포장",
+  "group": "nav"
+ },
+ {
+  "name": "store",
+  "label": "음식점",
+  "group": "nav"
+ },
+ {
+  "name": "family",
+  "label": "가족",
+  "group": "nav"
+ },
+ {
+  "name": "settings",
+  "label": "설정",
+  "group": "nav"
+ },
+ {
+  "name": "help",
+  "label": "도움말·문의",
+  "group": "nav"
+ },
+ {
+  "name": "help-hand",
+  "label": "도움 요청",
+  "group": "nav"
+ },
+ {
+  "name": "chat",
+  "label": "문의·메시지",
+  "group": "nav"
+ },
+ {
+  "name": "chart",
+  "label": "지표",
+  "group": "nav"
+ },
+ {
+  "name": "review-check",
+  "label": "입점 심사",
+  "group": "nav"
+ },
+ {
+  "name": "memory",
+  "label": "기억 수첩(메모리)",
+  "group": "nav"
+ },
+ {
+  "name": "share",
+  "label": "공유 설정",
+  "group": "nav"
+ },
+ {
+  "name": "logout",
+  "label": "로그아웃",
+  "group": "nav"
+ },
+ {
+  "name": "chevron-left",
+  "label": "뒤로",
+  "group": "action"
+ },
+ {
+  "name": "chevron-right",
+  "label": "다음·들어가기",
+  "group": "action"
+ },
+ {
+  "name": "chevron-down",
+  "label": "펼치기",
+  "group": "action"
+ },
+ {
+  "name": "chevron-up",
+  "label": "접기",
+  "group": "action"
+ },
+ {
+  "name": "arrow-left",
+  "label": "이전",
+  "group": "action"
+ },
+ {
+  "name": "arrow-right",
+  "label": "다음",
+  "group": "action"
+ },
+ {
+  "name": "close",
+  "label": "닫기",
+  "group": "action"
+ },
+ {
+  "name": "plus",
+  "label": "더하기",
+  "group": "action"
+ },
+ {
+  "name": "minus",
+  "label": "빼기",
+  "group": "action"
+ },
+ {
+  "name": "check",
+  "label": "확인",
+  "group": "action"
+ },
+ {
+  "name": "menu",
+  "label": "메뉴 열기",
+  "group": "action"
+ },
+ {
+  "name": "more",
+  "label": "더 보기",
+  "group": "action"
+ },
+ {
+  "name": "filter",
+  "label": "필터",
+  "group": "action"
+ },
+ {
+  "name": "edit",
+  "label": "고치기",
+  "group": "action"
+ },
+ {
+  "name": "trash",
+  "label": "지우기",
+  "group": "action"
+ },
+ {
+  "name": "refresh",
+  "label": "다시 하기",
+  "group": "action"
+ },
+ {
+  "name": "swap",
+  "label": "다른 것 고르기",
+  "group": "action"
+ },
+ {
+  "name": "send",
+  "label": "보내기",
+  "group": "action"
+ },
+ {
+  "name": "mic",
+  "label": "말하기",
+  "group": "action"
+ },
+ {
+  "name": "speaker",
+  "label": "듣기",
+  "group": "action"
+ },
+ {
+  "name": "phone",
+  "label": "전화",
+  "group": "action"
+ },
+ {
+  "name": "eye",
+  "label": "보기",
+  "group": "action"
+ },
+ {
+  "name": "pause",
+  "label": "잠시 멈춤",
+  "group": "action"
+ },
+ {
+  "name": "pin",
+  "label": "주소",
+  "group": "object"
+ },
+ {
+  "name": "clock",
+  "label": "시간",
+  "group": "object"
+ },
+ {
+  "name": "calendar",
+  "label": "날짜",
+  "group": "object"
+ },
+ {
+  "name": "star",
+  "label": "평점",
+  "group": "object"
+ },
+ {
+  "name": "card",
+  "label": "결제",
+  "group": "object"
+ },
+ {
+  "name": "coin",
+  "label": "금액·한도",
+  "group": "object"
+ },
+ {
+  "name": "coupon",
+  "label": "쿠폰",
+  "group": "object"
+ },
+ {
+  "name": "lock",
+  "label": "잠금",
+  "group": "object"
+ },
+ {
+  "name": "shield",
+  "label": "개인정보 보호",
+  "group": "object"
+ },
+ {
+  "name": "image",
+  "label": "사진",
+  "group": "object"
+ },
+ {
+  "name": "text-size",
+  "label": "글자 크기",
+  "group": "object"
+ },
+ {
+  "name": "leaf",
+  "label": "순한 맛·건강",
+  "group": "object"
+ },
+ {
+  "name": "moon",
+  "label": "쉬는 시간",
+  "group": "object"
+ },
+ {
+  "name": "smile",
+  "label": "좋아요",
+  "group": "object"
+ },
+ {
+  "name": "info",
+  "label": "안내",
+  "group": "status"
+ },
+ {
+  "name": "alert",
+  "label": "주의",
+  "group": "status"
+ },
+ {
+  "name": "check-circle",
+  "label": "완료",
+  "group": "status"
+ },
+ {
+  "name": "x-circle",
+  "label": "취소·실패",
+  "group": "status"
+ },
+ {
+  "name": "hourglass",
+  "label": "기다리는 중",
+  "group": "status"
+ },
+ {
+  "name": "status-received",
+  "label": "접수",
+  "group": "status"
+ },
+ {
+  "name": "status-cooking",
+  "label": "조리 중",
+  "group": "status"
+ },
+ {
+  "name": "status-delivering",
+  "label": "배달 중",
+  "group": "status"
+ },
+ {
+  "name": "status-arrived",
+  "label": "도착",
+  "group": "status"
+ },
+ {
+  "name": "cat-all",
+  "label": "전체",
+  "group": "category"
+ },
+ {
+  "name": "cat-korean",
+  "label": "한식·밥",
+  "group": "category"
+ },
+ {
+  "name": "cat-soup",
+  "label": "국·찌개",
+  "group": "category"
+ },
+ {
+  "name": "cat-porridge",
+  "label": "죽",
+  "group": "category"
+ },
+ {
+  "name": "cat-noodle",
+  "label": "면",
+  "group": "category"
+ },
+ {
+  "name": "cat-fish",
+  "label": "생선",
+  "group": "category"
+ },
+ {
+  "name": "cat-meat",
+  "label": "고기",
+  "group": "category"
+ },
+ {
+  "name": "cat-chicken",
+  "label": "치킨",
+  "group": "category"
+ },
+ {
+  "name": "cat-snack",
+  "label": "분식",
+  "group": "category"
+ },
+ {
+  "name": "cat-lunchbox",
+  "label": "도시락",
+  "group": "category"
+ },
+ {
+  "name": "cat-salad",
+  "label": "샐러드",
+  "group": "category"
+ },
+ {
+  "name": "cat-cafe",
+  "label": "카페·디저트",
+  "group": "category"
+ },
+ {
+  "name": "cat-western",
+  "label": "양식·피자",
+  "group": "category"
+ },
+ {
+  "name": "cat-burger",
+  "label": "버거",
+  "group": "category"
+ }
+]

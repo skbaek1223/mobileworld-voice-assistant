@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="연결이 끊겼어요">
+  <ellipse cx="120" cy="96" rx="104" ry="72" fill="#FBF0E2"/>
+  <!-- 왼쪽 플러그 -->
+  <path d="M20 96h34" fill="none" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+  <rect x="54" y="72" width="40" height="48" rx="10" fill="#FFFFFF" stroke="#3B2A20" stroke-width="3"/>
+  <path d="M94 86h16M94 106h16" fill="none" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+  <!-- 오른쪽 콘센트 -->
+  <path d="M220 96h-34" fill="none" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+  <path d="M186 68h-22a16 16 0 0 0-16 16v24a16 16 0 0 0 16 16h22z" fill="#F2A36B" stroke="#3B2A20" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M160 86v.01M160 106v.01" fill="none" stroke="#3B2A20" stroke-width="6" stroke-linecap="round"/>
+  <!-- 끊긴 자리 -->
+  <path d="M129 60v14M120 68l-7-9M138 68l7-9M129 132v-14M120 124l-7 9M138 124l7 9" fill="none" stroke="#C2410C" stroke-width="4" stroke-linecap="round"/>
+</svg>

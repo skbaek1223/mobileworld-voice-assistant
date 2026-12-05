@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="t d">
+<title id="t">도착</title>
+<desc id="d">현관문 앞 발매트 위에 놓인 음식 봉투, 음식이 집 앞에 도착했다는 뜻</desc>
+<defs><linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C48A55"/><stop offset=".5" stop-color="#A86C3A"/><stop offset="1" stop-color="#7E4C24"/></linearGradient>
+<radialGradient id="gKnob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF2B8"/><stop offset=".5" stop-color="#D9A72C"/><stop offset="1" stop-color="#8A6410"/></radialGradient>
+<radialGradient id="gSh"><stop offset="0" stop-color="#2A1C12" stop-opacity=".5"/><stop offset=".6" stop-color="#2A1C12" stop-opacity=".2"/><stop offset="1" stop-color="#2A1C12" stop-opacity="0"/></radialGradient>
+<linearGradient id="gBag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E7C48C"/><stop offset=".55" stop-color="#CFA062"/><stop offset="1" stop-color="#A87A3E"/></linearGradient></defs>
+<rect x="0" y="0" width="120" height="104" fill="#F1E8DA"/>
+<rect x="0" y="100" width="120" height="20" fill="#CFC3B0"/><rect x="0" y="100" width="120" height="2" fill="#A89880"/>
+<rect x="20" y="6" width="64" height="96" fill="#5E3E26"/>
+<rect x="25" y="11" width="54" height="91" fill="url(#gWood)" stroke="#4A2E18" stroke-width="1.2"/>
+<rect x="31" y="17" width="42" height="34" rx="2" fill="none" stroke="#5E3A1E" stroke-opacity=".7" stroke-width="2"/><path d="M32 52 h40" stroke="#E8BE8E" stroke-opacity=".55" stroke-width="1.2"/>
+<rect x="31" y="57" width="42" height="38" rx="2" fill="none" stroke="#5E3A1E" stroke-opacity=".7" stroke-width="2"/><path d="M32 96 h40" stroke="#E8BE8E" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M38 20 v28" stroke="#8A5530" stroke-opacity=".35" stroke-width="1"/>
+<path d="M50 20 v28" stroke="#8A5530" stroke-opacity=".35" stroke-width="1"/>
+<path d="M62 20 v28" stroke="#8A5530" stroke-opacity=".35" stroke-width="1"/>
+<circle cx="71" cy="58" r="4" fill="url(#gKnob)" stroke="#5A400A" stroke-width=".8"/><rect x="69" y="62" width="4" height="6" rx="1.4" fill="#B88A20"/>
+<path d="M18 104 L96 104 L102 114 L12 114 Z" fill="#7A6A4E"/><path d="M20 107 H98 M18 110 H100" stroke="#5C4E36" stroke-width="1"/>
+<ellipse cx="66" cy="108" rx="26" ry="4" fill="url(#gSh)"/>
+<path d="M58 70 a8 9 0 0 1 16 0" fill="none" stroke="#7A5428" stroke-width="2.6"/><path d="M68 70 a8 9 0 0 1 16 0" fill="none" stroke="#7A5428" stroke-width="2.6"/>
+<path d="M50 70 H92 L96 108 H46 Z" fill="url(#gBag)" stroke="#5E3E1A" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M50 70 H92 L91 76 H51 Z" fill="#B88A50"/><path d="M52 80 V104" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M62 92 a9 4 0 0 0 18 0 z" fill="#FFFFFF" stroke="#7A4A12" stroke-width="1.2"/><path d="M66 88 q-2 -3 0 -5 M71 88 q-2 -3 0 -5 M76 88 q-2 -3 0 -5" fill="none" stroke="#7A4A12" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="100" cy="22" r="14" fill="#1F5E3A" stroke="#FFFFFF" stroke-width="2.4"/><path d="M93 22 l5 5 l9 -10" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

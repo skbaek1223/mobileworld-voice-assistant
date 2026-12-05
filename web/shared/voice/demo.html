@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>음성 비서 위젯 시험</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;background:#fffdf8;color:#1f1f1f}</style>
+</head>
+<body>
+<h1>음성 비서 위젯 시험 (개발용)</h1>
+<p>이미 로그인한 화면에서 위젯이 어떻게 보이는지 확인하는 개발용 페이지예요. 실제 화면은 각 역할 폴더가 <code>/shared/voice/voice.js</code> 를 붙여 씁니다.</p>
+<div id="voice"></div>
+<p id="events" aria-live="polite"></p>
+<script src="/shared/voice/voice.js"></script>
+<script>
+  var slot = new URLSearchParams(location.search).get("slot") || "";
+  window.voiceWidget = BMVoice.mount(document.getElementById("voice"), { slot: slot });
+  window.addEventListener("bm:changed", function (e) { document.getElementById("events").textContent = "바뀜: " + e.detail.what; });
+</script>
+</body>
+</html>

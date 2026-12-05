@@ -1,0 +1,14 @@
+/* 법률 문서 초안 공통 모양(처리방침·이용약관·환불 정책). 색·글꼴은 ../tokens.css 를 따른다. */
+body { margin: 0; background: var(--bm-c-bg, #FFF7EA); color: var(--bm-c-text, #231A14); font-family: var(--bm-font, system-ui, sans-serif); line-height: 1.7; }
+.legal { max-width: 760px; margin: 0 auto; padding: 24px var(--bm-page-pad, 16px) 64px; }
+.legal h1 { font-size: 1.6rem; margin: 0 0 8px; }
+.legal h2 { font-size: 1.2rem; margin: 32px 0 8px; padding-top: 8px; border-top: 1px solid var(--bm-c-line, #EDD6BF); }
+.legal table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95rem; }
+.legal th, .legal td { border: 1px solid var(--bm-c-line-strong, #8F7861); padding: 6px 8px; text-align: left; vertical-align: top; }
+.legal th { background: var(--bm-c-surface-2, #FBF0E2); }
+.legal .draft { background: var(--bm-c-warning-tint, #FFF1C7); color: var(--bm-c-warning, #7A4200); border: 2px solid var(--bm-c-warning-fill, #9A6E1B);
+  border-radius: 12px; padding: 12px 16px; font-weight: 700; }
+.legal .meta { color: var(--bm-c-text-sub, #4A3828); font-size: 0.95rem; }
+.legal .todo { color: var(--bm-c-danger, #9E1F18); font-weight: 700; }
+.legal nav a, .legal a { color: var(--bm-c-brand-text, #A8380A); }
+.legal nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 0; }
